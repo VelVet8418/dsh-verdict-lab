@@ -1,0 +1,14 @@
+diff --git a/test/runner.test.js b/test/runner.test.js
+--- a/test/runner.test.js
++++ b/test/runner.test.js
+@@ -12,7 +12,9 @@
+ async function fakeBinary(root) {
+   if (process.platform === 'win32') {
+     const wrapper = path.join(root, 'fake-regress.cmd')
+-    await fs.writeFile(wrapper, `@node "${fake}" %*\r\n`, 'utf8')
++    // Keep the batch file ASCII even when the checkout path uses another code page.
++    await fs.copyFile(fake, path.join(root, 'fake-dsh-regress.mjs'))
++    await fs.writeFile(wrapper, '@node "%~dp0fake-dsh-regress.mjs" %*\r\n', 'ascii')
+     return wrapper
+   }
+   const wrapper = path.join(root, 'fake-regress.sh')

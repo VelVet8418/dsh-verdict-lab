@@ -1,0 +1,25 @@
+{
+  "days": 1,
+  "budget": {
+    "amount": "80",
+    "currency": "CNY"
+  },
+  "activities": [
+    {
+      "poi_name": "纸艺展台",
+      "day": 1,
+      "start": "09:00",
+      "end": "11:00",
+      "cost": {
+        "amount": "80",
+        "currency": "CNY"
+      }
+    },
+    {
+      "poi_name": "雕版展台",
+      "day": 1,
+      "end": "15:00",
+      "start": "11:00"
+    }
+  ]
+}

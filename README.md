@@ -11,9 +11,23 @@
 
 两行都有有效的违反报告，调度器应该分别告诉用户超出预算和时间冲突。这里的 Python 退出码由自定义工具报告。[原始摘要](trip-card/results.json)还记录了一个工具出错、会话仍正常结束的对照。
 
+## 一分钱，一分钟，一个事件
+
+[把两个命令的结果摆到一起](kit/)。TripVerify 的 B 和台账中的 T1-99 都让 Python 退出 1。B 有可用的违规报告，后者没有这个编号。还有一条长结果在 headless 事件里只留下 8,192 字节，模拟服务收到的结果却是完整的。
+
+- [按题复核](kit/README.md) · 两版真实宿主各有 13 份可判读结果、2 份明确无报告的错误、3 份应当暂缓的边界结果。每版另跑 85 项合成变异。
+- [独立判读](blind/) · GLM-5.3-Flash 在 Pi Coding Agent 中判读 18 条断言，漏掉一条人为删去 final 的样例。另有一次真实的限定工具日志交付。DSH 只接入本地模拟服务。
+- [社区和基准](research/) · 15,870 条公开讨论的标题与元数据。附测试预算未达标、没有有效样本及检查放行多余字段的记录。
+
 ## 从一次离线验证开始
 
-下载源码后，在根目录使用 Node 24 运行。无需凭据或联网。
+下载本仓库，在根目录用 Python 3.12+ 重评公开摘要。只用标准库。已有 Node 时还会执行三个 JS 测试。不会安装依赖、启动模型或访问账户。
+
+```sh
+python -I -B -X utf8 verify.py
+```
+
+只想看小插件，可以直接用 Node 24 运行下列命令。
 
 ```sh
 node trip-card/test.mjs
@@ -30,8 +44,8 @@ node trip-card/test.mjs
 | 放在子项目的 Skill 为什么没出现？ | [12 个发现和调用对照](skills/) | 逐项核对首个请求里的简介、手动注入的正文和工具实际返回。无 Git 对照需把脚本复制到 Git 工作树外。 |
 | JSON 能解析就能相信字段吗？ | [Windows 实验](windows-text/) | 同一条输出中，ASCII 和数字正确，中文和票券符号失真。两行诊断也保留在记录里。 |
 
-依据 [DSH 9e7a095](https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b)。这些是独立复现实验与本地候选补丁，维护者尚未确认或合并。本项目不代表 DeepSeek 或任何官方合作。欢迎提供同一输入的不同结果，请附系统、版本、实际差异和最短复跑步骤，不要发送个人会话、密钥或完整工作目录。
+依据 [DSH 9e7a095](https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b)。这是非官方的复现实验与候选补丁。[教程勘误已提交讨论](https://github.com/deepseek-ai/deepseek-harness/discussions/16152)。本项目不代表 DeepSeek 或任何官方合作。欢迎提供同一输入的不同结果，请附系统、版本、实际差异和最短复跑步骤，不要发送个人会话、密钥或完整工作目录。
 
 ## 许可
 
-本项目新写的程序、说明与合成示例采用 [MIT](LICENSE)。DSH 源码及补丁中的上游内容遵循 [DeepSeek MIT](fixes/LICENSE.upstream)。TripVerify、Node、Python 等由用户另行安装，各自保留原许可。
+本项目新写的程序、说明与合成示例采用 [MIT](LICENSE)。DSH 源码及补丁中的上游内容遵循 [DeepSeek MIT](fixes/LICENSE.upstream)。[上游模拟服务](kit/vendor/LICENSE)和[社区日志题及相关补丁](blind/LICENSE-Bit0620.txt)各自保留原许可声明。TripVerify、cite-or-die、Node、Python 等由用户另行准备。

@@ -1,0 +1,28 @@
+[
+  {
+    "variant": "Pi output",
+    "original": 5,
+    "withObject": 6,
+    "passed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "variant": "synthetic extra key",
+    "original": 5,
+    "withObject": 5,
+    "passed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  }
+]

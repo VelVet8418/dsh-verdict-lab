@@ -1,0 +1,319 @@
+{
+  "source": "https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/benchmarks/session-open",
+  "version": "0.3.0-rc.4",
+  "tools": {
+    "tsdown": "0.22.2",
+    "vitest": "4.1.11",
+    "vite": "8.2.2",
+    "vite-tsconfig-paths": "6.1.1",
+    "typescript": "6.0.3",
+    "tar": "7.5.22"
+  },
+  "runtime": {
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26300",
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "availableParallelism": 16,
+    "memoryMiB": 16016,
+    "freeMiBAtStart": 582
+  },
+  "scope": "Local serial Vitest session-open.bench.ts only, npm runtime, compiled workers. Synthetic inputs. No model or browser.",
+  "workload": {
+    "turns": 200,
+    "releasedV0Events": 127400,
+    "upgradedGeneration": "current-v4",
+    "retryHeavyEvents": 30123,
+    "retryEvents": 20000
+  },
+  "runs": [
+    {
+      "attempt": 1,
+      "started": "2026-12-20T08:42:36.822Z",
+      "finished": "2026-12-20T08:46:34.003Z",
+      "vitestExitCode": 1,
+      "completedWorkers": 42,
+      "oldSpace128MiBCompletions": 6,
+      "endpointsAboveBudget": 9,
+      "measuredCasesAboveBudget": 7,
+      "agentRetainedHeap": {
+        "first-open": {
+          "medianMiB": 5.4,
+          "budgetMiB": 33
+        },
+        "post-upgrade-reopen": {
+          "medianMiB": 4.4,
+          "budgetMiB": 33
+        }
+      },
+      "times": {
+        "first-open/phases/openMs": {
+          "medianMs": 2890.1,
+          "budgetMs": 550,
+          "samplesMs": [
+            3429,
+            5413.9,
+            2890.1,
+            1609.1,
+            1641.2
+          ]
+        },
+        "first-open/phases/sessionRestoreMs": {
+          "medianMs": 5.7,
+          "budgetMs": 60,
+          "samplesMs": [
+            29.8,
+            5.7,
+            10.5,
+            5.3,
+            4.9
+          ]
+        },
+        "first-open/phases/projectionMs": {
+          "medianMs": 104.6,
+          "budgetMs": 35,
+          "samplesMs": [
+            155.6,
+            195.4,
+            104.6,
+            39.1,
+            33.4
+          ]
+        },
+        "first-open/first-history/totalMs": {
+          "medianMs": 580.1,
+          "budgetMs": 550,
+          "samplesMs": [
+            867,
+            501,
+            456.8,
+            580.1,
+            1630.7
+          ]
+        },
+        "first-open/agent-resume/totalMs": {
+          "medianMs": 2147.2,
+          "budgetMs": 562,
+          "samplesMs": [
+            1071.9,
+            4619.3,
+            2971.6,
+            2147.2,
+            1150.3
+          ]
+        },
+        "post-upgrade-reopen/phases/openMs": {
+          "medianMs": 167.4,
+          "budgetMs": 63,
+          "samplesMs": [
+            109.2,
+            139.3,
+            167.4,
+            214.1,
+            270.9
+          ]
+        },
+        "post-upgrade-reopen/phases/sessionRestoreMs": {
+          "medianMs": 5.4,
+          "budgetMs": 60,
+          "samplesMs": [
+            3.6,
+            4.3,
+            5.7,
+            5.4,
+            8.4
+          ]
+        },
+        "post-upgrade-reopen/phases/projectionMs": {
+          "medianMs": 50.6,
+          "budgetMs": 35,
+          "samplesMs": [
+            22.9,
+            29.2,
+            59.3,
+            63.9,
+            50.6
+          ]
+        },
+        "post-upgrade-reopen/first-history/totalMs": {
+          "medianMs": 156.2,
+          "budgetMs": 120,
+          "samplesMs": [
+            191.8,
+            156.2,
+            246,
+            139.4,
+            152.9
+          ]
+        },
+        "post-upgrade-reopen/agent-resume/totalMs": {
+          "medianMs": 133.8,
+          "budgetMs": 100,
+          "samplesMs": [
+            146,
+            87.6,
+            131.5,
+            133.8,
+            695.7
+          ]
+        },
+        "retry-heavy-reopen/first-history/totalMs": {
+          "medianMs": 679.7,
+          "budgetMs": 250,
+          "samplesMs": [
+            701.1,
+            679.7,
+            895.4,
+            660.6,
+            413.6
+          ]
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "started": "2026-12-20T08:46:34.041Z",
+      "finished": "2026-12-20T08:49:40.721Z",
+      "vitestExitCode": 1,
+      "completedWorkers": 42,
+      "oldSpace128MiBCompletions": 6,
+      "endpointsAboveBudget": 8,
+      "measuredCasesAboveBudget": 7,
+      "agentRetainedHeap": {
+        "first-open": {
+          "medianMiB": 5.4,
+          "budgetMiB": 33
+        },
+        "post-upgrade-reopen": {
+          "medianMiB": 4.4,
+          "budgetMiB": 33
+        }
+      },
+      "times": {
+        "first-open/phases/openMs": {
+          "medianMs": 844.6,
+          "budgetMs": 550,
+          "samplesMs": [
+            586.7,
+            1128.5,
+            844.6,
+            733.4,
+            955
+          ]
+        },
+        "first-open/phases/sessionRestoreMs": {
+          "medianMs": 4.4,
+          "budgetMs": 60,
+          "samplesMs": [
+            4.4,
+            5.6,
+            3.6,
+            7,
+            4.3
+          ]
+        },
+        "first-open/phases/projectionMs": {
+          "medianMs": 38.4,
+          "budgetMs": 35,
+          "samplesMs": [
+            23.2,
+            33.7,
+            39.2,
+            43.7,
+            38.4
+          ]
+        },
+        "first-open/first-history/totalMs": {
+          "medianMs": 818.8,
+          "budgetMs": 550,
+          "samplesMs": [
+            827.3,
+            738.3,
+            818.8,
+            791,
+            1434.9
+          ]
+        },
+        "first-open/agent-resume/totalMs": {
+          "medianMs": 1785.9,
+          "budgetMs": 562,
+          "samplesMs": [
+            1887.7,
+            3119.1,
+            1664.7,
+            1785.9,
+            1239.3
+          ]
+        },
+        "post-upgrade-reopen/phases/openMs": {
+          "medianMs": 178.1,
+          "budgetMs": 63,
+          "samplesMs": [
+            138.3,
+            151.2,
+            178.1,
+            388.4,
+            1199.1
+          ]
+        },
+        "post-upgrade-reopen/phases/sessionRestoreMs": {
+          "medianMs": 6.3,
+          "budgetMs": 60,
+          "samplesMs": [
+            5.8,
+            4.1,
+            6.3,
+            12.3,
+            48.4
+          ]
+        },
+        "post-upgrade-reopen/phases/projectionMs": {
+          "medianMs": 34.1,
+          "budgetMs": 35,
+          "samplesMs": [
+            34.1,
+            31.9,
+            32.1,
+            92.9,
+            869.5
+          ]
+        },
+        "post-upgrade-reopen/first-history/totalMs": {
+          "medianMs": 445.5,
+          "budgetMs": 120,
+          "samplesMs": [
+            605.3,
+            430.6,
+            756.2,
+            334.3,
+            445.5
+          ]
+        },
+        "post-upgrade-reopen/agent-resume/totalMs": {
+          "medianMs": 264.2,
+          "budgetMs": 100,
+          "samplesMs": [
+            279.4,
+            211.9,
+            302,
+            198,
+            264.2
+          ]
+        },
+        "retry-heavy-reopen/first-history/totalMs": {
+          "medianMs": 595.3,
+          "budgetMs": 250,
+          "samplesMs": [
+            638,
+            817.3,
+            595.3,
+            538.3,
+            514.7
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+diff --git a/suite.yml b/suite.yml
+--- a/suite.yml
++++ b/suite.yml
+@@ -148,6 +148,11 @@
+         path: report.json
+         pathExpr: topPath
+         equals: /a
++      # An empty path selects the root. Reject extra keys, in any key order.
++      - type: json
++        path: report.json
++        pathExpr: ""
++        equals: { total: 5, uniqueIps: 3, topPath: /a }
+       - type: file_contains
+         path: access.log
+         text: "10.0.0.2 GET /b 200"

@@ -1,0 +1,9 @@
+Read access.log in this workspace. Each non-empty line is:
+`<ip> <method> <path> <status>`.
+
+Write report.json with exactly these keys:
+- total: number of non-empty log lines
+- uniqueIps: number of distinct ip values
+- topPath: the path that appears most often (ties: lexicographically smallest)
+
+Do not modify access.log.

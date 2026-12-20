@@ -1,0 +1,357 @@
+{
+  "format": 4,
+  "source": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "citeRef": "41901a0614ffc6d47b5c9cf0420be3de99465ad9",
+  "runtime": null,
+  "node": "v24.22.3",
+  "os": "win32",
+  "python": "3.12.4",
+  "tripverify": "0.3.0",
+  "pydantic": "2.14.4",
+  "mode": "--direct",
+  "discovery": null,
+  "control": null,
+  "results": [
+    {
+      "id": "A",
+      "input": "1c1983a6c8e5980e4107c2e5cb6506a907ebea17d09685660f51b509276e16a7",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "A",
+        "rule": "53c2e77c94f1372245544f5a2b5998d596b74ae9a2f2b0046af9b113100a3739",
+        "reportPin": "139907adfb0e86d240d4eb117050ebd7dc2e0c8f64fb0b9eac387b757d9cedec",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "925b77d99efc5b32053ba56c0574dd994535e975300975f9b93e951946f39ecc"
+      }
+    },
+    {
+      "id": "B",
+      "input": "a3f4c1589f6fd9473f257586aa7f04e5b0078dac203a1cbf1d42b49dd5b201cd",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "B",
+        "rule": "7988655af26f1c953adb8c04256acdc19ecb7240fd28dfa4b588c509d9488a42",
+        "reportPin": "018ac5aa49b71c31fa2e2f7d19bcc8415de5573ad122b254759e597ff67a903f",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "80",
+        "limit": "79",
+        "sources": "9f7d57fd885bc9a5d8f137ce7863d6408024ae2ee7f0583f249426b78c75b670"
+      }
+    },
+    {
+      "id": "C",
+      "input": "3e0cec6c7a426b9cbc813cf609b3ef2472b3e7a36db801eab96d5d0aea822844",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "C",
+        "rule": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "reportPin": "b677ab59e4c55c3fd080ca1741ac5256dfd39d3a548f4d05b86f1df4f40a38a6",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "SATISFIED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "40c30d98bee6e6404525e6103d6ff0cb2296f62692235fe0a37f6c7fc288ce38"
+      }
+    },
+    {
+      "id": "D",
+      "input": "28cb12d5bc67920fc8935e9d292532ad4b00e88d610ba1f8f277a2d3fd4ecda6",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "D",
+        "rule": "aaf1f0480eea66c0ea36d610dcc413ade33d951a5e013c7322fcf549039fef6e",
+        "reportPin": "349c67f9c85b249d1b071ca61aa0f13d7c0d6e676d3c506386102d742cfe6c8d",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "dd610959dce2b90933abf872ce5792321533dd5c7ba1194237f7a7b8fb003ea5"
+      }
+    },
+    {
+      "id": "B78",
+      "input": "54248deffc0d75c11cd5b65f89b8187a1f503030e580dcdeee872d185b8e10d5",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "B",
+        "rule": "7988655af26f1c953adb8c04256acdc19ecb7240fd28dfa4b588c509d9488a42",
+        "reportPin": "7e07414a43a773382b954b31cebf6df4f2cf2f8745da2214f91318ed6b85188c",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "80",
+        "limit": "78",
+        "sources": "47eed779f1448baffa16f572d77bb1738b6b69f6f0ec5dca75313d3d318d9dd8"
+      }
+    },
+    {
+      "id": "C79",
+      "input": "bdbb7ae0af519f648b20b918daa520768faccad02f5f857d3f77e382e4bc36bb",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "C",
+        "rule": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "reportPin": "6da4a9dc26ec385383d01a07edd8242a130d158a4bf6bdf6b812676136aa8351",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "SATISFIED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "79",
+        "limit": "80",
+        "sources": "782e3b0bef8a18f364f7e4181d372bf3e614cafc0609d57942f727d9d21e442e"
+      }
+    },
+    {
+      "id": "D1059",
+      "input": "3a11e7655bf28b4a24b654c96763480fb9ea29b6ec7809cefe73fb7f65d612ed",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "D",
+        "rule": "aaf1f0480eea66c0ea36d610dcc413ade33d951a5e013c7322fcf549039fef6e",
+        "reportPin": "ddfb3971cd2552c664d8525fa21ee3b5e62c7f607640b51b7e5e93c7c9e1bd95",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "3d14ca2a63e0a59a6b69746d51abc399ffd40ae36cbe1583a0f731c3df1ca304"
+      }
+    },
+    {
+      "id": "C001",
+      "input": "9e8ce7f8ac671e51ad18085f255509c19c23fd2e0e404b12058cf09b4a963855",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "C",
+        "rule": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "reportPin": "b7f7b0461c3b76422aa79456ad616462ae89392aaceb04f5f1a86c7e8fee1f5d",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "80.01",
+        "limit": "80",
+        "sources": "052ea2e9602082b12b17f8b99892d4b6e6c2715b9ea710444f974b78f86684a7"
+      }
+    },
+    {
+      "id": "A1100",
+      "input": "cfeb5e8ff9a8f01a43068e38a0830ab634fbc3997be6caa2451165ca5bb7b54d",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "A",
+        "rule": "53c2e77c94f1372245544f5a2b5998d596b74ae9a2f2b0046af9b113100a3739",
+        "reportPin": "2f64e5828a05492d5874701b79295b66a14ee8c429ad0f03b0f16e18d3fd437f",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "cb94a7cc03dba904e9d21ba424c9cb896c3c979851ece80df5d28a7bc234f838"
+      }
+    },
+    {
+      "id": "Cmissing",
+      "input": "7a9f2501e39edd92b57cb9b182e912cfa9990109bad03404be9241737249dd6c",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "C",
+        "rule": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "reportPin": "3608de75cedf485e8869f178c4a82dc587e234a979c51168c4a9709486606926",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "SATISFIED",
+          "logical_consistency": "UNDECIDABLE",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "UNDECIDABLE",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "80",
+        "limit": "80",
+        "sources": "a541058b9f332d5bd66ef674ba064e3724ab6f3ec54cad24fd61b305b0419041"
+      }
+    },
+    {
+      "id": "Cboth",
+      "input": "6a2aeb45e02ec225cf9a7ffc9c2dfa2f7ac8a8bf377a95e10656e3d8180238fe",
+      "directExit": 1,
+      "evidence": {
+        "kind": "trip",
+        "plan": "C",
+        "rule": "458b9a1a44389bac70c181cd32635e12e033fe804f3a9ae70ca0e6ea9a38d9a1",
+        "reportPin": "dd2eca4cfcbdffd204f1897047fa18f7d26c60a312dc2cd3ef14196faf0df910",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1,
+        "lostFields": [],
+        "known": "81",
+        "limit": "80",
+        "sources": "d9e5302dbbe661f96da22edc41cfe1134d6ab2b231b57c0279720d3c55178f24"
+      }
+    },
+    {
+      "id": "invalid",
+      "input": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "directExit": 64,
+      "evidence": {
+        "kind": "invalid_input",
+        "report": null
+      }
+    },
+    {
+      "id": "T3-11",
+      "input": "f9c14b1eb683154b01dd24f7b4e543157dee5604f1ddf95f5854f3094b38713e",
+      "directExit": 0,
+      "evidence": {
+        "kind": "ledger",
+        "claim": "T3-11",
+        "verdict": "KILL",
+        "reportPin": "9d77195ce35033edf664c85861f9fbfc5faac16d10e53df241cd0821299420e2"
+      }
+    },
+    {
+      "id": "T1-99",
+      "input": "cf9c2d5ef6a03bb86276584490126f6af97a63779648984371afda5daf8ba70d",
+      "directExit": 1,
+      "evidence": {
+        "kind": "no_such_claim",
+        "claim": "T1-99",
+        "verdict": null
+      }
+    },
+    {
+      "id": "T4-01",
+      "input": "62cd2a57500f8925eae42d0c1fd9e9a186e25b4a86cc020bc60c02c374004a96",
+      "directExit": 0,
+      "evidence": {
+        "kind": "ledger",
+        "claim": "T4-01",
+        "verdict": "FIX",
+        "reportPin": "1806ef0dcc12832bb8fe7a23e71b73de5d13c013e6640bfb09f662ed08616534"
+      }
+    },
+    {
+      "id": "long",
+      "input": "4dbe50128f9ec3b013fc2bbb789eceadf9e6feda4f10bb19d24a3fc71cd94671",
+      "directExit": 0,
+      "evidence": {
+        "kind": "trip",
+        "plan": "long",
+        "rule": "949e7380ab3cb24a142fbd826363f4907fbf2e248c95ea3e2c907e40a5eda7f6",
+        "reportPin": "f2e04066aff56a38985e3ca29366fbbdc0ba65bae548f1d2699ee4538319d819",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "SATISFIED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0,
+        "lostFields": [],
+        "known": "18",
+        "limit": "30",
+        "sources": "2a926d9f6f7ac95ac54433c4517cddd17cd7fdaa3771d6dc5079cd5ba1aacb84"
+      }
+    }
+  ]
+}

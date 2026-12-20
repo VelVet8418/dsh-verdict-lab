@@ -1,0 +1,30 @@
+{
+  "task": "files",
+  "source": "Pi Coding Agent",
+  "pi": "0.74.2",
+  "model": "glm-5.3-flash",
+  "promptSha256": "a37aa84762895afd98b85289aa427ad314ebcd8c31db17e3e9f531bd0883ea62",
+  "seconds": 7.8,
+  "cliExit": 0,
+  "tools": [
+    "read_access_log",
+    "write_report_json"
+  ],
+  "paired": true,
+  "reportSha256": "93ce78d31cef8bfdc243f97b99466727b56e51905cb1530d2353ded75fc06b57",
+  "inputSha256": "48f46a29b1b97ea787b7b1ccac91444e6b88b1d46d467aca914b658719b25081",
+  "output": {
+    "total": 5,
+    "uniqueIps": 3,
+    "topPath": "/a"
+  },
+  "provider": "zai-coding-cn",
+  "turns": 3,
+  "stop": "stop",
+  "tokens": {
+    "input": 1331,
+    "output": 302,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  }
+}

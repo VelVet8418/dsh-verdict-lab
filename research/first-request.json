@@ -1,0 +1,52 @@
+{
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "releaseVersion": "0.3.0-rc.4",
+  "toolVersions": {
+    "tsdown": "0.22.2",
+    "vitest": "4.1.11",
+    "vite": "8.2.2",
+    "vite-tsconfig-paths": "6.1.1",
+    "typescript": "6.0.3",
+    "tar": "7.5.22"
+  },
+  "started": "2026-12-20T09:37:02.405Z",
+  "runtime": {
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26300",
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "availableParallelism": 16,
+    "memoryMiB": 16016,
+    "freeMiBAtStart": 3311
+  },
+  "runs": [
+    {
+      "suite": "first-request",
+      "attempt": 1,
+      "started": "2026-12-20T09:37:25.866Z",
+      "finished": "2026-12-20T09:37:34.323Z",
+      "exitCode": 1,
+      "signal": null,
+      "workers": 1,
+      "results": []
+    }
+  ],
+  "pilot": {
+    "start": "2026-12-20T09:37:06.713Z",
+    "end": "2026-12-20T09:37:25.862Z",
+    "exitCode": 0,
+    "signal": null,
+    "timeout": false,
+    "sdkInitializeTimeout": false,
+    "report": {
+      "promptToRequestMs": [
+        531.448486328125,
+        209.8212890625,
+        196.608154296875,
+        154.739501953125
+      ]
+    }
+  }
+}

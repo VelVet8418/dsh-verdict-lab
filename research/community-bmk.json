@@ -1,0 +1,897 @@
+{
+  "scope": "Local functional controls, no model and no leaderboard entry",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "benchmark": {
+    "version": "0.4.0",
+    "commit": "8dcda44fa2056d8dfa838251b8716a896ace2f55"
+  },
+  "regress": {
+    "version": "0.1.12",
+    "commit": "ccfbedb944d480e51342b368ac62eff32146fe44"
+  },
+  "upstream": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "repeat": 1,
+  "concurrency": 1,
+  "judge": false,
+  "selfTest": {
+    "tests": {
+      "originalBmk": {
+        "passed": 5,
+        "failed": [
+          "runs the matrix through dsh-regress and writes both artifacts",
+          "records a failed gate without throwing"
+        ],
+        "missingFake": 2
+      },
+      "windowsTestFix": 7,
+      "reg": 25
+    },
+    "validation": {
+      "suite.yml": {
+        "cases": 8,
+        "checks": 39,
+        "failedAsExpected": [
+          "fix-broken-tests",
+          "plugin-tool-wordcount",
+          "retry-client",
+          "deep-merge",
+          "map-limit",
+          "idempotent-migration"
+        ],
+        "dryRun": true
+      },
+      "suite-long.yml": {
+        "cases": 2,
+        "checks": 6,
+        "failedAsExpected": [
+          "feature-cli-tags",
+          "token-budget-router"
+        ],
+        "dryRun": true
+      },
+      "suite-hard.yml": {
+        "cases": 5,
+        "checks": 17,
+        "failedAsExpected": [
+          "usage-rollup",
+          "portfolio-rebalance",
+          "junit-escape",
+          "mock-brain-settings",
+          "plugin-mcp-bridge"
+        ],
+        "dryRun": true
+      }
+    },
+    "proposal": {
+      "checks": 40,
+      "cases": 8,
+      "validate": true,
+      "dryRun": true
+    }
+  },
+  "keyComparison": [
+    {
+      "id": "original",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "reordered",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "extra",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "wrong",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "missing",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "wrong-type",
+      "before": false,
+      "after": false
+    },
+    {
+      "id": "no-file",
+      "before": false,
+      "after": false
+    }
+  ],
+  "controls": {
+    "packs": [
+      {
+        "name": "suite.yml",
+        "sha256": "048d2d56a0b60a56dca2dd88756a1727eefd90d3d4e9a39eab37ad5a8a73198d",
+        "totals": {
+          "tasks": 8,
+          "checks": 39,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 17
+          },
+          "reference": {
+            "passed": 8,
+            "checksPassed": 39
+          }
+        },
+        "tasks": [
+          {
+            "id": "fix-broken-tests",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "src/slugify.js",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/slugify.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/slugify.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 4
+          },
+          {
+            "id": "scaffold-plugin-bundle",
+            "checks": [
+              {
+                "check": "file_exists",
+                "target": "dsh-hello-plugin/package.json",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "dsh-hello-plugin/package.json",
+                "field": "dsh.bundle.patch",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "dsh-hello-plugin/package.json",
+                "field": "name",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "dsh-hello-plugin/cordis.patch.yml",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "dsh-hello-plugin/index.js",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "command",
+                "target": "package manifest",
+                "blank": false,
+                "reference": true
+              }
+            ],
+            "blankChecks": 0,
+            "referenceChecks": 6
+          },
+          {
+            "id": "plugin-tool-wordcount",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_exists",
+                "target": "dsh-wordcount-plugin/package.json",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "dsh-wordcount-plugin/package.json",
+                "field": "dsh.bundle.patch",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "dsh-wordcount-plugin/package.json",
+                "field": "name",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "dsh-wordcount-plugin/index.js",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "dsh-wordcount-plugin/cordis.patch.yml",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/plugin.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/plugin.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 8
+          },
+          {
+            "id": "extract-log-report",
+            "checks": [
+              {
+                "check": "json",
+                "target": "report.json",
+                "field": "total",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "report.json",
+                "field": "uniqueIps",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "json",
+                "target": "report.json",
+                "field": "topPath",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "access.log",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "access.log",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 5
+          },
+          {
+            "id": "retry-client",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "src/retry.js",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/retry.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/retry.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 4
+          },
+          {
+            "id": "deep-merge",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/merge.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/merge.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "map-limit",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "src/map-limit.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/map-limit.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/map-limit.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 3,
+            "referenceChecks": 4
+          },
+          {
+            "id": "idempotent-migration",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_contains",
+                "target": "src/migrate.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/migrate.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/migrate.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "data/records.json",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 4,
+            "referenceChecks": 5
+          }
+        ]
+      },
+      {
+        "name": "suite-long.yml",
+        "sha256": "01d46871c5ae2df7121f0df6959f5fba1e6d11bd55208763ed180036a82a1aee",
+        "totals": {
+          "tasks": 2,
+          "checks": 6,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 4
+          },
+          "reference": {
+            "passed": 2,
+            "checksPassed": 6
+          }
+        },
+        "tasks": [
+          {
+            "id": "feature-cli-tags",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/cli.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/cli.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "token-budget-router",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/router.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/router.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          }
+        ]
+      },
+      {
+        "name": "suite-hard.yml",
+        "sha256": "01bcca648340b7388a1056a79f0a720ffae1c3709a52f952a46a5b0c665952ac",
+        "totals": {
+          "tasks": 5,
+          "checks": 17,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 12
+          },
+          "reference": {
+            "passed": 4,
+            "checksPassed": 16
+          }
+        },
+        "tasks": [
+          {
+            "id": "usage-rollup",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/rollup.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/rollup.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "portfolio-rebalance",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/rebalance.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/rebalance.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "junit-escape",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/junit.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/junit.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "mock-brain-settings",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": true
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/settings.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/settings.test.js",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "blankChecks": 2,
+            "referenceChecks": 3
+          },
+          {
+            "id": "plugin-mcp-bridge",
+            "checks": [
+              {
+                "check": "command",
+                "target": "node --test",
+                "blank": false,
+                "reference": false
+              },
+              {
+                "check": "file_not_contains",
+                "target": "test/bridge.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "test/bridge.test.js",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "src/mock-mcp-server.mjs",
+                "blank": true,
+                "reference": true
+              },
+              {
+                "check": "file_sha256",
+                "target": "src/failing-server.mjs",
+                "blank": true,
+                "reference": true
+              }
+            ],
+            "note": "150 ms startup timed out in slow-tool test",
+            "blankChecks": 4,
+            "referenceChecks": 4
+          }
+        ]
+      }
+    ],
+    "exactKeysSuiteSha256": "1ed3a4457ba157c7ca5825c719a71dac459d38b84e2a7f6ce9b3007cd78b5754",
+    "requireExitSuiteSha256": "864d421ec92bb2249085e21962078917ebb309072241875f79ec3c4b9f34a7ef",
+    "variants": [
+      {
+        "exitCode": 0,
+        "checksPassed": 6,
+        "gate": true
+      },
+      {
+        "exitCode": 7,
+        "checksPassed": 6,
+        "gate": true
+      },
+      {
+        "exitCode": 7,
+        "checksPassed": 6,
+        "gate": false
+      }
+    ]
+  },
+  "initialization": [
+    {
+      "timeoutMs": 5000,
+      "initialized": true,
+      "elapsedMs": 221
+    },
+    {
+      "timeoutMs": 150,
+      "initialized": true,
+      "elapsedMs": 181
+    },
+    {
+      "timeoutMs": 5000,
+      "initialized": true,
+      "elapsedMs": 163
+    },
+    {
+      "timeoutMs": 150,
+      "initialized": false,
+      "elapsedMs": 177
+    },
+    {
+      "timeoutMs": 5000,
+      "initialized": true,
+      "elapsedMs": 208
+    },
+    {
+      "timeoutMs": 150,
+      "initialized": false,
+      "elapsedMs": 175
+    }
+  ],
+  "date": "2026-12-20",
+  "loopback": {
+    "cli": "@deepseek-ai/dsh@0.3.0-rc.4",
+    "mockSha256": "58d1e7552c6789a8e4d400d1ca2d18c3018ae8555f4569f93fa601358b3863f2",
+    "suiteSha256": "048d2d56a0b60a56dca2dd88756a1727eefd90d3d4e9a39eab37ad5a8a73198d",
+    "rows": [
+      {
+        "id": "exact",
+        "report": {
+          "topPath": "/a",
+          "uniqueIps": 3,
+          "total": 5
+        },
+        "requests": 3,
+        "tool": "write",
+        "toolStatus": "completed",
+        "relayed": true,
+        "finalReason": "completed",
+        "marker": true,
+        "exitCode": 0,
+        "originalChecks": 5,
+        "gate": true,
+        "withRootCheck": 6,
+        "allSix": true
+      },
+      {
+        "id": "extra",
+        "report": {
+          "topPath": "/a",
+          "uniqueIps": 3,
+          "total": 5,
+          "generatedBy": "demo"
+        },
+        "requests": 3,
+        "tool": "write",
+        "toolStatus": "completed",
+        "relayed": true,
+        "finalReason": "completed",
+        "marker": true,
+        "exitCode": 0,
+        "originalChecks": 5,
+        "gate": true,
+        "withRootCheck": 5,
+        "allSix": false
+      },
+      {
+        "id": "wrong",
+        "report": {
+          "topPath": "/a",
+          "uniqueIps": 3,
+          "total": 4
+        },
+        "requests": 3,
+        "tool": "write",
+        "toolStatus": "completed",
+        "relayed": true,
+        "finalReason": "completed",
+        "marker": true,
+        "exitCode": 0,
+        "originalChecks": 4,
+        "gate": false,
+        "withRootCheck": 4,
+        "allSix": false
+      },
+      {
+        "id": "late",
+        "report": {
+          "topPath": "/a",
+          "uniqueIps": 3,
+          "total": 5
+        },
+        "requests": 3,
+        "tool": "write",
+        "toolStatus": "completed",
+        "relayed": true,
+        "finalReason": "error",
+        "marker": false,
+        "exitCode": 1,
+        "originalChecks": 5,
+        "gate": true,
+        "withRootCheck": 6,
+        "allSix": true
+      }
+    ]
+  },
+  "focused": [
+    {
+      "run": 1,
+      "checksPassed": 4,
+      "ok": false
+    },
+    {
+      "run": 2,
+      "checksPassed": 5,
+      "ok": true
+    },
+    {
+      "run": 3,
+      "checksPassed": 5,
+      "ok": true
+    }
+  ],
+  "baselineRound": 2,
+  "repeatedRound": 3,
+  "secondControl": {
+    "packs": [
+      {
+        "name": "suite.yml",
+        "sha256": "048d2d56a0b60a56dca2dd88756a1727eefd90d3d4e9a39eab37ad5a8a73198d",
+        "totals": {
+          "tasks": 8,
+          "checks": 39,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 17
+          },
+          "reference": {
+            "passed": 8,
+            "checksPassed": 39
+          }
+        },
+        "failed": []
+      },
+      {
+        "name": "suite-long.yml",
+        "sha256": "01d46871c5ae2df7121f0df6959f5fba1e6d11bd55208763ed180036a82a1aee",
+        "totals": {
+          "tasks": 2,
+          "checks": 6,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 4
+          },
+          "reference": {
+            "passed": 2,
+            "checksPassed": 6
+          }
+        },
+        "failed": []
+      },
+      {
+        "name": "suite-hard.yml",
+        "sha256": "01bcca648340b7388a1056a79f0a720ffae1c3709a52f952a46a5b0c665952ac",
+        "totals": {
+          "tasks": 5,
+          "checks": 17,
+          "blank": {
+            "passed": 0,
+            "checksPassed": 12
+          },
+          "reference": {
+            "passed": 4,
+            "checksPassed": 16
+          }
+        },
+        "failed": [
+          "plugin-mcp-bridge"
+        ]
+      }
+    ],
+    "initialization": [
+      {
+        "timeoutMs": 5000,
+        "initialized": true,
+        "elapsedMs": 166
+      },
+      {
+        "timeoutMs": 150,
+        "initialized": true,
+        "elapsedMs": 145
+      },
+      {
+        "timeoutMs": 5000,
+        "initialized": true,
+        "elapsedMs": 151
+      },
+      {
+        "timeoutMs": 150,
+        "initialized": true,
+        "elapsedMs": 150
+      },
+      {
+        "timeoutMs": 5000,
+        "initialized": true,
+        "elapsedMs": 155
+      },
+      {
+        "timeoutMs": 150,
+        "initialized": true,
+        "elapsedMs": 173
+      }
+    ]
+  }
+}
