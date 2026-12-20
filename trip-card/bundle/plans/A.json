@@ -1,0 +1,25 @@
+{
+  "days": 1,
+  "budget": {
+    "amount": "40",
+    "currency": "CNY"
+  },
+  "activities": [
+    {
+      "poi_name": "Demo Studio",
+      "day": 1,
+      "start": "09:30",
+      "end": "10:30",
+      "cost": {
+        "amount": "40",
+        "currency": "CNY"
+      }
+    },
+    {
+      "poi_name": "Demo Lab",
+      "day": 1,
+      "start": "11:30",
+      "end": "12:15"
+    }
+  ]
+}

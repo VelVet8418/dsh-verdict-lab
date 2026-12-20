@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "ref": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "hashes": {
+    "mock": "58d1e7552c6789a8e4d400d1ca2d18c3018ae8555f4569f93fa601358b3863f2",
+    "bin": "d35e3bd512c438ff509e4b0d0a39fc63d07076d340ea9d6a2a848c3a7c7e74ce",
+    "executor": "efccbd90816c8158a072b82f41bfb39f3e962681b1d61f8a11a5cfe03abe03dd"
+  },
+  "version": "0.3.0-rc.4",
+  "node": "v24.22.3",
+  "os": "10.0.26300",
+  "flags": [
+    "--profile",
+    "headless",
+    "--permission-mode",
+    "read-only",
+    "--approval-policy",
+    "never",
+    "--json"
+  ],
+  "expected": {
+    "ascii": "CONTROL_ONLY",
+    "text": "你好，杭州 ¥80 🎫",
+    "record": {
+      "code": "HZ-01",
+      "city": "杭州",
+      "price": 80,
+      "ticket": "🎫"
+    }
+  },
+  "command": "Write-Output 'CONTROL_ONLY'; Write-Output '你好，杭州 ¥80 🎫'; Write-Output '{\"code\":\"HZ-01\",\"city\":\"杭州\",\"price\":80,\"ticket\":\"🎫\"}'; Write-Output \"$($PSVersionTable.PSVersion) / $([Console]::OutputEncoding.CodePage) / $($OutputEncoding.CodePage)\"",
+  "hostExit": 0,
+  "hostStderr": "",
+  "toolStatus": "completed",
+  "toolResult": "CONTROL_ONLY\r\n��ã����� ��80 ??\r\n{\"code\":\"HZ-01\",\"city\":\"����\",\"price\":80,\"ticket\":\"??\"}\r\n7.7.0 / 936 / 65001\r\n[stderr]\nInvalidOperation: Cannot create type. Only core types are supported in this language mode.\r\nInvalidOperation: Cannot create type. Only core types are supported in this language mode.\r\n",
+  "requests": 3,
+  "echoes": [
+    {
+      "attempt": 3,
+      "content": "CONTROL_ONLY\r\n��ã����� ��80 ??\r\n{\"code\":\"HZ-01\",\"city\":\"����\",\"price\":80,\"ticket\":\"??\"}\r\n7.7.0 / 936 / 65001\r\n[stderr]\nInvalidOperation: Cannot create type. Only core types are supported in this language mode.\r\nInvalidOperation: Cannot create type. Only core types are supported in this language mode.\r\n"
+    }
+  ],
+  "final": "completed",
+  "shell": "7.7.0 / 936 / 65001",
+  "parsed": {
+    "code": "HZ-01",
+    "city": "����",
+    "price": 80,
+    "ticket": "??"
+  },
+  "checks": {
+    "ascii": true,
+    "text": false,
+    "jsonParsed": true,
+    "fields": {
+      "code": true,
+      "city": false,
+      "price": true,
+      "ticket": false
+    }
+  }
+}

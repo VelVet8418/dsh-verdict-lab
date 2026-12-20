@@ -1,0 +1,12 @@
+{
+  "name": "dsh-trip-card",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "report.js", "plans", "cordis.patch.yml"],
+  "peerDependencies": {"@deepseek-ai/dsh-tools": "0.3.0-rc.4"},
+  "engines": {"dsh": "0.3.0-rc.4"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}
+}

@@ -1,0 +1,11 @@
+diff --git a/packages/client/ui-settings-account/src/client/formatBalance.ts b/packages/client/ui-settings-account/src/client/formatBalance.ts
+index d04ea53..f0d212c 100644
+--- a/packages/client/ui-settings-account/src/client/formatBalance.ts
++++ b/packages/client/ui-settings-account/src/client/formatBalance.ts
+@@ -17,5 +17,5 @@ export function formatBalance(amount: string, symbol: '¥' | '$'): string {
+ 
+ function addCommas(value: string): string {
+   const [integer, fraction] = value.split('.')
+-  return `${Number(integer).toLocaleString()}.${fraction}`
++  return `${BigInt(integer).toLocaleString('en-US')}.${fraction}`
+ }

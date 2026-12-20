@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+*.tgz binary
+kit/vendor/mock.ts -text
+blind/access.log -text
+blind/log-task.txt -text
+blind/files-first.report.json -text
+blind/exercise.txt -text
+*.patch whitespace=-blank-at-eol

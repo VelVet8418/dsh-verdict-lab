@@ -1,0 +1,95 @@
+{
+  "source": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "runtime": "0.3.0-rc.4",
+  "node": "v24.22.3",
+  "os": "win32",
+  "profile": "headless",
+  "transport": "loopback mock",
+  "mode": "all",
+  "passed": 12,
+  "total": 12,
+  "rows": [
+    {
+      "id": "git-root",
+      "catalog": ["TOP0", "TOP1", "UA", "UD"],
+      "body": ["TOP0", "TOP1", "UD", "UA"],
+      "ok": true
+    },
+    {
+      "id": "git-child",
+      "catalog": ["TOP0", "TOP1", "UA", "UD"],
+      "body": ["TOP0", "TOP1", "UD", "UA"],
+      "ok": true
+    },
+    {
+      "id": "nested-git",
+      "catalog": ["MID0", "MID1", "UA", "UD"],
+      "body": ["MID0", "MID1", "UD", "UA"],
+      "ok": true
+    },
+    {
+      "id": "no-git",
+      "catalog": ["LEAF0", "LEAF1", "UA", "UD"],
+      "body": ["LEAF0", "LEAF1", "UD", "UA"],
+      "ok": true
+    },
+    {
+      "id": "rank",
+      "catalog": ["HIGHB", "PAPA", "PDPD", "UAUA", "UDUD"],
+      "body": ["PDPD", "PAPA", "UDUD", "UAUA", "HIGHA"],
+      "ok": true
+    },
+    {
+      "id": "layout",
+      "catalog": ["DIR", "FLAT", "OTHERFLAT"],
+      "body": ["DIR", "FLAT", "OTHERFLAT"],
+      "ok": true
+    },
+    {
+      "id": "plain",
+      "catalog": ["BOTH", "MODEL"],
+      "body": [],
+      "ok": true
+    },
+    {
+      "id": "explicit",
+      "catalog": ["BOTH", "MODEL"],
+      "body": ["BOTH", "USER"],
+      "ok": true
+    },
+    {
+      "id": "boundary",
+      "catalog": ["BOTH", "MODEL"],
+      "body": ["USER"],
+      "ok": true
+    },
+    {
+      "id": "punctuation",
+      "catalog": ["BOTH", "MODEL"],
+      "body": [],
+      "ok": true
+    },
+    {
+      "id": "model-read",
+      "catalog": ["BOTH", "MODEL"],
+      "body": [],
+      "tool": "model-demo",
+      "status": "completed",
+      "error": null,
+      "returned": ["MODEL"],
+      "echo": true,
+      "ok": true
+    },
+    {
+      "id": "model-denied",
+      "catalog": ["BOTH", "MODEL"],
+      "body": [],
+      "tool": "manual-demo",
+      "status": "error",
+      "error": "SKILL_NOT_MODEL_INVOCABLE",
+      "returned": [],
+      "echo": true,
+      "ok": true
+    }
+  ]
+}

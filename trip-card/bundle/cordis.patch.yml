@@ -1,0 +1,3 @@
+- insert:
+    - id: trip-card
+      name: ./index.js

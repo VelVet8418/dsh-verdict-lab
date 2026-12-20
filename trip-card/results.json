@@ -1,0 +1,130 @@
+{
+  "dsh": "0.3.0-rc.4",
+  "mock": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "node": "v24.22.3",
+  "pnpm": "11.28.5",
+  "pythonTripverifyPydantic": "3.12.4 0.3.0 2.14.4",
+  "profile": "trip-demo",
+  "before": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-headless"
+  ],
+  "after": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-headless",
+    "dsh-trip-card"
+  ],
+  "addExit": 0,
+  "freshSessions": 7,
+  "runs": [
+    {
+      "plan": "baseline",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": false
+    },
+    {
+      "plan": "A",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "completed",
+      "echoed": true,
+      "exit": 0,
+      "kind": "report",
+      "report": {
+        "budget_total": "UNDECIDABLE",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "directExit": 0,
+      "directMatch": true
+    },
+    {
+      "plan": "B",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "completed",
+      "echoed": true,
+      "exit": 1,
+      "kind": "report",
+      "report": {
+        "budget_total": "VIOLATED",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "directExit": 1,
+      "directMatch": true
+    },
+    {
+      "plan": "C",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "completed",
+      "echoed": true,
+      "exit": 0,
+      "kind": "report",
+      "report": {
+        "budget_total": "SATISFIED",
+        "temporal_consistency": "SATISFIED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "directExit": 0,
+      "directMatch": true
+    },
+    {
+      "plan": "D",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "completed",
+      "echoed": true,
+      "exit": 1,
+      "kind": "report",
+      "report": {
+        "budget_total": "UNDECIDABLE",
+        "temporal_consistency": "VIOLATED",
+        "transit_feasibility": "UNDECIDABLE"
+      },
+      "directExit": 1,
+      "directMatch": true
+    },
+    {
+      "plan": "invalid",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "completed",
+      "echoed": true,
+      "exit": 64,
+      "kind": "usage_error",
+      "report": null,
+      "directExit": 64,
+      "directMatch": true
+    },
+    {
+      "plan": "Z",
+      "hostExit": 0,
+      "finals": 1,
+      "sameSession": true,
+      "listed": true,
+      "callId": "mock-call-1",
+      "status": "error",
+      "error": "ToolArgsError",
+      "echoed": true
+    }
+  ]
+}

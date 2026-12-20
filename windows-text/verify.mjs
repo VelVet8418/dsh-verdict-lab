@@ -1,0 +1,32 @@
+// Offline check of this specific observation. No CLI or mock is started.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const report = JSON.parse(readFileSync(new URL('observed.json', import.meta.url), 'utf8'))
+assert.equal(report.format, 1)
+assert.equal(report.version, '0.3.0-rc.4')
+assert.equal(report.ref, '9e7a0955611d0ce6ad198b8b750cbb90ee1d120b')
+assert.deepEqual(report.flags, ['--profile', 'headless', '--permission-mode', 'read-only', '--approval-policy', 'never', '--json'])
+assert.equal(report.hostExit, 0)
+assert.equal(report.hostStderr, '')
+assert.equal(report.toolStatus, 'completed')
+assert.equal(report.final, 'completed')
+assert.equal(report.requests, 3)
+assert.deepEqual(report.echoes, [{ attempt: 3, content: report.toolResult }])
+const { ascii, text, record } = report.expected
+assert.equal(ascii, 'CONTROL_ONLY')
+assert.equal(text, '你好，杭州 ¥80 🎫')
+assert.deepEqual(record, { code: 'HZ-01', city: '杭州', price: 80, ticket: '🎫' })
+for (const sample of [ascii, text, JSON.stringify(record)]) assert(report.command.includes("Write-Output '" + sample + "'"))
+const [a, t, json, shell, ...diagnostics] = report.toolResult.split(/\r?\n/)
+assert.equal(a, ascii)
+assert.equal(t, '��ã����� ��80 ??')
+assert.equal(shell, '7.7.0 / 936 / 65001')
+assert.equal(shell, report.shell)
+const warning = 'InvalidOperation: Cannot create type. Only core types are supported in this language mode.'
+assert.deepEqual(diagnostics, ['[stderr]', warning, warning, ''])
+const parsed = JSON.parse(json)
+assert.deepEqual(parsed, report.parsed)
+assert.deepEqual(parsed, { code: 'HZ-01', city: '����', price: 80, ticket: '??' })
+const fields = Object.fromEntries(Object.keys(record).map(k => [k, parsed[k] === record[k]]))
+assert.deepEqual(report.checks, { ascii: a === ascii, text: t === text, jsonParsed: true, fields })
+console.log('Saved sample verified. ASCII intact, text changed, JSON parsed, city and ticket changed. Both diagnostics retained. Mock echo identical.')

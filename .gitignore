@@ -1,0 +1,16 @@
+**/node_modules/
+**/.venv/
+**/venv/
+**/.work/
+**/.pi-check-*/
+**/.run-*/
+**/.log-check-*/
+**/.skill-*/
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/trial-*/
+**/result-*.json
+**/runs/
+.DS_Store
