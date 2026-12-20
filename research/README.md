@@ -7,7 +7,7 @@
 [汇总](discussions.json)的最后一项创建时间锚点为 [#16150](https://github.com/deepseek-ai/deepseek-harness/discussions/16150)。使用 GitHub 的公开 GraphQL Discussions 连接，按创建时间升序依次读 159 页，每页最多 100 条，按编号去重。读取时各页报告的总数都是 15,870，汇总也得到 15,870 个不同编号。每页以当时的标题和状态为准，期间仍可能编辑或移动。仅重点阅读了相关正文和回复，不发布全量列表或个人信息。标题没命中不能排除已有反馈。零评论、未采纳和未解决是三个不同概念。
 
 - [#5551](https://github.com/deepseek-ai/deepseek-harness/discussions/5551)涉及同一文档的链接。[双语勘误 #16152](https://github.com/deepseek-ai/deepseek-harness/discussions/16152)修订的是安装选项与包名，这是后续反馈，未计入采集。
-- [#16104](https://github.com/deepseek-ai/deepseek-harness/discussions/16104)、[#4410](https://github.com/deepseek-ai/deepseek-harness/discussions/4410)、[#4988](https://github.com/deepseek-ai/deepseek-harness/discussions/4988)已有命令结果与完成状态的讨论。这里提供[可运行的正常功能对照](../kit/)。
+- [#16104](https://github.com/deepseek-ai/deepseek-harness/discussions/16104)、[#4410](https://github.com/deepseek-ai/deepseek-harness/discussions/4410)、[#4988](https://github.com/deepseek-ai/deepseek-harness/discussions/4988)已有命令结果与完成状态的讨论。[本次实测回复](https://github.com/deepseek-ai/deepseek-harness/discussions/16104#discussioncomment-20564401)提供[可运行的正常功能对照](../kit/)。
 - [#841](https://github.com/deepseek-ai/deepseek-harness/discussions/841)、[#16131](https://github.com/deepseek-ai/deepseek-harness/discussions/16131)和 [#12050](https://github.com/deepseek-ai/deepseek-harness/discussions/12050)都涉及项目根选择。只选当前目录和逐层合并是不同诉求。[12 例](../skills/)用异名技能排除遮蔽，再单独测同名。
 - 余额显示 [#8178](https://github.com/deepseek-ai/deepseek-harness/discussions/8178)、Windows 输出 [#4924](https://github.com/deepseek-ai/deepseek-harness/discussions/4924)、[#4777](https://github.com/deepseek-ai/deepseek-harness/discussions/4777) 都已有报告。这里补充了西班牙地区五位分组和 JSON 可解析但字段改变的边界。
 
@@ -19,7 +19,7 @@
 
 **上游基准。** Windows 本机单独运行 [session-open 文件](https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/benchmarks/session-open)。[两轮共 84 个 worker 正常退出](session-open.json)，但每轮 19 个测试中 7 个未达预算。旧 V0 会话首次打开并迁移，中位数分别为 2890.1 和 844.6 ms，上游预算 550 ms。两轮是同一版本，首轮可用内存仅 582 MiB。机器负载和缓存未控制，没有证据表明版本退化。12 次 V8 老生代 128 MiB 限制检查完成，该限制不等于进程总内存上限。
 
-[first-request](first-request.json) 先前有两次 SDK 初始化超时。后续独立运行的小样有四个计时，正式文件却在首个 worker 的初始化阶段退出，未得到规定的五进程样本。**无法判断其 250 ms 预算。** 未获本机上游全套基准结果。
+[首次请求](first-request.json)曾有两次预试超时和一次正式文件初始化中断。保留失败记录后另行串行测量，得到五进程首次额外耗时中位数 **113.03 ms**，符合 250 ms 预算。长会话的 sdk-minimal 每个样本读文件 800 次，两轮总耗时中位数 19.40 和 20.30 秒，均超过 7 秒预算。详见[逐样本复算、失败和复跑说明](HOST.md)。尚无本机上游全套基准结果。
 
 ## 维护约定
 

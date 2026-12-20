@@ -1,0 +1,427 @@
+{
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "releaseVersion": "0.3.0-rc.4",
+  "toolVersions": {
+    "tsdown": "0.22.2",
+    "vitest": "4.1.11",
+    "vite": "8.2.2",
+    "vite-tsconfig-paths": "6.1.1",
+    "typescript": "6.0.3",
+    "tar": "7.5.22"
+  },
+  "started": "2026-12-20T10:37:49.235Z",
+  "runtime": {
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26300",
+    "node": "v24.22.3",
+    "v8": "13.6.233.17-node.63",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1340P",
+    "availableParallelism": 16,
+    "memoryMiB": 16016,
+    "freeMiBAtStart": 4106
+  },
+  "runs": [
+    {
+      "suite": "first-request",
+      "attempt": 1,
+      "started": "2026-12-20T10:37:51.619Z",
+      "finished": "2026-12-20T10:38:52.013Z",
+      "exitCode": 0,
+      "signal": null,
+      "workers": 5,
+      "results": [
+        {
+          "kind": "time",
+          "benchmark": "first-request/first-conversation",
+          "measures": "Prompt to first model request of the first new conversation after start, minus the median of the next 3, through the shipped sdk profile with an empty home.",
+          "affects": "The first new conversation after starting DSH, which also composes the skill catalog for the first time.",
+          "metric": "excessMs",
+          "ms": 113.02734375,
+          "ioShare": 0.15,
+          "budgetMs": 250,
+          "promptToRequestMs": [
+            [
+              257.154296875,
+              105.96875,
+              112.94921875,
+              102.17236328125
+            ],
+            [
+              480.924072265625,
+              201.378662109375,
+              126.376953125,
+              134.279052734375
+            ],
+            [
+              281.157470703125,
+              168.130126953125,
+              148.78076171875,
+              214.49365234375
+            ],
+            [
+              276.21337890625,
+              214.792724609375,
+              195.82470703125,
+              193.85302734375
+            ],
+            [
+              222.380859375,
+              151.892578125,
+              160.5068359375,
+              208.6982421875
+            ]
+          ]
+        }
+      ],
+      "workersExitedZero": 5,
+      "seedWorkers": 0,
+      "vitest": {
+        "passed": 2,
+        "failed": 0
+      }
+    },
+    {
+      "suite": "agent-continuation",
+      "attempt": 1,
+      "started": "2026-12-20T10:38:52.042Z",
+      "finished": "2026-12-20T10:41:09.064Z",
+      "exitCode": 1,
+      "signal": null,
+      "workers": 22,
+      "results": [
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/request-history",
+          "measures": "Building 40 model requests over an 800-turn tool-heavy history, without provider or network work.",
+          "affects": "Every new turn in a long Session; the model request leaves later.",
+          "metric": "totalMs",
+          "ms": 241.47029999999995,
+          "cpuMs": 297,
+          "budgetMs": 297,
+          "samples": [
+            {
+              "totalMs": 241.47029999999995
+            },
+            {
+              "totalMs": 303.6851999999999
+            },
+            {
+              "totalMs": 274.9181000000001
+            },
+            {
+              "totalMs": 206.09079999999994
+            },
+            {
+              "totalMs": 229.74869999999987
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/tool-continuation",
+          "measures": "Cold resume of the 800-turn Session, then 20 turns with 8 synthetic tool calls each through the real tool pipeline.",
+          "affects": "Continuing a long tool-heavy Session after restarting DSH.",
+          "metric": "totalMs",
+          "ms": 792.0639000000001,
+          "cpuMs": 1469,
+          "budgetMs": 1125,
+          "samples": [
+            {
+              "totalMs": 909.5050000000001
+            },
+            {
+              "totalMs": 903.6273999999999
+            },
+            {
+              "totalMs": 604.0665999999999
+            },
+            {
+              "totalMs": 702.8313
+            },
+            {
+              "totalMs": 792.0639000000001
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/catalog",
+          "measures": "First and repeated discovery of 16 inactive fork children with 80-turn histories.",
+          "affects": "Listing forks and subagents of a Session that has many children.",
+          "metric": "totalMs",
+          "ms": 67.21879999999987,
+          "cpuMs": 94,
+          "budgetMs": 1125,
+          "samples": [
+            {
+              "totalMs": 75.87570000000005
+            },
+            {
+              "totalMs": 67.21879999999987
+            },
+            {
+              "totalMs": 68.02999999999997
+            },
+            {
+              "totalMs": 51.96360000000004
+            },
+            {
+              "totalMs": 55.377500000000055
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/profile-continuation",
+          "measures": "Boot plus 100 turns with 800 real file reads through the shipped sdk-minimal profile.",
+          "affects": "Headless SDK automation running a long agent task.",
+          "metric": "totalMs",
+          "ms": 19400.202,
+          "ioShare": 0.15,
+          "budgetMs": 7000,
+          "samples": [
+            {
+              "totalMs": 20433.9709,
+              "bootMs": 7183.2465999999995,
+              "turnsMs": 13191.228900000002,
+              "closeMs": 59.49539999999979,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 19400.202,
+              "bootMs": 6426.5791,
+              "turnsMs": 12907.8731,
+              "closeMs": 65.74980000000141,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 18271.1518,
+              "bootMs": 5946.104,
+              "turnsMs": 12259.7651,
+              "closeMs": 65.28269999999975,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 18680.3004,
+              "bootMs": 6462.3589,
+              "turnsMs": 12125.073,
+              "closeMs": 92.86849999999686,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 19781.0672,
+              "bootMs": 6629.4639,
+              "turnsMs": 13077.7131,
+              "closeMs": 73.89020000000164,
+              "requests": 200,
+              "toolCalls": 800
+            }
+          ]
+        }
+      ],
+      "workersExitedZero": 22,
+      "seedWorkers": 2,
+      "vitest": {
+        "passed": 12,
+        "failed": 1
+      }
+    },
+    {
+      "suite": "agent-continuation",
+      "attempt": 2,
+      "started": "2026-12-20T10:41:09.075Z",
+      "finished": "2026-12-20T10:43:55.013Z",
+      "exitCode": 1,
+      "signal": null,
+      "workers": 22,
+      "results": [
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/request-history",
+          "measures": "Building 40 model requests over an 800-turn tool-heavy history, without provider or network work.",
+          "affects": "Every new turn in a long Session; the model request leaves later.",
+          "metric": "totalMs",
+          "ms": 395.8634000000002,
+          "cpuMs": 484,
+          "budgetMs": 297,
+          "samples": [
+            {
+              "totalMs": 269.2930000000001
+            },
+            {
+              "totalMs": 395.8634000000002
+            },
+            {
+              "totalMs": 329.7554
+            },
+            {
+              "totalMs": 536.0011
+            },
+            {
+              "totalMs": 613.1448
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/tool-continuation",
+          "measures": "Cold resume of the 800-turn Session, then 20 turns with 8 synthetic tool calls each through the real tool pipeline.",
+          "affects": "Continuing a long tool-heavy Session after restarting DSH.",
+          "metric": "totalMs",
+          "ms": 1240.3139,
+          "cpuMs": 1875,
+          "budgetMs": 1125,
+          "samples": [
+            {
+              "totalMs": 1383.0773
+            },
+            {
+              "totalMs": 977.3647999999998
+            },
+            {
+              "totalMs": 1240.3139
+            },
+            {
+              "totalMs": 3551.41
+            },
+            {
+              "totalMs": 1088.5795
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/catalog",
+          "measures": "First and repeated discovery of 16 inactive fork children with 80-turn histories.",
+          "affects": "Listing forks and subagents of a Session that has many children.",
+          "metric": "totalMs",
+          "ms": 82.53600000000006,
+          "cpuMs": 78,
+          "budgetMs": 1125,
+          "samples": [
+            {
+              "totalMs": 71.67270000000008
+            },
+            {
+              "totalMs": 89.42709999999988
+            },
+            {
+              "totalMs": 82.53600000000006
+            },
+            {
+              "totalMs": 66.79339999999979
+            },
+            {
+              "totalMs": 483.1764000000003
+            }
+          ]
+        },
+        {
+          "kind": "time",
+          "benchmark": "agent-continuation/profile-continuation",
+          "measures": "Boot plus 100 turns with 800 real file reads through the shipped sdk-minimal profile.",
+          "affects": "Headless SDK automation running a long agent task.",
+          "metric": "totalMs",
+          "ms": 20303.904300000002,
+          "ioShare": 0.15,
+          "budgetMs": 7000,
+          "samples": [
+            {
+              "totalMs": 25239.4881,
+              "bootMs": 11818.7641,
+              "turnsMs": 13347.7506,
+              "closeMs": 72.97339999999895,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 19705.0588,
+              "bootMs": 7525.2941,
+              "turnsMs": 12123.397399999998,
+              "closeMs": 56.367300000001705,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 20303.904300000002,
+              "bootMs": 6605.4579,
+              "turnsMs": 13647.2713,
+              "closeMs": 51.175100000000384,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 18305.1342,
+              "bootMs": 5876.071900000001,
+              "turnsMs": 12344.508000000002,
+              "closeMs": 84.55429999999978,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "totalMs": 23009.2814,
+              "bootMs": 8196.441,
+              "turnsMs": 14740.813,
+              "closeMs": 72.02739999999903,
+              "requests": 200,
+              "toolCalls": 800
+            }
+          ]
+        }
+      ],
+      "workersExitedZero": 22,
+      "seedWorkers": 2,
+      "vitest": {
+        "passed": 10,
+        "failed": 3
+      }
+    }
+  ],
+  "earlier": {
+    "preflight": {
+      "scope": "Earlier first-request preflight trials with source-built SDK. No benchmark timings.",
+      "failures": [
+        {
+          "started": "2026-12-20T08:37:55.792Z",
+          "finished": "2026-12-20T08:38:48.598Z",
+          "suite": "first-request",
+          "exitCode": 1,
+          "workers": 1,
+          "observedError": "RequestTimeoutError: initialize timed out after 30000ms waiting for dsh profile sdk",
+          "measuredEndpoints": 0,
+          "freeMiBAtScriptStart": 502
+        },
+        {
+          "started": "2026-12-20T08:39:06.421Z",
+          "finished": "2026-12-20T08:39:57.185Z",
+          "suite": "first-request",
+          "exitCode": 1,
+          "workers": 1,
+          "observedError": "RequestTimeoutError: initialize timed out after 30000ms waiting for dsh profile sdk",
+          "measuredEndpoints": 0,
+          "freeMiBAtScriptStart": 1843
+        }
+      ]
+    },
+    "diagnostic": {
+      "source": "Manually transcribed from the Vitest console. Paths and stack frames omitted.",
+      "suite": "first-request",
+      "started": "2026-12-20T09:37:25.866Z",
+      "passed": 1,
+      "failed": 1,
+      "failedTest": "reaches the model about as soon as a later new conversation",
+      "workerNumber": 1,
+      "phase": "HarnessClient.initialize",
+      "message": "TransportClosedError: dsh profile \"sdk\": JSON-RPC input closed",
+      "dshExitCode": 3221225477,
+      "budgetMs": 250,
+      "verdict": null
+    }
+  },
+  "measuredScope": "Windows single-machine serial runs. Vitest uses the released npm runtime, synthetic workloads and upstream local adapters. No external model. Only elapsed timings checked."
+}

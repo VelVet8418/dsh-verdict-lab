@@ -53,6 +53,8 @@ def main():
             "skill record mismatch")
     require(sha256((BASE / "kit/vendor/mock.ts").read_bytes()).hexdigest() ==
             "58d1e7552c6789a8e4d400d1ca2d18c3018ae8555f4569f93fa601358b3863f2", "mock bytes changed")
+    print(*python("research/audit_timings.py"), sep="\n")
+    print(*python("demo/build.py", "--check"), sep="\n")
     if shutil.which("node"):
         for entry in ("kit/test_evidence.mjs", "trip-card/test.mjs", "windows-text/verify.mjs"):
             result = subprocess.run(["node", entry], cwd=BASE, check=True, capture_output=True, encoding="utf-8", timeout=60)

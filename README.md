@@ -2,6 +2,18 @@
 
 **非官方 DeepSeek Harness 社区项目 · Windows 实测 · AI 辅助开发与复核**
 
+**两个命令都退出 1。你会保留哪一份报告？**
+
+[下载离线互动页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab.html) · [下载源码及存档](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab-v0.1.0.zip) · [阅读实测回复](https://github.com/deepseek-ai/deepseek-harness/discussions/16104#discussioncomment-20564401)
+
+[![两张命令回执，两个相同的返回码。先选一张，再揭开报告。](demo/receipts.png)](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab.html)
+
+将 HTML 保存后用浏览器打开，无需账号或安装。做完盲测，可以试着删掉一条 final，再把“超支一分钱”换成“重叠一分钟”。[270 份等权输入](demo/README.md)中，只看到命令码，即便事后按组猜最常见的预算与时间判定，最多猜中 117 份。加上各状态数量后最多猜中 250 份。这是固定样本上的信息限制，不能用来推断模型准确率。
+
+## 看一眼真实的插件事件
+
+下面的 Trip Card 是可离线安装的 DSH 原生插件，采用独立的 40 元样例。互动页中的命令行练习采用 80 元样例。
+
 同一条 `completed`，够不够让调度器把任务标绿？先看两次真实的工具调用。
 
 | [Trip Card](trip-card/) | DSH 进程 | 工具 | Python | 预算 | 时间 | 交通 |
@@ -17,15 +29,17 @@
 
 - [按题复核](kit/README.md) · 两版真实宿主各有 13 份可判读结果、2 份明确无报告的错误、3 份应当暂缓的边界结果。每版另跑 85 项合成变异。
 - [独立判读](blind/) · GLM-5.3-Flash 在 Pi Coding Agent 中判读 18 条断言，漏掉一条人为删去 final 的样例。另有一次真实的限定工具日志交付。DSH 只接入本地模拟服务。
-- [社区和基准](research/) · 15,870 条公开讨论的标题与元数据。附测试预算未达标、没有有效样本及检查放行多余字段的记录。
+- [社区和基准](research/) · 15,870 条公开讨论的标题与元数据。附[49 个进程的时长复核](research/HOST.md)、启动失败记录和验收器放行多余字段的对照。
 
 ## 从一次离线验证开始
 
-下载本仓库，在根目录用 Python 3.12+ 重评公开摘要。只用标准库。已有 Node 时还会执行三个 JS 测试。不会安装依赖、启动模型或访问账户。
+下载本仓库，在根目录用 Python 3.12+ 重评公开摘要、复算基准并核对互动页能否逐字节重建。Python 部分只用标准库。已有 Node 时还会执行三个 JS 测试。不会安装依赖、启动模型或访问账户。
 
 ```sh
 python -I -B -X utf8 verify.py
 ```
+
+有 TripVerify 0.3.0 的开发者可以再运行 `python -I -B -X utf8 kit/one_change.py`。它只改第二张票的价格。请回传系统、版本和四行前后差异，无须提供工作目录或会话。
 
 只想看小插件，可以直接用 Node 24 运行下列命令。
 

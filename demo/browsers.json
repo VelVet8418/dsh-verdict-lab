@@ -1,0 +1,80 @@
+[
+  {
+    "browser": "chromium",
+    "version": "143.0.7499.4",
+    "width": 1440,
+    "height": 900,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  },
+  {
+    "browser": "chromium",
+    "version": "143.0.7499.4",
+    "width": 390,
+    "height": 844,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  },
+  {
+    "browser": "firefox",
+    "version": "144.0.2",
+    "width": 1440,
+    "height": 900,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  },
+  {
+    "browser": "firefox",
+    "version": "144.0.2",
+    "width": 390,
+    "height": 844,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  },
+  {
+    "browser": "webkit",
+    "version": "26.0",
+    "width": 1440,
+    "height": 900,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  },
+  {
+    "browser": "webkit",
+    "version": "26.0",
+    "width": 390,
+    "height": 844,
+    "choices": 3,
+    "events": 8,
+    "signals": 6,
+    "notes": 6,
+    "sources": 4,
+    "jsErrors": 0,
+    "remoteRequests": 0
+  }
+]
