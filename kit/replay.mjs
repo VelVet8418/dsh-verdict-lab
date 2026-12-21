@@ -1,6 +1,7 @@
 // Windows-only scripted integration. Keep this runner and score.py outside each case.
 import { execFile as exec, execFileSync } from 'node:child_process'
 import { promisify } from 'node:util'
+import { tmpdir } from 'node:os'
 import { join, dirname, resolve, basename } from 'node:path'
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import {digest,sha256,extract,echoState,rendered,normalize,warning} from './evidence.mjs'
@@ -24,7 +25,10 @@ await stat(output).then(() => {throw Error('Use a new capture filename')},e=>{if
 const here = import.meta.dirname
 const vendorPin='58d1e7552c6789a8e4d400d1ca2d18c3018ae8555f4569f93fa601358b3863f2'
 assert.equal(sha256(await readFile(join(here,'vendor/mock.ts'))),vendorPin,'mock source mismatch')
-const work = await mkdtemp(join(here, '.run-'))
+// A deep checkout can put the host's private LOCALAPPDATA under a long path on Windows.
+const temp = resolve(tmpdir())
+const workRoot = temp.length < here.length ? temp : here
+const work = await mkdtemp(join(workRoot, '.run-'))
 const fakeKey = 'offline-example-only'
 const marker = 'END_OF_SCRIPT'
 const isJs = /\.m?js$/.test(cli)
@@ -211,6 +215,6 @@ try {
     process.exitCode=score.code
   } else console.log('Control subset only. Re-run with --all to score.')
 } finally {
-  if (dirname(resolve(work))===here && /^\.run-[a-zA-Z0-9]+$/.test(basename(work)))
+  if (dirname(resolve(work))===workRoot && /^\.run-[a-zA-Z0-9]+$/.test(basename(work)))
     await rm(work,{recursive:true,force:true,maxRetries:5,retryDelay:500})
 }

@@ -85,6 +85,8 @@ git clone --no-checkout https://github.com/VelVet8418/cite-or-die.git $ledger
 
 准备好后，仅本机回环。使用新输出文件名，避免覆盖历史。
 
+Windows 上，运行器在系统临时目录和本目录中选择路径较短的一处，新建独立工作目录。每个宿主都有自己的 `LOCALAPPDATA`。本机曾在这个路径较长时观察到宿主在首次请求前退出。如遇相同现象，可在新的 PowerShell 窗口中将 `TEMP` 和 `TMP` 指向一个较短的可写目录再试。这个单机观察不能确定原因或通用长度上限。
+
 ```powershell
 & $py -I -B -X utf8 grid.py --run
 node replay.mjs --direct $cli $py $ledger direct-new.json
