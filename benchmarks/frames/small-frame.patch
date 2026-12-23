@@ -1,0 +1,29 @@
+diff --git a/packages/session/session-persistence-jsonl/src/zstd.ts b/packages/session/session-persistence-jsonl/src/zstd.ts
+--- a/packages/session/session-persistence-jsonl/src/zstd.ts
++++ b/packages/session/session-persistence-jsonl/src/zstd.ts
+@@ -6,13 +6,14 @@
+  */
+ 
+ import {
+-  constants, zstdCompress, zstdDecompress, type ZstdOptions,
++  constants, zstdCompress, zstdCompressSync, zstdDecompress, type ZstdOptions,
+ } from 'node:zlib'
+ import { promisify } from 'node:util'
+ import { NodePrivateZstdFrameDecoder } from './zstd-private-decoder.ts'
+ import { PublicZstdFrameDecoder } from './zstd-public-decoder.ts'
+ 
+ const ZSTD_MAGIC = 0xFD2FB528
++const SYNC_FRAME_MAX_BYTES = 8192
+ const zstdCompressAsync = promisify(zstdCompress)
+ const zstdDecompressAsync = promisify(zstdDecompress)
+ const CHECKSUM_OPTIONS: ZstdOptions = {
+@@ -109,6 +110,9 @@
+  * @returns the complete encoded frame.
+  */
+ export async function compressZstdFrame(input: Buffer | string): Promise<Buffer> {
++  if (input.length <= SYNC_FRAME_MAX_BYTES && Buffer.byteLength(input) <= SYNC_FRAME_MAX_BYTES) {
++    return zstdCompressSync(input, CHECKSUM_OPTIONS)
++  }
+   return zstdCompressAsync(input, CHECKSUM_OPTIONS)
+ }
+ 

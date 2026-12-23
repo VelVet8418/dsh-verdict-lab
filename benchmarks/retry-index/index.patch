@@ -1,0 +1,47 @@
+diff --git a/packages/session/session-format-v3-to-v4/src/relationships.ts b/packages/session/session-format-v3-to-v4/src/relationships.ts
+--- a/packages/session/session-format-v3-to-v4/src/relationships.ts
++++ b/packages/session/session-format-v3-to-v4/src/relationships.ts
+@@ -70,9 +70,8 @@
+   readonly dispatches = new Map<string, { data: SessionFormatJsonObject; settled: boolean }>()
+   /** Latest scheduled attempt by provider, then policyKey; Map keys compare these JSON values as `===` does. */
+   readonly retryChains = new Map<SessionFormatJsonValue | undefined, Map<SessionFormatJsonValue | undefined, ScheduledRetry>>()
+-  /** Scheduled attempts by `[retryId, retry]`. */
+-  readonly scheduledRetries = new Map<string, ScheduledRetry>()
+-  readonly retryIds = new Set<string>()
++  /** Dense, one-based retry history per id, including attempts whose starts arrive late. */
++  readonly scheduledRetries = new Map<string, ScheduledRetry[]>()
+   readonly commands = new Set<string>()
+   readonly orphanCompactions = new Set<number>()
+ 
+@@ -213,9 +212,10 @@
+   retry(event: SessionFormatEvent, data: SessionFormatJsonObject): void {
+     const id = text(data['retryId'], 'retryId')
+     const attempt = sessionFormatCount(data['retry'], 'retry')
+-    const key = JSON.stringify([id, attempt])
++    const history = this.scheduledRetries.get(id)
+     if (event.type === 'llm/retry-started') {
+-      const scheduled = this.scheduledRetries.get(key)
++      const scheduled = history !== undefined && attempt > 0 && attempt <= history.length
++        ? history[attempt - 1] : undefined
+       if (scheduled === undefined) throw new SessionFormatError('llm/retry-started pairs no prior scheduled attempt')
+       if (scheduled.turn !== data['turn'] || scheduled.step !== data['step']) throw new SessionFormatError('llm/retry-started changes scheduled coordinates')
+       if (scheduled.started) throw new SessionFormatError('llm/retry-started repeats one scheduled attempt')
+@@ -235,14 +235,14 @@
+     const latest = chains.get(data['policyKey'])
+     const prior = latest !== undefined && latest.turn === data['turn'] && latest.step === data['step'] ? latest : undefined
+     if (attempt !== (prior === undefined ? 1 : prior.retry + 1)) throw new SessionFormatError('llm/retry skips its policy attempt sequence')
+-    if (prior === undefined ? this.retryIds.has(id) : prior.retryId !== id) {
++    if (prior === undefined ? history !== undefined : prior.retryId !== id) {
+       throw new SessionFormatError('llm/retry must keep one retryId per policy chain')
+     }
+-    // The checks above admit each retryId into one chain with increasing attempts, so `key` is new.
++    // The checks above admit each retryId into one chain with increasing attempts, so the next slot is attempt - 1.
+     const scheduled = { retryId: id, retry: attempt, turn: data['turn'], step: data['step'], started: false }
+     chains.set(data['policyKey'], scheduled)
+-    this.scheduledRetries.set(key, scheduled)
+-    this.retryIds.add(id)
++    if (history === undefined) this.scheduledRetries.set(id, [scheduled])
++    else history.push(scheduled)
+   }
+ 
+   compact(event: SessionFormatEvent, data: SessionFormatJsonObject): void {

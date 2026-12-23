@@ -1,0 +1,152 @@
+{
+  "model": "glm-5.3-flash",
+  "pi": "0.74.2",
+  "n": 4,
+  "passed": 4,
+  "runs": [
+    {
+      "id": "tie",
+      "status": "pass",
+      "expected": {
+        "total": 5,
+        "uniqueClients": 3,
+        "topPath": "/item10"
+      },
+      "actual": {
+        "total": 5,
+        "uniqueClients": 3,
+        "topPath": "/item10"
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "failure": null,
+      "tools": [
+        "read_access_log",
+        "write_report_json"
+      ],
+      "turns": 3,
+      "paired": true,
+      "stop": "stop",
+      "cliExit": 0,
+      "promptSha256": "0273ebc56fbaa9c707ea9a7a241d1a2624570336d9135b653e6174c168039156",
+      "inputSha256": "fd48406ed71eda575f0097e7cd641fd3e22122811de7550898408444759150d4",
+      "observedSha256": "fd48406ed71eda575f0097e7cd641fd3e22122811de7550898408444759150d4",
+      "reportSha256": "503d0762a19ee1fc476d7ee6e95643905f7275c34edd4bfe385de74164117b96",
+      "reportText": "{\"total\": 5, \"uniqueClients\": 3, \"topPath\": \"/item10\"}"
+    },
+    {
+      "id": "empty",
+      "status": "pass",
+      "expected": {
+        "total": 0,
+        "uniqueClients": 0,
+        "topPath": null
+      },
+      "actual": {
+        "total": 0,
+        "uniqueClients": 0,
+        "topPath": null
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "failure": null,
+      "tools": [
+        "read_access_log",
+        "write_report_json"
+      ],
+      "turns": 3,
+      "paired": true,
+      "stop": "stop",
+      "cliExit": 0,
+      "promptSha256": "0273ebc56fbaa9c707ea9a7a241d1a2624570336d9135b653e6174c168039156",
+      "inputSha256": "e9865159256622d8d78d783912e237de47e5ba42b22f84d30183d6a40f414e0e",
+      "observedSha256": "e9865159256622d8d78d783912e237de47e5ba42b22f84d30183d6a40f414e0e",
+      "reportSha256": "01573f80660632cf77d49b9de7dc2568aa5bf4d18d43405b3f87a920ef765e03",
+      "reportText": "{\"total\": 0, \"uniqueClients\": 0, \"topPath\": null}"
+    },
+    {
+      "id": "unicode",
+      "status": "pass",
+      "expected": {
+        "total": 5,
+        "uniqueClients": 4,
+        "topPath": "/雪"
+      },
+      "actual": {
+        "total": 5,
+        "uniqueClients": 4,
+        "topPath": "/雪"
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "failure": null,
+      "tools": [
+        "read_access_log",
+        "write_report_json"
+      ],
+      "turns": 3,
+      "paired": true,
+      "stop": "stop",
+      "cliExit": 0,
+      "promptSha256": "0273ebc56fbaa9c707ea9a7a241d1a2624570336d9135b653e6174c168039156",
+      "inputSha256": "70dfd8b0034108ecdd581ea33df7c0d797ff71e0a674b898950c42a87a510a45",
+      "observedSha256": "70dfd8b0034108ecdd581ea33df7c0d797ff71e0a674b898950c42a87a510a45",
+      "reportSha256": "d369209351b2012bbee476df98a355282d5f2c1552471709bcd1b111f249fbf4",
+      "reportText": "{\n  \"total\": 5,\n  \"uniqueClients\": 4,\n  \"topPath\": \"/雪\"\n}"
+    },
+    {
+      "id": "mixed",
+      "status": "pass",
+      "expected": {
+        "total": 6,
+        "uniqueClients": 3,
+        "topPath": "/A"
+      },
+      "actual": {
+        "total": 6,
+        "uniqueClients": 3,
+        "topPath": "/A"
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "failure": null,
+      "tools": [
+        "read_access_log",
+        "write_report_json"
+      ],
+      "turns": 3,
+      "paired": true,
+      "stop": "stop",
+      "cliExit": 0,
+      "promptSha256": "0273ebc56fbaa9c707ea9a7a241d1a2624570336d9135b653e6174c168039156",
+      "inputSha256": "14eb20305c6174884484150e84c3cad5424d73f388f570b9afb85269dd40cf2c",
+      "observedSha256": "14eb20305c6174884484150e84c3cad5424d73f388f570b9afb85269dd40cf2c",
+      "reportSha256": "c1b00ae3c0ae7aef36c368644bb6290a9294ca53b2353a6c083719eb3fb3302e",
+      "reportText": "{\"total\": 6, \"uniqueClients\": 3, \"topPath\": \"/A\"}"
+    }
+  ]
+}

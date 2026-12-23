@@ -1,0 +1,50 @@
+diff --git a/packages/boot/app-boot/tests/compile-resolution.spec.ts b/packages/boot/app-boot/tests/compile-resolution.spec.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/boot/app-boot/tests/compile-resolution.spec.ts
+@@ -0,0 +1,45 @@
++/** A fresh registration should take one real-path snapshot per installation entry. */
++import { mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join } from 'node:path'
++import { expect, it, vi } from 'vitest'
++import { installRuntimeInterception } from '../src/profile-resolution/resolver.ts'
++import type { RuntimeResolution } from '../src/profile.ts'
++
++vi.mock('node:fs', async importOriginal => {
++  const fs = await importOriginal<typeof import('node:fs')>()
++  return { ...fs, realpathSync: Object.assign(vi.fn(fs.realpathSync), { native: fs.realpathSync.native }) }
++})
++
++it('reads each installed directory once per registration and refreshes on the next registration', () => {
++  const root = mkdtempSync(join(tmpdir(), 'dsh-resolution-'))
++  try {
++    const profilesDir = join(root, 'profiles')
++    const profileDir = join(profilesDir, 'web')
++    const installed = join(root, 'installed')
++    const local = join(root, 'local')
++    for (const dir of [profileDir, installed, local]) mkdirSync(dir, { recursive: true })
++    const declarer = join(root, 'package.json')
++    const resolution: RuntimeResolution = {
++      profilesDir, profileDir, linkedRoots: [], localPackageNames: [],
++      entries: [
++        { name: 'installed', packageDir: installed, version: '1.0.0', declarer, scope: 'installation' },
++        { name: 'local', packageDir: local, version: '1.0.0', declarer, scope: 'profile' },
++      ],
++    }
++    const spy = vi.mocked(realpathSync)
++    const counts = []
++    for (let i = 0; i < 2; i++) {
++      spy.mockClear()
++      const registration = installRuntimeInterception(resolution)
++      try {
++        counts.push([installed, local].map(dir => spy.mock.calls.filter(([path]) => path === dir).length))
++      } finally {
++        registration.dispose()
++      }
++    }
++    expect(counts).toEqual([[1, 1], [1, 1]])
++  } finally {
++    rmSync(root, { recursive: true, force: true })
++  }
++})

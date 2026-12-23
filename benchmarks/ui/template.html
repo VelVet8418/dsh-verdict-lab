@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:; connect-src 'none'">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>DSH Verdict Lab · 计时与验收</title>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<a id="skip" href="#content">跳至正文</a>
+<div class="sheet">
+<header>
+  <div class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 38 35" aria-hidden="true"><path fill="currentColor" d="M0 30V16h7v14zm11 0V9h7v21zm11 0V2h7v28z"/><path d="M0 34h38M33 2h5v5" fill="none" stroke="var(--orange)" stroke-width="2.2"/></svg>
+      DSH Verdict Lab
+    </div>
+    <span id="issue"></span>
+    <div class="tools">
+      <button type="button" id="download"></button>
+      <button type="button" id="language" lang="en">English</button>
+    </div>
+  </div>
+  <nav id="pages"></nav>
+</header>
+<main id="content" tabindex="-1"></main>
+<noscript>请启用 JavaScript 后离线打开此文件。Enable JavaScript to view these local records.</noscript>
+<footer id="notes"></footer>
+</div>
+<script type="application/json" id="records">{{data}}</script>
+<script>
+{{scripts}}
+</script>
+</body>
+</html>

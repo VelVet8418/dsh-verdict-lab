@@ -1,0 +1,53 @@
+.peer-wrap { color: var(--ink); overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.peer-wrap .peer-headline { font-size: clamp(22px, 3vw, 32px); margin: 0 0 8px }
+.peer-lead, .peer-foot, .peer-status, .peer-guide p { color: var(--muted); line-height: 1.6; margin: 8px 0 16px }
+.peer-controls, .peer-amount { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.peer-controls .peer-button, .peer-choose, .peer-day {
+  box-sizing: border-box; display: inline-flex; align-items: center; max-width: 100%;
+  min-height: 42px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600;
+  color: var(--ink); border: 1px solid var(--muted); border-radius: 3px; background: transparent; cursor: pointer;
+}
+.peer-choose { position: relative; background: var(--teal); border-color: var(--teal); color: white; overflow: hidden }
+.peer-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+.peer-controls .peer-button:disabled { cursor: default; opacity: .55 }
+.peer-button:enabled:hover, .peer-row summary:hover { background: #0075680b }
+.peer-choose:focus-within, .peer-wrap :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px }
+.peer-guide { margin: 14px 0; font-size: 14px }
+.peer-guide summary { color: var(--teal); cursor: pointer; width: fit-content }
+.peer-guide code { white-space: pre-wrap; overflow-wrap: anywhere }
+.peer-error { color: var(--orange); font-weight: bold }
+.peer-error:empty { display: none }
+.peer-grid { display: grid; grid-template-columns: minmax(0,1.05fr) repeat(2,minmax(0,1fr)); align-items: center; gap: 8px clamp(12px,3vw,36px) }
+.peer-head { border-block: 1px solid var(--ink); padding: 12px 0 }
+.peer-heading, .peer-caption, .peer-key { display: grid; gap: 4px; align-content: center; min-width: 0 }
+.peer-heading, .peer-caption span, .peer-key span, .peer-foot, .peer-index, .peer-status, .peer-absent { font-size: 13px; color: var(--muted) }
+.peer-heading b { color: var(--ink); font-size: 15px }
+.peer-day { min-height: 34px; width: fit-content; padding: 4px; color: var(--ink) }
+.peer-row { border-bottom: 1px solid var(--line) }
+.peer-row > summary { list-style: none; cursor: pointer; padding: 16px 0 }
+.peer-row > summary::-webkit-details-marker { display: none }
+.peer-key { position: relative; padding-left: 20px; line-height: 1.45; font-size: 15px }
+.peer-key::before { position: absolute; content: '+'; color: var(--teal); font-size: 18px; line-height: 1.2 }
+.peer-row[open] .peer-key::before { content: '−' }
+.peer-amount, .peer-missing { font-size: 13px }
+.peer-number, .peer-sample { font-family: var(--mono, monospace) }
+.peer-number { font-size: clamp(16px, 2vw, 20px) }
+.peer-ok { color: var(--teal) }
+.peer-over, .peer-missing { color: var(--orange) }
+.peer-rail { position: relative; height: 5px; margin: 8px 0 4px; background: var(--line) }
+.peer-rail i { position: absolute; height: 100%; background: currentColor }
+.peer-rail .peer-tick, .peer-rail .peer-zero { top: -4px; height: 13px; width: 2px; color: var(--ink) }
+.peer-rail .peer-zero { color: var(--muted); width: 1px }
+.peer-detail { padding: 4px 0 14px; font-size: 14px }
+.peer-detail .peer-grid { padding: 5px 0 }
+.peer-detail .peer-grid:last-child { border-top: 1px solid var(--line); margin-top: 6px }
+.peer-foot { margin-top: 18px; max-width: 88ch }
+@media (max-width: 640px) {
+  .peer-head, .peer-row > summary { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .peer-caption, .peer-key { grid-column: 1/-1 }
+  .peer-caption, .peer-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px }
+  .peer-key::before { left: 0 }
+  .peer-detail .peer-grid { grid-template-columns: minmax(0,.7fr) repeat(2,minmax(0,1fr)); font-size: 12px }
+  .peer-day { font-size: 13px; width: 100%; padding: 3px 0 }
+  .peer-amount { gap: 2px 6px }
+}

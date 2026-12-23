@@ -1,6 +1,8 @@
 # 在浏览器里验收两条命令
 
-[下载单文件 HTML](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab.html)，保存后在浏览器打开。已下载源码可以直接打开根目录的 [index.html](../index.html)。无需构建、联网、模型或凭据。点击明确标注的 GitHub 和来源链接才会访问外部网页。
+另有[跨平台基准与验收页](../benchmarks/)，可查看 Linux 与 Windows 的逐次计时和配对实验。
+
+[下载单文件 HTML](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab.html)，保存后在浏览器打开。已下载源码可以直接打开根目录的 [index.html](../index.html)。无需构建、联网、模型或凭据。点击明确标注的 GitHub 和来源链接才会访问外部网页。
 
 1. **同码盲测。** 按 A、B、C 选择，揭开两张命令回执，再对照 [rc.4 实测](../kit/records/rc4.json)里的 B 和 T1-99。
 2. **缺失事件。** 对照 R12 和 R03，两个输入保留同一份命令报告。R03 是故意删除终态证据的负对照。[模型原始判词](../blind/review-first.json)漏掉了这一次改动。沿左侧按钮还可以检查 3 条真实的宿主边界结果。

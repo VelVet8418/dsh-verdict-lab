@@ -1,0 +1,113 @@
+/* Print-inspired layout for the standalone report. */
+:root {
+  --ink: #172d32; --muted: #516766; --paper: #f8f7f1;
+  --line: #d9ddd3; --teal: #007568; --orange: #bb4a26;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --serif: Georgia, 'Noto Serif SC','Songti SC','SimSun',serif;
+}
+* { box-sizing: border-box }
+body { background: var(--paper); margin: 0; color: var(--ink); font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; font-size: 16px; font-variant-numeric: tabular-nums }
+button,select,input { font: inherit; color: inherit }
+button,select,summary { cursor: pointer }
+button { background: transparent; border: 0 }
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 4px }
+a:hover { color: var(--ink) }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px }
+:disabled { cursor: default }
+[hidden] { display: none !important }
+::selection { color: white; background: var(--teal) }
+#skip { position: fixed; left: 1rem; top: -10rem; padding: 12px; background: var(--paper); z-index: 8 }
+#skip:focus { top: 4px }
+.sheet { margin: 0 auto; max-width: 1216px; padding: 0 clamp(14px,4vw,48px) }
+header { border-top: 5px solid var(--ink); margin-bottom: clamp(22px,3vw,38px) }
+.mast,.brand,.tools,#pages,.toolbar,.controls,.seg,.legend,.topline { display: flex; flex-wrap: wrap; align-items: center }
+.mast { gap: 12px 26px; border-bottom: 1px solid var(--ink); padding: 22px 0 17px }
+.brand { font: bold clamp(23px,3.4vw,34px)/1 var(--serif); letter-spacing: -.04em; gap: 12px; align-items: baseline }
+.brand svg { width: .97em; height: .94em; color: var(--teal) }
+#issue { color: var(--muted); font-size: 13px }
+.tools { margin-left: auto; gap: 8px; font-size: 14px }
+.tools button { padding: 7px 9px; font-weight: 600 }
+#download { display: flex; gap: 6px; align-items: center; color: var(--teal) }
+#language { border: 1px solid var(--muted); border-radius: 3px }
+#pages { border-bottom: 1px solid var(--line); gap: 0 clamp(12px,4vw,52px) }
+#pages a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: clamp(14px,1.6vw,16px); padding: 16px 0 13px; border-bottom: 3px solid transparent; line-height: 1.35 }
+#pages a span { font: 12px var(--mono); margin-right: .6em }
+#pages a[aria-current],#pages a:hover { color: var(--teal); border-color: currentColor }
+main { min-width: 0; overflow-wrap: anywhere }
+main:focus { outline: none }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--muted); border-top: 2px solid var(--ink); margin: 48px 0 0; padding: 20px 0 36px; font-size: 13px; line-height: 1.7 }
+footer a { margin-right: 16px }
+.vh { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden }
+.toolbar,.topline { justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.controls { gap: 8px 18px }
+.seg { gap: 0; max-width: 100%; width: fit-content; border: 1px solid var(--muted); border-radius: 3px; font-size: 14px }
+.seg button { flex: 1 1 auto; padding: 8px 14px; min-height: 37px; font-weight: 600; line-height: 1.3 }
+.seg button[aria-pressed=true] { background: var(--ink); color: white }
+.seg button:hover:not([aria-pressed=true]),.tools button:hover,.grid-row:hover { background: #0075680c }
+.label,.foot,.subtle { color: var(--muted); font-size: 14px; line-height: 1.6 }
+.label,.mono { font-family: var(--mono) }
+.title { font: bold clamp(30px,4.4vw,52px)/1.25 var(--serif); margin: 20px 0 10px; letter-spacing: -.03em; text-wrap: balance }
+.title em { color: var(--teal); font-style: normal }
+.intro { margin: 10px 0 24px; color: var(--muted); max-width: 82ch; line-height: 1.75 }
+.section { margin-top: 42px; border-top: 1px solid var(--ink); padding-top: 22px }
+.section h2 { font-size: clamp(21px,2.55vw,28px); margin: 0; line-height: 1.3; letter-spacing: -.03em }
+.section h3 { margin: 20px 0 8px; font-size: 17px; line-height: 1.4 }
+.section .subtle { margin: 8px 0 18px; max-width: 85ch }
+.legend { gap: 6px 20px; color: var(--muted); font-size: 13px; line-height: 1.7 }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.swatch { display: inline-block; height: 11px; width: 11px; background: currentColor }
+.warn { color: var(--orange) }
+.good { color: var(--teal) }
+.lab-note { padding: 12px 16px; border-left: 3px solid var(--teal); background: #00756808; line-height: 1.65; font-size: 14px; margin: 14px 0; color: var(--ink) }
+.lab-note.risk { border-color: var(--orange); background: #bb4a2606 }
+.fold { margin-top: 16px; border-top: 1px solid var(--line) }
+.fold > summary { color: var(--teal); padding: 14px 0; font-weight: 600; font-size: 15px }
+.btable { border-collapse: collapse; width: 100%; text-align: right; table-layout: fixed; font-size: 14px; line-height: 1.5 }
+.btable :is(td,th) { padding: 10px 8px; border-bottom: 1px solid var(--line); font-family: var(--mono) }
+.btable th { font-family: inherit; font-size: 13px; font-weight: 600 }
+.btable :is(td,th):first-child { text-align: left; padding-left: 0; font-family: inherit }
+.btable :is(td,th):last-child { padding-right: 0 }
+.btable thead th { color: var(--muted); border-bottom-color: var(--ink) }
+.btable small { display: block; font: 12px/1.5 var(--mono); color: var(--muted) }
+.btable tbody tr:hover { background: #00756808 }
+@media (max-width: 810px) {
+  #issue { display: none }
+  #pages { justify-content: space-between; gap: 0 12px }
+  #pages a span { display: none }
+  .mast { padding-block: 16px }
+}
+@media (max-width: 610px) {
+  .mast { gap: 10px; padding-block: 12px }
+  .tools { font-size: 13px; gap: 2px }
+  .brand { gap: 7px }
+  .tools button { padding: 6px }
+  #pages { justify-content: flex-start; column-gap: 18px; padding: 4px 0 }
+  #pages a { padding: 9px 0 7px; line-height: 1.2 }
+  .intro { font-size: 15px; margin-bottom: 18px }
+  .label,.subtle,.foot { font-size: 13px }
+  .section { margin-top: 26px; padding-top: 16px }
+  .seg button { padding: 8px 11px; min-height: 39px }
+  .btable { font-size: 12px }
+  .btable :is(td,th) { padding: 9px 3px }
+  .btable th { font-size: 12px }
+  .btable small { font-size: 11px }
+  .toolbar { margin-bottom: 12px }
+  .legend { font-size: 12px; gap: 4px 13px }
+}
+@media (max-width: 420px) {
+  .tools { width: 100%; justify-content: space-between }
+  #pages { column-gap: 15px }
+  #pages a { font-size: 13px }
+  html[lang=zh-CN] #pages { justify-content: space-between; column-gap: 6px }
+}
+@media screen and (max-width: 700px) {
+  #pages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 6px }
+  #pages a { text-align: center; font-size: clamp(12px,3.45vw,14px); padding: 10px 0 8px }
+  #pages a[aria-current] { background: #0075680a }
+}
+@media print {
+  body { background: white }
+  .tools, #pages, #skip { display: none }
+  .btable, .profile-plot { break-inside: avoid }
+  * { print-color-adjust: exact }
+}

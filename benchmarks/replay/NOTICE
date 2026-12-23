@@ -1,0 +1,29 @@
+DeepSeek Harness paired SDK replay
+Copyright (c) 2026 DeepSeek. MIT terms are reproduced in LICENSE.upstream.
+https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b
+
+worker.mjs adapts benchmarks/agent-continuation/profile-continuation.worker.ts.
+model.mjs adapts benchmarks/agent-continuation/profile-adapter.ts and the
+response and synthetic result fixtures in benchmarks/agent-continuation/workload.ts.
+The JavaScript replay uses a private profile, per-turn timers, local scripted
+responses and post-close validation of decoded output and event counts.
+
+variants.mjs reads, copies or transforms selected files at runtime from the
+following npm packages at 0.3.0-rc.4. The installed packages remain unchanged.
+
+@deepseek-ai/dsh                         package.json, lib/bin*.js, lib/profile-boot*.js
+@deepseek-ai/dsh-sdk-client              lib/index.js
+@deepseek-ai/dsh-app-boot                lib/index.js
+@deepseek-ai/dsh-session-persistence-jsonl  lib/index.js
+@deepseek-ai/dsh-llm                     LlmAdapter as a runtime dependency
+
+The loader uses the resolver derived from
+packages/boot/app-boot/src/profile-resolution/resolver.ts on both sides.
+The experimental encoder and timing markers target
+packages/session/session-persistence-jsonl/src/zstd.ts and src/index.ts.
+See ../resolver/NOTICE and ../frames/NOTICE for the extracted source files.
+latency.mjs uses the codec from ../frames. No npm distribution is bundled here.
+
+Community adaptations, orchestration and measurements were prepared with AI
+assistance under the repository MIT license. This experiment is unaffiliated
+with the upstream project and is not a supported release or official benchmark.

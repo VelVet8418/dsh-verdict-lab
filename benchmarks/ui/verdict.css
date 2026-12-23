@@ -1,0 +1,335 @@
+.verdict-page {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.verdict-page *,
+.verdict-page *::before {
+  box-sizing: border-box;
+}
+.verdict-page h2 {
+  font-size: clamp(1.25rem, 3.2cqi, 1.8rem);
+  font-weight: 690;
+  line-height: 1.28;
+  margin: 0;
+  letter-spacing: -.025em;
+}
+.verdict-page .verdict-copy {
+  font-size: .925rem;
+  line-height: 1.7;
+  margin: 14px 0;
+  max-width: 76ch;
+  color: var(--muted);
+}
+.verdict-part {
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 30px;
+  padding: 0 0 24px;
+}
+.verdict-head,
+.verdict-choose,
+.verdict-switch,
+.verdict-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.verdict-head {
+  justify-content: space-between;
+}
+.verdict-switch {
+  gap: 0;
+}
+.verdict-switch .verdict-unit,
+.verdict-choose .verdict-task {
+  width: auto;
+  height: auto;
+  border: 1px solid var(--muted);
+  min-height: 42px;
+  background: var(--paper);
+  box-shadow: none;
+  border-radius: 3px;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.verdict-switch .verdict-unit:first-child {
+  border-radius: 3px 0 0 3px;
+}
+.verdict-switch .verdict-unit:last-child {
+  border-radius: 0 3px 3px 0;
+  margin-left: -1px;
+}
+.verdict-switch .verdict-unit[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.verdict-page :is(button, select, summary):focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  position: relative;
+  z-index: 1;
+}
+.verdict-page :is(button, summary):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.verdict-chart {
+  --indent: 220px;
+  --groups: minmax(0, 8fr) minmax(0, 2fr) minmax(0, 5fr);
+  margin: 26px 0 14px;
+}
+.verdict-chart.verdict-by-check {
+  --groups: minmax(0, 39fr) minmax(0, 6fr) minmax(0, 17fr);
+}
+.verdict-scale,
+.verdict-cells {
+  display: grid;
+  grid-template-columns: var(--groups);
+  gap: 12px;
+}
+.verdict-scale {
+  margin-left: var(--indent);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.verdict-scale span {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.verdict-band {
+  display: grid;
+  grid-template-columns: var(--indent) minmax(0, 1fr);
+  margin-top: 12px;
+  align-items: center;
+}
+.verdict-key {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  justify-content: space-between;
+  padding-right: 18px;
+  font-size: .9rem;
+}
+.verdict-key strong {
+  font: 650 1.3rem var(--mono);
+}
+.verdict-pack,
+.verdict-slab {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+.verdict-slab {
+  flex: 1;
+  gap: 1px;
+  height: 27px;
+}
+.verdict-by-check .verdict-slab {
+  display: contents;
+}
+.verdict-by-check .verdict-pack {
+  gap: 2px;
+}
+.verdict-by-check .verdict-slab + .verdict-slab span:first-child {
+  margin-left: 3px;
+}
+.verdict-slab span {
+  flex: 1;
+  min-width: 0;
+  height: 27px;
+}
+.verdict-yes,
+.verdict-pass::before {
+  background: var(--teal);
+}
+.verdict-no,
+.verdict-fail::before {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--orange) 3px 4px);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+.verdict-legend {
+  margin: 15px 0 0 var(--indent);
+  color: var(--muted);
+  font-size: .81rem;
+  line-height: 1.5;
+  column-gap: 18px;
+  row-gap: 4px;
+}
+.verdict-pass::before,
+.verdict-fail::before {
+  display: inline-block;
+  content: "";
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.verdict-choose {
+  margin-top: 23px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.verdict-choose .verdict-task {
+  max-width: 100%;
+  min-width: 0;
+  font: .84rem var(--mono);
+}
+.verdict-page table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: .88rem;
+  table-layout: fixed;
+  line-height: 1.45;
+}
+.verdict-page :is(th, td) {
+  text-align: right;
+  white-space: normal;
+  padding: 9px 3px 9px 9px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.verdict-page tr > :first-child {
+  text-align: left;
+  padding-left: 0;
+  width: 45%;
+}
+.verdict-page .verdict-checks tr > :first-child {
+  width: 64%;
+}
+.verdict-page .verdict-fields tr > :first-child {
+  width: 26%;
+}
+.verdict-page thead th {
+  color: var(--muted);
+  font-size: .83rem;
+  font-weight: 500;
+}
+.verdict-page tbody th {
+  font-weight: 500;
+}
+.verdict-page .verdict-checks tbody th,
+.verdict-page .verdict-assertions td,
+.verdict-page .verdict-summary td,
+.verdict-page .verdict-fields td:not(:last-child),
+.verdict-sequence {
+  font-family: var(--mono);
+  font-size: .84rem;
+}
+.verdict-page .verdict-negative {
+  color: var(--orange);
+  font-weight: 700;
+}
+.verdict-positive {
+  color: var(--teal);
+}
+.verdict-page details {
+  border-top: 1px solid var(--line);
+}
+.verdict-page summary {
+  cursor: pointer;
+  padding: 14px 3px;
+  font-weight: 600;
+  font-size: .94rem;
+}
+.verdict-page summary::marker {
+  color: var(--teal);
+}
+.verdict-sequence {
+  font-weight: 400;
+  margin-left: 20px;
+  color: var(--muted);
+}
+.verdict-receipt strong {
+  float: right;
+}
+@container (max-width: 760px) {
+  .verdict-chart {
+    --indent: 0px;
+  }
+  .verdict-band {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .verdict-scale,
+  .verdict-cells {
+    gap: 6px;
+  }
+  .verdict-scale span {
+    text-align: center;
+    line-height: 1.25;
+  }
+  .verdict-key {
+    padding-right: 0;
+  }
+  .verdict-key strong {
+    font-size: 1.12rem;
+  }
+  .verdict-scale {
+    font-size: .75rem;
+  }
+  .verdict-by-check .verdict-pack {
+    gap: 1px;
+  }
+  .verdict-page .verdict-task {
+    font-size: .78rem;
+    padding: 8px 5px;
+  }
+  .verdict-by-check .verdict-slab + .verdict-slab span:first-child {
+    margin-left: 2px;
+  }
+}
+@container (max-width: 530px) {
+  .verdict-scale span {
+    white-space: nowrap;
+    display: flex;
+    justify-content: center;
+  }
+  .verdict-page .verdict-checks tr > :first-child {
+    width: 51%;
+  }
+  .verdict-page .verdict-assertions tr > :first-child {
+    width: 36%;
+  }
+  .verdict-page .verdict-summary tr > :first-child {
+    width: 33%;
+  }
+  .verdict-page :is(th, td),
+  .verdict-page .verdict-checks tbody th,
+  .verdict-page .verdict-assertions td,
+  .verdict-page .verdict-fields td:not(:last-child) {
+    font-size: .76rem;
+    padding: 8px 2px;
+  }
+  .verdict-page .verdict-sequence {
+    display: block;
+    margin: 4px 0 0 16px;
+    font-size: .76rem;
+  }
+  .verdict-page .verdict-receipt summary {
+    position: relative;
+    padding-right: 65px;
+  }
+  .verdict-receipt strong {
+    float: none;
+    position: absolute;
+    top: 14px;
+    right: 0;
+  }
+  .verdict-by-check .verdict-no {
+    box-shadow: none;
+    background: repeating-linear-gradient(135deg, var(--orange) 0 2px, transparent 2px 4px);
+  }
+  .verdict-legend span:last-child {
+    flex-basis: 100%;
+  }
+}

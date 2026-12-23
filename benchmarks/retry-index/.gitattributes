@@ -1,0 +1,2 @@
+# Unified diff context prefixes a single space to the tab-indented npm source.
+runtime.patch whitespace=-blank-at-eol,-space-before-tab

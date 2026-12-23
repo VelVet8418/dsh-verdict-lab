@@ -1,0 +1,12 @@
+diff --git a/packages/session/session-format-v3-to-v4/src/codec.ts b/packages/session/session-format-v3-to-v4/src/codec.ts
+--- a/packages/session/session-format-v3-to-v4/src/codec.ts
++++ b/packages/session/session-format-v3-to-v4/src/codec.ts
+@@ -82,6 +82,8 @@
+  */
+ export function assertV4RowAdmission(row: unknown, knownEventTypes?: ReadonlySet<string>): void {
+   if (isSessionFormatJsonObject(row)) {
++    // Retry rows have no V4 message or retired-syntax slots. Keep framing and lifecycle checks downstream.
++    if ((row['type'] === 'llm/retry' || row['type'] === 'llm/retry-started') && typeof row['seq'] === 'number') return
+     if (row['type'] === 'developer/message' && row['ignorable'] === true
+       && knownEventTypes?.has('developer/message') !== true) return
+     assertV4DeveloperData(row as unknown as SessionFormatEvent)

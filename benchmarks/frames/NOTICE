@@ -1,0 +1,11 @@
+DeepSeek Harness frame experiment
+Upstream: https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b
+Source: packages/session/session-persistence-jsonl/src/zstd.ts
+Copyright (c) 2026 DeepSeek. See LICENSE.upstream (MIT).
+
+small-frame.patch changes the compression dispatch only. codec.mts extracts the
+patched scanner and three codec operations, omitting the two decoder imports,
+decoder interface and factory, and replacing the module annotation.
+small-frame-test.patch, check.mjs, the experiment notes and new examples are
+community work under the repository MIT license. AI-assisted development and review.
+No endorsement or upstream acceptance is implied.

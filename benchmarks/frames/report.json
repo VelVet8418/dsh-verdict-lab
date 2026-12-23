@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-22",
+  "platform": "win32",
+  "arch": "x64",
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "tools": {
+    "typescript": "6.0.3",
+    "vitest": "4.1.11",
+    "@types/node": "22.20.1",
+    "vite": "8.2.2",
+    "tsx": "4.23.13",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.4",
+    "@deepseek-ai/cordis": "4.2.1"
+  },
+  "limitBytes": 8192,
+  "strictOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": [
+      "node"
+    ],
+    "noEmit": true
+  },
+  "observations": {
+    "original": {
+      "zstdTsSha256": "fb5a0a148b0723fba4083670d6ba654794f40a30815593e99a47694df6945cd8",
+      "strictNoEmitExit": 0,
+      "previousTests": {
+        "zstd.compat.spec.ts": {
+          "passed": 1,
+          "total": 1
+        },
+        "zstd.spec.ts": {
+          "passed": 50,
+          "total": 50
+        }
+      },
+      "newTests": {
+        "passed": 5,
+        "total": 9
+      }
+    },
+    "candidate": {
+      "zstdTsSha256": "f0a1e1a40253151ad6a84d00f099ad5a7b01b119718d54a31b81bdf729a2afe0",
+      "strictNoEmitExit": 0,
+      "previousTests": {
+        "zstd.compat.spec.ts": {
+          "passed": 1,
+          "total": 1
+        },
+        "zstd.spec.ts": {
+          "passed": 50,
+          "total": 50
+        }
+      },
+      "newTests": {
+        "passed": 9,
+        "total": 9
+      }
+    }
+  },
+  "dispatch": {
+    "empty": {
+      "original": "failed",
+      "candidate": "passed"
+    },
+    "ASCII at the limit": {
+      "original": "failed",
+      "candidate": "passed"
+    },
+    "ASCII above the limit": {
+      "original": "passed",
+      "candidate": "passed"
+    },
+    "UTF-8 at the limit": {
+      "original": "failed",
+      "candidate": "passed"
+    },
+    "UTF-8 above the limit": {
+      "original": "passed",
+      "candidate": "passed"
+    },
+    "surrogate pairs above the limit": {
+      "original": "passed",
+      "candidate": "passed"
+    },
+    "buffer at the limit": {
+      "original": "failed",
+      "candidate": "passed"
+    },
+    "buffer above the limit": {
+      "original": "passed",
+      "candidate": "passed"
+    },
+    "large buffer": {
+      "original": "passed",
+      "candidate": "passed"
+    }
+  },
+  "portable": {
+    "node": "v24.22.3",
+    "inputs": 15,
+    "atMost8192Bytes": 10,
+    "differentEncodings": 10,
+    "orderedFrames": 30,
+    "rejectedChecksums": 30,
+    "detectedTornCuts": 3,
+    "completeLinesInRecoveredPrefix": 1,
+    "rejectedInvalidMagic": true
+  },
+  "filesSha256": {
+    "codec.mts": "226b0fef58d9f526d4f4fdd11c28b46ae0a79ea1ac1ad03ff043bb93b66f1e3e",
+    "check.mjs": "5ae9f13b2617db326cc2a9063c8616cca75cb3df28b87cf363eccc88049e042e",
+    "small-frame.patch": "2e8ae4cb9de55dd480c5eae558312bf8bb62da2258e06eacdd6062e7309c80a8",
+    "small-frame-test.patch": "163e9e962c9303b11b47f9ad94bc3f77878323adc2a247373d2a7db4beb2c5ad"
+  }
+}

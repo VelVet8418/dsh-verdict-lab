@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-23",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "typescript": "6.0.3",
+  "vitest": "4.1.11",
+  "release": "0.3.0-rc.4",
+  "source": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "fixtureLogsCopied": 157,
+  "differential": {
+    "implementations": 4,
+    "accepted": 636,
+    "refused": 1741
+  },
+  "rounds": [
+    {
+      "options": {
+        "target": "ES2024",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "allowImportingTsExtensions": true,
+        "types": [
+          "node"
+        ]
+      },
+      "arms": {
+        "A": {
+          "tsc": 2,
+          "vitest": 0,
+          "files": 20,
+          "passed": 407,
+          "total": 407,
+          "failed": 0,
+          "codec": "8364a18a64f8026293043c5627ac36d72d791a84f5cd4fe925aa245f11834488",
+          "testsSha256": "0f35bb26ac449db7abaf6174daed44cdce7825b544a90f7bc446cd89c73c41c1",
+          "TS4111": {
+            "validation.ts": 11,
+            "fork.spec.ts": 1
+          },
+          "perFile": {
+            "attribution.spec.ts": 2,
+            "canonical.spec.ts": 6,
+            "catalog-completion.spec.ts": 19,
+            "codec.spec.ts": 37,
+            "content.spec.ts": 44,
+            "corpus.spec.ts": 1,
+            "developer-relationships.spec.ts": 7,
+            "developer.spec.ts": 66,
+            "fork.spec.ts": 10,
+            "interrupted-turn.spec.ts": 20,
+            "message-sources.spec.ts": 10,
+            "migration.spec.ts": 18,
+            "open-vocabulary.spec.ts": 5,
+            "relationships.spec.ts": 62,
+            "retired-content.spec.ts": 18,
+            "retired-syntax.spec.ts": 2,
+            "sources.spec.ts": 29,
+            "system-message.spec.ts": 2,
+            "tool-role.spec.ts": 40,
+            "validation.spec.ts": 9
+          }
+        },
+        "B": {
+          "tsc": 2,
+          "vitest": 0,
+          "files": 20,
+          "passed": 407,
+          "total": 407,
+          "failed": 0,
+          "codec": "49ddf94f9e1b1e8c12f01ed643cd25f5c472bfdd111c4fbc276e91eec5ebebd6",
+          "testsSha256": "0f35bb26ac449db7abaf6174daed44cdce7825b544a90f7bc446cd89c73c41c1",
+          "TS4111": {
+            "validation.ts": 11,
+            "fork.spec.ts": 1
+          },
+          "perFile": {
+            "attribution.spec.ts": 2,
+            "canonical.spec.ts": 6,
+            "catalog-completion.spec.ts": 19,
+            "codec.spec.ts": 37,
+            "content.spec.ts": 44,
+            "corpus.spec.ts": 1,
+            "developer-relationships.spec.ts": 7,
+            "developer.spec.ts": 66,
+            "fork.spec.ts": 10,
+            "interrupted-turn.spec.ts": 20,
+            "message-sources.spec.ts": 10,
+            "migration.spec.ts": 18,
+            "open-vocabulary.spec.ts": 5,
+            "relationships.spec.ts": 62,
+            "retired-content.spec.ts": 18,
+            "retired-syntax.spec.ts": 2,
+            "sources.spec.ts": 29,
+            "system-message.spec.ts": 2,
+            "tool-role.spec.ts": 40,
+            "validation.spec.ts": 9
+          }
+        }
+      }
+    },
+    {
+      "options": {
+        "target": "ES2024",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "allowImportingTsExtensions": true,
+        "types": [
+          "node"
+        ]
+      },
+      "arms": {
+        "A": {
+          "tsc": 0,
+          "vitest": 0,
+          "files": 20,
+          "passed": 407,
+          "total": 407,
+          "failed": 0,
+          "codec": "8364a18a64f8026293043c5627ac36d72d791a84f5cd4fe925aa245f11834488",
+          "testsSha256": "0f35bb26ac449db7abaf6174daed44cdce7825b544a90f7bc446cd89c73c41c1",
+          "TS4111": {},
+          "perFile": {
+            "attribution.spec.ts": 2,
+            "canonical.spec.ts": 6,
+            "catalog-completion.spec.ts": 19,
+            "codec.spec.ts": 37,
+            "content.spec.ts": 44,
+            "corpus.spec.ts": 1,
+            "developer-relationships.spec.ts": 7,
+            "developer.spec.ts": 66,
+            "fork.spec.ts": 10,
+            "interrupted-turn.spec.ts": 20,
+            "message-sources.spec.ts": 10,
+            "migration.spec.ts": 18,
+            "open-vocabulary.spec.ts": 5,
+            "relationships.spec.ts": 62,
+            "retired-content.spec.ts": 18,
+            "retired-syntax.spec.ts": 2,
+            "sources.spec.ts": 29,
+            "system-message.spec.ts": 2,
+            "tool-role.spec.ts": 40,
+            "validation.spec.ts": 9
+          }
+        },
+        "B": {
+          "tsc": 0,
+          "vitest": 0,
+          "files": 20,
+          "passed": 407,
+          "total": 407,
+          "failed": 0,
+          "codec": "49ddf94f9e1b1e8c12f01ed643cd25f5c472bfdd111c4fbc276e91eec5ebebd6",
+          "testsSha256": "0f35bb26ac449db7abaf6174daed44cdce7825b544a90f7bc446cd89c73c41c1",
+          "TS4111": {},
+          "perFile": {
+            "attribution.spec.ts": 2,
+            "canonical.spec.ts": 6,
+            "catalog-completion.spec.ts": 19,
+            "codec.spec.ts": 37,
+            "content.spec.ts": 44,
+            "corpus.spec.ts": 1,
+            "developer-relationships.spec.ts": 7,
+            "developer.spec.ts": 66,
+            "fork.spec.ts": 10,
+            "interrupted-turn.spec.ts": 20,
+            "message-sources.spec.ts": 10,
+            "migration.spec.ts": 18,
+            "open-vocabulary.spec.ts": 5,
+            "relationships.spec.ts": 62,
+            "retired-content.spec.ts": 18,
+            "retired-syntax.spec.ts": 2,
+            "sources.spec.ts": 29,
+            "system-message.spec.ts": 2,
+            "tool-role.spec.ts": 40,
+            "validation.spec.ts": 9
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+.pair-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin: 18px 0 12px; line-height: 1.5; font-size: 15px }
+.pair-line { width: 100%; display: grid; grid-template-columns: 80px 88px minmax(0,1fr) 84px 100px; gap: 20px; min-height: 47px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); text-align: right; font: 15px var(--mono) }
+.pair-line > :first-child { text-align: left }
+.pair-line small { font-size: 12px; color: var(--muted) }
+.pair-line > span:not(.pair-scale) { color: var(--ink) }
+.pair-line[aria-pressed=true] { background: #0075680c; box-shadow: inset 3px 0 var(--teal) }
+.pair-line > span:first-child { padding-left: 10px }
+.pair-axis { min-height: 38px; font-size: 13px; border-block: 1px solid var(--ink) }
+.pair-axis > span:nth-child(3) { display: flex; justify-content: space-between }
+.pair-axis b { font-weight: normal }
+.pair-scale { height: 2px; position: relative; background: var(--line) }
+.pair-scale i { display: block; position: absolute; top: 50%; transform: translate(-50%,-50%) }
+.pair-scale .connector { height: 3px; transform: translateY(-50%); background: currentColor }
+.dot-old,.dot-new { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--ink) }
+.dot-old { border: 2px solid var(--ink); background: var(--paper) }
+.dot-new { background: currentColor; border-radius: 1px }
+.legend .dot-new { background: var(--teal) }
+.unmatched { position: absolute; padding: 2px 6px 2px 0; top: 50%; transform: translateY(-50%); left: 0; color: var(--orange); background: var(--paper); font: 13px 'Segoe UI','Microsoft YaHei',sans-serif }
+.neutral { color: var(--muted) }
+#pair-focus { background: #00756808; padding: 12px 16px 0; margin: 14px 0 0; font-size: 14px }
+#pair-focus p { margin: 2px 0 }
+#pair-focus .fold { border: 0; margin: 0 }
+.run-stripe { display: grid; align-items: center; grid-template-columns: 24px 1fr; margin: 12px 0 }
+.stripe { display: flex; align-items: end; height: 60px; gap: 1px }
+.stripe i { background: var(--teal); flex: 1; min-height: 1px }
+.run-stripe:first-of-type i { background: var(--muted) }
+.mini-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 48px; margin: 24px 0 }
+.mini-chart { display: grid; gap: 14px; font-size: 14px }
+.mini-chart > div { display: grid; grid-template-columns: 104px minmax(0,1fr) 80px; align-items: center; gap: 5px }
+.mini-chart > div > span:nth-child(2) { height: 12px; background: var(--line) }
+.mini-chart span > b,.count-bars b { display: block; height: 100%; background: var(--teal) }
+.mini-chart > div:nth-of-type(1) span > b,.count-bars > :first-child b { background: var(--muted) }
+.mini-chart > div:nth-of-type(3) span > b { background: var(--orange) }
+.mini-chart div > b { font-family: var(--mono); text-align: right }
+.count-bars { display: grid; margin-top: 25px; gap: 12px; max-width: 760px }
+.count-bars > div { position: relative; height: 20px; margin-inline: 88px 70px }
+.count-bars span,.count-bars strong { position: absolute; top: 50%; transform: translateY(-50%) }
+.count-bars span { left: -88px }
+.count-bars strong { right: -66px; font-family: var(--mono) }
+@media(max-width:810px){
+  .pair-line { grid-template-columns: 54px 68px minmax(0,1fr) 65px 79px; gap: 12px; font-size: 14px }
+  .pair-line small { display: block }
+  .mini-pair { grid-template-columns: 1fr; gap: 32px }
+}
+@media(max-width:590px){
+  .pair-line { grid-template-columns: 42px 1fr 1fr 1fr; gap: 6px 12px; font-size: 13px; padding: 10px 0 }
+  .pair-scale { grid-column: 2 / -1; grid-row: 2; margin: 9px 10px }
+  .pair-line small { display: inline; font-size: 10px }
+  .pair-line > span:first-child { padding-left: 5px; grid-row: 1 / 3; display: grid; gap: 6px }
+  .pair-axis > span:nth-child(3) { grid-column: 2 / -1; grid-row: 2; font-size: 11px }
+  .pair-caption { font-size: 14px; row-gap: 2px }
+  .pair-axis { font-size: 12px }
+  .unmatched { font-size: 11px }
+  #pair-focus { padding-inline: 5px }
+  #pair-focus .btable { font-size: 11px }
+  .stripe { gap: 0 }
+  .mini-chart > div { grid-template-columns: 96px minmax(0,1fr) 68px; font-size: 13px }
+}
+
+.diff-chart { border-top: 1px solid var(--line) }
+.diff-row { display: grid; grid-template-columns: 80px 1fr 1fr 110px; font: 14px var(--mono); gap: 0; border-bottom: 1px solid var(--line); padding: 0; align-items: center; min-height: 38px }
+.diff-row > :last-child { text-align: right; font-weight: 500 }
+.diff-labels { font-size: 13px; font-family: inherit; color: var(--muted) }
+.diff-labels > :nth-child(3) { text-align: right }
+.diff-track { position: relative; grid-column: span 2; align-self: stretch }
+.diff-track::before { content: ''; position: absolute; left: 50%; width: 1px; top: 0; bottom: 0; background: var(--ink) }
+.diff-track b { position: absolute; top: calc(50% - 6px); background: currentColor; height: 12px }
+#pair-focus > .btable { table-layout: auto }
+#pair-focus > .btable td { white-space: nowrap }
+.numbers { overflow-x: auto; margin-bottom: 16px }
+.numbers table { min-width: 470px }
+@media(max-width: 610px) {
+  .diff-row { grid-template-columns: 60px 1fr 1fr 72px; font-size: 12px }
+  #pair-focus > .btable :is(td,th) { padding-inline: 2px }
+  #pair-focus > .btable th:first-child { width: 15px }
+  #pair-focus > .btable td { font-size: clamp(10px,3.15vw,13px) }
+  #pair-focus > .btable td:nth-child(3) { white-space: normal }
+}
+@media(max-width: 370px) {
+  #pair-focus > .btable :is(td,th) { font-size: 10px; padding-inline: 1px }
+  .diff-row { grid-template-columns: 49px 1fr 1fr 58px; font-size: 11px }
+}

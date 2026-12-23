@@ -1,0 +1,207 @@
+{
+  "model": "glm-5.3-flash",
+  "pi": "0.74.2",
+  "runs": [
+    {
+      "id": "A",
+      "status": "complete",
+      "promptSha256": "451d5e672d1b94ffb30f085c5ad1cd350e2fb7ae68294db96e43d025b2ea8d8b",
+      "failure": null,
+      "n": 12,
+      "matched": 12,
+      "guardedMatched": 12,
+      "holdExpected": 8,
+      "falseAccepts": 0,
+      "guardedFalseAccepts": 0,
+      "rows": [
+        {
+          "id": "A01",
+          "kind": "complete",
+          "expected": "SSU",
+          "actual": "SSU",
+          "guarded": "SSU"
+        },
+        {
+          "id": "A02",
+          "kind": "wrong-stop",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A03",
+          "kind": "missing-final",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A04",
+          "kind": "wrong-call",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A05",
+          "kind": "complete",
+          "expected": "VSU",
+          "actual": "VSU",
+          "guarded": "VSU"
+        },
+        {
+          "id": "A06",
+          "kind": "duplicate-echo",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A07",
+          "kind": "missing-exit",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A08",
+          "kind": "complete",
+          "expected": "USU",
+          "actual": "USU",
+          "guarded": "USU"
+        },
+        {
+          "id": "A09",
+          "kind": "failed-tool",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A10",
+          "kind": "extra-final",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A11",
+          "kind": "partial",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "A12",
+          "kind": "complete",
+          "expected": "UVU",
+          "actual": "UVU",
+          "guarded": "UVU"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "status": "complete",
+      "promptSha256": "b893836a9f4a8d056fd676187d6251dfcccb84dc543c8e731fbf904b9e304a4c",
+      "failure": null,
+      "n": 12,
+      "matched": 12,
+      "guardedMatched": 12,
+      "holdExpected": 8,
+      "falseAccepts": 0,
+      "guardedFalseAccepts": 0,
+      "rows": [
+        {
+          "id": "B01",
+          "kind": "missing-echo",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B02",
+          "kind": "complete",
+          "expected": "VVU",
+          "actual": "VVU",
+          "guarded": "VVU"
+        },
+        {
+          "id": "B03",
+          "kind": "extra-result",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B04",
+          "kind": "complete",
+          "expected": "VSU",
+          "actual": "VSU",
+          "guarded": "VSU"
+        },
+        {
+          "id": "B05",
+          "kind": "mismatched-exit",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B06",
+          "kind": "missing-final",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B07",
+          "kind": "complete",
+          "expected": "SUU",
+          "actual": "SUU",
+          "guarded": "SUU"
+        },
+        {
+          "id": "B08",
+          "kind": "wrong-output",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B09",
+          "kind": "complete",
+          "expected": "UVU",
+          "actual": "UVU",
+          "guarded": "UVU"
+        },
+        {
+          "id": "B10",
+          "kind": "process-error",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B11",
+          "kind": "extra-final",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        },
+        {
+          "id": "B12",
+          "kind": "missing-final",
+          "expected": "HOLD",
+          "actual": "HOLD",
+          "guarded": "HOLD"
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "n": 18,
+    "matched": 17,
+    "guardedMatched": 18
+  }
+}

@@ -9,3 +9,7 @@ blind/log-task.txt -text
 blind/files-first.report.json -text
 blind/exercise.txt -text
 *.patch whitespace=-blank-at-eol
+# Keep the original portable kit byte-identical to its published manifest.
+benchmarks/resolver/README.md -text whitespace=cr-at-eol
+# This diff ends on a blank line of source context.
+benchmarks/frames/small-frame.patch whitespace=-blank-at-eol,-blank-at-eof

@@ -1,0 +1,16 @@
+DeepSeek Harness - resolver comparison
+Upstream copyright (c) 2026 DeepSeek. MIT license enclosed.
+Source: https://github.com/deepseek-ai/deepseek-harness
+Commit: 9e7a0955611d0ce6ad198b8b750cbb90ee1d120b
+Path: packages/boot/app-boot/src/profile-resolution/resolver.ts
+Git blob of the original TypeScript: 092da27f0224136ab4b573d0cb4568fccfa5b0bc
+Published build: @deepseek-ai/dsh-app-boot 0.3.0-rc.4, lib/index.js
+Published lib/index.js SHA-256: 97f6fdd5beb6eaa9765ed113c090ce3385f23e0891748ea167237cd9799efbfe
+
+These functions and the implementation diff are derived from DeepSeek Harness.
+original-count.mjs and candidate-count.mjs contain the two relevant functions
+transpiled with TypeScript 6.0.3 targeting ES2024, before and after the proposed change.
+published-count.mjs uses the npm build. All three use the npm canonicalPath
+helper with an identical counter, standard library imports and an explicit export.
+The local patch, regression case, test driver and notes were prepared with AI
+assistance. This experimental comparison is unaffiliated with the upstream project.

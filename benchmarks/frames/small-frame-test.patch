@@ -1,0 +1,41 @@
+diff --git a/packages/session/session-persistence-jsonl/tests/zstd-small-frame.spec.ts b/packages/session/session-persistence-jsonl/tests/zstd-small-frame.spec.ts
+new file mode 100644
+--- /dev/null
++++ b/packages/session/session-persistence-jsonl/tests/zstd-small-frame.spec.ts
+@@ -0,0 +1,36 @@
++import { beforeEach, describe, expect, it, vi } from 'vitest'
++import { zstdCompress, zstdCompressSync } from 'node:zlib'
++import { compressZstdFrame, decompressZstdFrame } from '../src/zstd.ts'
++
++vi.mock('node:zlib', async importOriginal => {
++  const zlib = await importOriginal<typeof import('node:zlib')>()
++  return {
++    ...zlib,
++    zstdCompress: vi.fn(zlib.zstdCompress),
++    zstdCompressSync: vi.fn(zlib.zstdCompressSync),
++  }
++})
++
++describe('JSONL Zstandard compression dispatch', () => {
++  beforeEach(() => vi.clearAllMocks())
++
++  it.each([
++    ['empty', '', 0],
++    ['ASCII at the limit', 'a'.repeat(8192), 8192],
++    ['ASCII above the limit', 'a'.repeat(8193), 8193],
++    ['UTF-8 at the limit', '汉'.repeat(2730) + 'ab', 8192],
++    ['UTF-8 above the limit', '汉'.repeat(2731), 8193],
++    ['surrogate pairs above the limit', '🙂'.repeat(2048) + 'a', 8193],
++    ['buffer at the limit', Buffer.alloc(8192, 0xFF), 8192],
++    ['buffer above the limit', Buffer.alloc(8193, 0xFF), 8193],
++    ['large buffer', Buffer.alloc(1024 * 1024, 0x7B), 1024 * 1024],
++  ] as const)('compresses %s with the byte-bounded encoder', async (_label, input, bytes) => {
++    expect(Buffer.byteLength(input)).toBe(bytes)
++    const encoded = await compressZstdFrame(input)
++    expect(encoded.readUInt8(4) & 0x04).toBe(0x04)
++    const decoded = await decompressZstdFrame(encoded)
++    expect(decoded.equals(typeof input === 'string' ? Buffer.from(input) : input)).toBe(true)
++    expect(zstdCompressSync).toHaveBeenCalledTimes(bytes <= 8192 ? 1 : 0)
++    expect(zstdCompress).toHaveBeenCalledTimes(bytes <= 8192 ? 0 : 1)
++  })
++})

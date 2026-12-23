@@ -1,0 +1,44 @@
+.lab-topics { display: flex; gap: 15px; font-size: 15px; font-weight: 600; line-height: 1.6 }
+.lab-topics a { padding: 7px 0; text-decoration: none; border-bottom: 2px solid transparent; color: var(--muted) }
+.lab-topics a[aria-current] { color: var(--teal); border-color: currentColor }
+.boot-directions.history-direction > :first-child { color: var(--teal) }
+.boot-directions.history-direction > :last-child { color: var(--orange) }
+.boot-plot { border-top: 1px solid var(--ink) }
+.boot-row { display: grid; grid-template-columns: 84px 126px 126px 1fr 94px; align-items: center; gap: 0 16px; min-height: 44px; font: 15px var(--mono); text-align: right; border-bottom: 1px solid var(--line) }
+.boot-row:not(.boot-labels):hover { background: #0075680b }
+.boot-row > :first-child { text-align: left }
+.boot-row > span { color: var(--ink) }
+.boot-row small { color: var(--muted); font-size: .85em }
+.boot-row strong { font-weight: 600 }
+.boot-axis,.boot-absent { align-self: stretch; position: relative }
+.boot-axis::before { content: ''; height: 100%; position: absolute; top: 0; left: 50%; width: 1px; background: var(--ink) }
+.boot-axis b { position: absolute; top: calc(50% - 6px); height: 12px; background: currentColor }
+.boot-absent::before { content: ''; display: block; top: 50%; left: 0; right: 0; position: absolute; border-top: 1px dashed var(--line) }
+.boot-labels { font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.4; color: var(--muted); min-height: 38px }
+.boot-labels .boot-directions { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; font-weight: normal }
+.boot-directions > :last-child { color: var(--teal) }
+.boot-directions > :first-child,.boot-miss { color: var(--orange) }
+.boot-miss { font: 13px/1.35 'Segoe UI','Microsoft YaHei',sans-serif }
+main[data-view=boot] .title em { white-space: nowrap }
+main[data-view=boot] #resolver .btable { table-layout: auto }
+main[data-view=boot] #resolver .btable td { white-space: nowrap }
+@media(max-width: 820px) {
+  .boot-row { grid-template-columns: 64px 88px 88px 1fr 76px; gap: 0 10px; font-size: 14px }
+  .boot-labels,.boot-labels .boot-directions { font-size: 12px }
+  .boot-miss { font-size: 12px }
+}
+@media(max-width: 620px) {
+  .boot-row { grid-template-columns: 42px 1fr 1fr 1fr; padding: 8px 0; gap: 4px 6px; font-size: clamp(11px,3.4vw,14px) }
+  .boot-row > :first-child { grid-row: 1 / 3; align-self: center }
+  .boot-row small { display: block; margin-top: 4px }
+  .boot-axis,.boot-absent,.boot-directions { grid-column: 2 / -1; grid-row: 2; height: 17px }
+  .boot-axis b { height: 8px; top: calc(50% - 4px) }
+  .boot-row .boot-miss { font-size: 11px }
+  .boot-labels,.boot-labels .boot-directions { font-size: 11px }
+  main[data-view=boot] #resolver .btable { font-size: clamp(10px,2.8vw,12px) }
+  main[data-view=boot] #resolver .btable :is(td,th) { padding-inline: 2px }
+}
+@media(max-width: 360px) {
+  .boot-row { grid-template-columns: 34px 1fr 1fr 1fr; column-gap: 3px }
+  .boot-row .boot-miss { font-size: 10px }
+}

@@ -1,0 +1,4 @@
+# Unified diff context prefixes a single space to the tab-indented npm source.
+runtime.patch whitespace=-blank-at-eol,-space-before-tab
+# Original Windows console capture, pinned byte for byte.
+pilot.txt -text whitespace=cr-at-eol

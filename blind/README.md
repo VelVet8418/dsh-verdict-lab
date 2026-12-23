@@ -2,6 +2,8 @@
 
 **非官方，AI 辅助。** Windows，Pi Coding Agent 0.74.2，智谱 Coding Plan，GLM-5.3-Flash。这里只评估两道程序测试练习和一次追加的文件交付。没有把模型接入 DSH，也没有加入社区排行榜。
 
+**后续实验** · [两组各 12 题的复核](followup/) · [四份限定工具交付](tool-bench/) · [首轮离线复算](offline_checks.py)。本页保留首轮的漏判和纯文本格式失败。
+
 ## 缺了一条 final，结论应该变吗？
 
 [输入](exercise.txt)的 R12 取自 B，R03 复制它后把 final 数量改成零、原因置空。两个命令报告本身相同。问题要求调度器在收不到 final 时输出 HOLD。

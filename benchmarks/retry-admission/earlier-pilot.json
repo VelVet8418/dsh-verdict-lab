@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23",
+  "platform": "linux",
+  "excluded": true,
+  "virtualAddressLimitKiB": 16777216,
+  "failure": "WebAssembly.instantiate could not reserve memory",
+  "arms": [
+    {"side": "A", "exit": 1, "workers": 0, "medianMs": null},
+    {"side": "B", "exit": 1, "workers": 0, "medianMs": null}
+  ]
+}

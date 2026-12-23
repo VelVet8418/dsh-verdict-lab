@@ -1,0 +1,899 @@
+{
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "version": "0.3.0-rc.4",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "availableParallelism": 2,
+  "planSha256": "23d1aa33614c3bedfb5d81da6cc95e85c48ddb645c121e880c761cfb0b2777fd",
+  "budgetMs": 250,
+  "workload": {
+    "events": 30123,
+    "retryEvents": 20000,
+    "frames": 20041,
+    "logicalBytes": 6750599,
+    "compressedBytes": 4137662
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "pilot": true,
+      "side": "A",
+      "started": "2026-12-23T02:41:56.366Z",
+      "finished": "2026-12-23T02:42:06.961Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        294.8219879999999,
+        288.34787200000005,
+        307.471219,
+        296.801809,
+        288.038475
+      ],
+      "samplesMs": [
+        294.8,
+        288.3,
+        307.5,
+        296.8,
+        288
+      ],
+      "medianMs": 294.8
+    },
+    {
+      "pair": 0,
+      "pilot": true,
+      "side": "B",
+      "started": "2026-12-23T02:42:07.214Z",
+      "finished": "2026-12-23T02:42:17.466Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        282.353066,
+        294.07032100000004,
+        285.01395,
+        284.24326700000006,
+        280.80898199999996
+      ],
+      "samplesMs": [
+        282.4,
+        294.1,
+        285,
+        284.2,
+        280.8
+      ],
+      "medianMs": 284.2
+    },
+    {
+      "pair": 1,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:42:17.714Z",
+      "finished": "2026-12-23T02:42:28.324Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        287.82522300000005,
+        303.36584799999997,
+        312.95260999999994,
+        335.59569799999997,
+        291.548933
+      ],
+      "samplesMs": [
+        287.8,
+        303.4,
+        313,
+        335.6,
+        291.5
+      ],
+      "medianMs": 303.4
+    },
+    {
+      "pair": 1,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:42:28.583Z",
+      "finished": "2026-12-23T02:42:39.187Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        288.771419,
+        293.44918199999995,
+        306.721239,
+        279.702481,
+        276.38913999999994
+      ],
+      "samplesMs": [
+        288.8,
+        293.4,
+        306.7,
+        279.7,
+        276.4
+      ],
+      "medianMs": 288.8
+    },
+    {
+      "pair": 2,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:42:39.441Z",
+      "finished": "2026-12-23T02:42:49.788Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        285.93812399999996,
+        280.34823600000004,
+        289.763171,
+        304.48260300000004,
+        277.553985
+      ],
+      "samplesMs": [
+        285.9,
+        280.3,
+        289.8,
+        304.5,
+        277.6
+      ],
+      "medianMs": 285.9
+    },
+    {
+      "pair": 2,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:42:50.044Z",
+      "finished": "2026-12-23T02:43:00.587Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        295.275317,
+        293.30558600000006,
+        304.79701800000004,
+        292.732122,
+        299.758928
+      ],
+      "samplesMs": [
+        295.3,
+        293.3,
+        304.8,
+        292.7,
+        299.8
+      ],
+      "medianMs": 295.3
+    },
+    {
+      "pair": 3,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:43:00.837Z",
+      "finished": "2026-12-23T02:43:11.408Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        281.97131999999993,
+        295.70912500000003,
+        307.393647,
+        307.27794,
+        299.08013200000005
+      ],
+      "samplesMs": [
+        282,
+        295.7,
+        307.4,
+        307.3,
+        299.1
+      ],
+      "medianMs": 299.1
+    },
+    {
+      "pair": 3,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:43:11.658Z",
+      "finished": "2026-12-23T02:43:22.618Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        275.993792,
+        283.95943200000005,
+        291.722526,
+        283.552951,
+        293.68711099999996
+      ],
+      "samplesMs": [
+        276,
+        284,
+        291.7,
+        283.6,
+        293.7
+      ],
+      "medianMs": 284
+    },
+    {
+      "pair": 4,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:43:22.875Z",
+      "finished": "2026-12-23T02:43:33.249Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        277.5902540000001,
+        278.904602,
+        282.935052,
+        284.246731,
+        293.87468099999995
+      ],
+      "samplesMs": [
+        277.6,
+        278.9,
+        282.9,
+        284.2,
+        293.9
+      ],
+      "medianMs": 282.9
+    },
+    {
+      "pair": 4,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:43:33.503Z",
+      "finished": "2026-12-23T02:43:43.933Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        284.1287,
+        292.33395099999996,
+        276.725998,
+        285.12941,
+        288.02549799999997
+      ],
+      "samplesMs": [
+        284.1,
+        292.3,
+        276.7,
+        285.1,
+        288
+      ],
+      "medianMs": 285.1
+    },
+    {
+      "pair": 5,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:43:44.180Z",
+      "finished": "2026-12-23T02:43:54.787Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        289.774346,
+        283.845724,
+        315.81509,
+        281.91348500000004,
+        290.870727
+      ],
+      "samplesMs": [
+        289.8,
+        283.8,
+        315.8,
+        281.9,
+        290.9
+      ],
+      "medianMs": 289.8
+    },
+    {
+      "pair": 5,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:43:55.038Z",
+      "finished": "2026-12-23T02:44:05.830Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        283.800046,
+        297.84633199999996,
+        322.07455500000003,
+        288.009653,
+        284.75256400000006
+      ],
+      "samplesMs": [
+        283.8,
+        297.8,
+        322.1,
+        288,
+        284.8
+      ],
+      "medianMs": 288
+    },
+    {
+      "pair": 6,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:44:06.106Z",
+      "finished": "2026-12-23T02:44:16.356Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        293.30449200000004,
+        287.32618999999994,
+        285.64844300000004,
+        275.55360100000007,
+        284.133102
+      ],
+      "samplesMs": [
+        293.3,
+        287.3,
+        285.6,
+        275.6,
+        284.1
+      ],
+      "medianMs": 285.6
+    },
+    {
+      "pair": 6,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:44:16.607Z",
+      "finished": "2026-12-23T02:44:28.022Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        309.208805,
+        317.43992999999995,
+        296.50969100000003,
+        289.36403199999995,
+        282.614848
+      ],
+      "samplesMs": [
+        309.2,
+        317.4,
+        296.5,
+        289.4,
+        282.6
+      ],
+      "medianMs": 296.5
+    },
+    {
+      "pair": 7,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:44:28.270Z",
+      "finished": "2026-12-23T02:44:39.662Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        303.52882199999993,
+        319.855055,
+        317.270755,
+        322.201828,
+        325.986048
+      ],
+      "samplesMs": [
+        303.5,
+        319.9,
+        317.3,
+        322.2,
+        326
+      ],
+      "medianMs": 319.9
+    },
+    {
+      "pair": 7,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:44:39.943Z",
+      "finished": "2026-12-23T02:44:52.385Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        327.000004,
+        305.035785,
+        296.86434499999996,
+        305.21133100000003,
+        304.32832199999996
+      ],
+      "samplesMs": [
+        327,
+        305,
+        296.9,
+        305.2,
+        304.3
+      ],
+      "medianMs": 305
+    },
+    {
+      "pair": 8,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:44:52.665Z",
+      "finished": "2026-12-23T02:45:04.275Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        287.90213200000005,
+        286.487185,
+        281.76507,
+        303.782975,
+        297.14250799999996
+      ],
+      "samplesMs": [
+        287.9,
+        286.5,
+        281.8,
+        303.8,
+        297.1
+      ],
+      "medianMs": 287.9
+    },
+    {
+      "pair": 8,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:45:04.526Z",
+      "finished": "2026-12-23T02:45:15.193Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        300.598378,
+        304.672426,
+        309.77369899999997,
+        295.26394099999993,
+        279.88360900000004
+      ],
+      "samplesMs": [
+        300.6,
+        304.7,
+        309.8,
+        295.3,
+        279.9
+      ],
+      "medianMs": 300.6
+    },
+    {
+      "pair": 9,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:45:15.440Z",
+      "finished": "2026-12-23T02:45:26.430Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        293.951566,
+        281.072016,
+        278.51314399999995,
+        279.977974,
+        304.190408
+      ],
+      "samplesMs": [
+        294,
+        281.1,
+        278.5,
+        280,
+        304.2
+      ],
+      "medianMs": 281.1
+    },
+    {
+      "pair": 9,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:45:26.683Z",
+      "finished": "2026-12-23T02:45:37.238Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        333.83814100000006,
+        301.699723,
+        300.971765,
+        305.384602,
+        315.80337600000007
+      ],
+      "samplesMs": [
+        333.8,
+        301.7,
+        301,
+        305.4,
+        315.8
+      ],
+      "medianMs": 305.4
+    },
+    {
+      "pair": 10,
+      "pilot": false,
+      "side": "B",
+      "started": "2026-12-23T02:45:37.516Z",
+      "finished": "2026-12-23T02:45:49.729Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "80dccc5010aaf2b8ac3b1e70e3b5a328ba0d85a12892f3c60f5ebf74e3f866bb",
+      "rawMs": [
+        328.460538,
+        313.06493,
+        307.411848,
+        296.321255,
+        301.83705
+      ],
+      "samplesMs": [
+        328.5,
+        313.1,
+        307.4,
+        296.3,
+        301.8
+      ],
+      "medianMs": 307.4
+    },
+    {
+      "pair": 10,
+      "pilot": false,
+      "side": "A",
+      "started": "2026-12-23T02:45:50.020Z",
+      "finished": "2026-12-23T02:46:02.478Z",
+      "exit": 1,
+      "workerExits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hookHits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "inputSha256": "1fc1b2fd4a7b2c2ea9ed611d08cfeef58748d1ad1de15eb41a7b2043c327d100",
+      "recordsSha256": "b419d985dd51f4ccd387235f1ac4c5f787e2994ef3d02284a760d36f72f1dfb4",
+      "entrySha256": "9e643199d522a4fb729fe512fe60216c49cc9066ac7829590ddf27d2264e4817",
+      "rawMs": [
+        324.07963599999994,
+        309.444586,
+        327.399111,
+        308.09198299999997,
+        306.74450099999996
+      ],
+      "samplesMs": [
+        324.1,
+        309.4,
+        327.4,
+        308.1,
+        306.7
+      ],
+      "medianMs": 309.4
+    }
+  ]
+}

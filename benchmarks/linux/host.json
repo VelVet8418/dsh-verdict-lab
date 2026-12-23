@@ -1,0 +1,337 @@
+{
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "releaseVersion": "0.3.0-rc.4",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "availableParallelism": 2,
+  "runs": [
+    {
+      "suite": "first-request",
+      "attempt": 1,
+      "workers": 5,
+      "seeds": 0,
+      "passed": 2,
+      "tests": 2,
+      "exit": 0,
+      "day": "2026-12-22",
+      "zero": 5,
+      "metrics": {
+        "first-conversation": {
+          "budgetMs": 250,
+          "samplesMs": [
+            50.291259765625,
+            48.59423828125,
+            54.8935546875,
+            47.279052734375,
+            48.19580078125
+          ],
+          "medianMs": 48.59423828125,
+          "status": "OK",
+          "observed": 5,
+          "rawMs": [
+            [
+              84.983642578125,
+              34.6923828125,
+              30.979248046875,
+              37.93505859375
+            ],
+            [
+              82.71826171875,
+              34.1240234375,
+              31.510498046875,
+              41.178955078125
+            ],
+            [
+              89.55126953125,
+              34.65771484375,
+              31.021484375,
+              41.279052734375
+            ],
+            [
+              82.605224609375,
+              35.326171875,
+              31.52392578125,
+              40.833984375
+            ],
+            [
+              82.67236328125,
+              34.4765625,
+              31.331298828125,
+              63.82763671875
+            ]
+          ],
+          "pairs": [
+            {
+              "firstMs": 84.983642578125,
+              "laterMs": 34.6923828125,
+              "excessMs": 50.291259765625
+            },
+            {
+              "firstMs": 82.71826171875,
+              "laterMs": 34.1240234375,
+              "excessMs": 48.59423828125
+            },
+            {
+              "firstMs": 89.55126953125,
+              "laterMs": 34.65771484375,
+              "excessMs": 54.8935546875
+            },
+            {
+              "firstMs": 82.605224609375,
+              "laterMs": 35.326171875,
+              "excessMs": 47.279052734375
+            },
+            {
+              "firstMs": 82.67236328125,
+              "laterMs": 34.4765625,
+              "excessMs": 48.19580078125
+            }
+          ]
+        }
+      }
+    },
+    {
+      "suite": "agent-continuation",
+      "attempt": 1,
+      "workers": 22,
+      "seeds": 2,
+      "passed": 13,
+      "tests": 13,
+      "exit": 0,
+      "day": "2026-12-22",
+      "zero": 22,
+      "metrics": {
+        "request-history": {
+          "budgetMs": 297,
+          "samplesMs": [
+            142.68123200000002,
+            138.97375,
+            145.43495599999994,
+            141.597441,
+            145.72240500000004
+          ],
+          "medianMs": 142.68123200000002,
+          "status": "OK",
+          "observed": 5,
+          "stages": [
+            {
+              "resumeMs": 0.0006979999999998654,
+              "turnsMs": 132.661093,
+              "flushMs": 10.019441000000029,
+              "totalMs": 142.68123200000002,
+              "requests": 40,
+              "toolCalls": 0,
+              "retainedHeapMb": 1.4222564697265625
+            },
+            {
+              "resumeMs": 0.0007089999999152496,
+              "turnsMs": 131.06595600000003,
+              "flushMs": 7.907085000000052,
+              "totalMs": 138.97375,
+              "requests": 40,
+              "toolCalls": 0,
+              "retainedHeapMb": 1.3642044067382812
+            },
+            {
+              "resumeMs": 0.0006499999999505235,
+              "turnsMs": 134.37465800000007,
+              "flushMs": 11.059647999999925,
+              "totalMs": 145.43495599999994,
+              "requests": 40,
+              "toolCalls": 0,
+              "retainedHeapMb": 1.468902587890625
+            },
+            {
+              "resumeMs": 0.0006099999999946704,
+              "turnsMs": 134.461032,
+              "flushMs": 7.13579900000002,
+              "totalMs": 141.597441,
+              "requests": 40,
+              "toolCalls": 0,
+              "retainedHeapMb": 1.4513702392578125
+            },
+            {
+              "resumeMs": 0.0005919999999832726,
+              "turnsMs": 132.149923,
+              "flushMs": 13.571890000000053,
+              "totalMs": 145.72240500000004,
+              "requests": 40,
+              "toolCalls": 0,
+              "retainedHeapMb": 1.4620285034179688
+            }
+          ]
+        },
+        "tool-continuation": {
+          "budgetMs": 1125,
+          "samplesMs": [
+            463.177656,
+            466.106324,
+            487.23727399999996,
+            490.23145900000003,
+            466.752494
+          ],
+          "medianMs": 466.752494,
+          "status": "OK",
+          "observed": 5,
+          "stages": [
+            {
+              "resumeMs": 252.43179099999998,
+              "turnsMs": 190.198913,
+              "flushMs": 20.546952000000033,
+              "totalMs": 463.177656,
+              "requests": 40,
+              "toolCalls": 160,
+              "retainedHeapMb": 22.862701416015625
+            },
+            {
+              "resumeMs": 255.813325,
+              "turnsMs": 193.78465,
+              "flushMs": 16.508348999999953,
+              "totalMs": 466.106324,
+              "requests": 40,
+              "toolCalls": 160,
+              "retainedHeapMb": 22.87816619873047
+            },
+            {
+              "resumeMs": 260.12411599999996,
+              "turnsMs": 208.57859199999996,
+              "flushMs": 18.53456600000004,
+              "totalMs": 487.23727399999996,
+              "requests": 40,
+              "toolCalls": 160,
+              "retainedHeapMb": 22.862754821777344
+            },
+            {
+              "resumeMs": 275.264275,
+              "turnsMs": 198.81412400000005,
+              "flushMs": 16.153059999999982,
+              "totalMs": 490.23145900000003,
+              "requests": 40,
+              "toolCalls": 160,
+              "retainedHeapMb": 22.860313415527344
+            },
+            {
+              "resumeMs": 251.74568799999997,
+              "turnsMs": 202.06598400000001,
+              "flushMs": 12.940822000000026,
+              "totalMs": 466.752494,
+              "requests": 40,
+              "toolCalls": 160,
+              "retainedHeapMb": 22.879722595214844
+            }
+          ],
+          "heapMedianMb": 22.862754821777344,
+          "heapBudgetMb": 28.75,
+          "heapAssertionReached": true,
+          "heapAssertion": "passed"
+        },
+        "catalog": {
+          "budgetMs": 1125,
+          "samplesMs": [
+            32.357641,
+            32.427955,
+            32.45269400000001,
+            32.590644,
+            33.18408099999999
+          ],
+          "medianMs": 32.45269400000001,
+          "status": "OK",
+          "observed": 5,
+          "stages": [
+            {
+              "firstMs": 30.837513,
+              "repeatMs": 1.5201279999999997,
+              "totalMs": 32.357641,
+              "children": 16
+            },
+            {
+              "firstMs": 30.741029999999995,
+              "repeatMs": 1.6869250000000022,
+              "totalMs": 32.427955,
+              "children": 16
+            },
+            {
+              "firstMs": 30.913351000000006,
+              "repeatMs": 1.5393430000000023,
+              "totalMs": 32.45269400000001,
+              "children": 16
+            },
+            {
+              "firstMs": 31.047867999999994,
+              "repeatMs": 1.5427760000000035,
+              "totalMs": 32.590644,
+              "children": 16
+            },
+            {
+              "firstMs": 31.460453,
+              "repeatMs": 1.7236279999999908,
+              "totalMs": 33.18408099999999,
+              "children": 16
+            }
+          ]
+        },
+        "profile-continuation": {
+          "budgetMs": 7000,
+          "samplesMs": [
+            2897.454425,
+            2877.92753,
+            2937.843063,
+            2933.340488,
+            2966.8655369999997
+          ],
+          "medianMs": 2933.340488,
+          "status": "OK",
+          "observed": 5,
+          "stages": [
+            {
+              "bootMs": 470.11944099999994,
+              "turnsMs": 2405.489541,
+              "closeMs": 21.84544300000016,
+              "totalMs": 2897.454425,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "bootMs": 464.221879,
+              "turnsMs": 2392.3941489999997,
+              "closeMs": 21.31150200000002,
+              "totalMs": 2877.92753,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "bootMs": 464.868624,
+              "turnsMs": 2451.3123699999996,
+              "closeMs": 21.662068999999974,
+              "totalMs": 2937.843063,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "bootMs": 470.51113,
+              "turnsMs": 2432.788152,
+              "closeMs": 30.041205999999875,
+              "totalMs": 2933.340488,
+              "requests": 200,
+              "toolCalls": 800
+            },
+            {
+              "bootMs": 464.71378100000004,
+              "turnsMs": 2479.84168,
+              "closeMs": 22.310075999999754,
+              "totalMs": 2966.8655369999997,
+              "requests": 200,
+              "toolCalls": 800
+            }
+          ],
+          "stageMediansMs": {
+            "bootMs": 464.868624,
+            "turnsMs": 2432.788152,
+            "closeMs": 21.84544300000016
+          }
+        }
+      }
+    }
+  ]
+}

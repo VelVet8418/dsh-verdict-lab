@@ -2,6 +2,8 @@
 
 本页为非官方的社区观察和局部基准，2026-12-20。上游快照 [9e7a095](https://github.com/deepseek-ai/deepseek-harness/tree/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b)。
 
+12 月 20 日至 23 日的[跨平台基准](../benchmarks/)保留首轮结果，另列启动、压缩和重开历史的独立对照。要与本机比较，可导出一份[脱敏回执](../benchmarks/peer/)。
+
 ## 公开讨论
 
 [汇总](discussions.json)的最后一项创建时间锚点为 [#16150](https://github.com/deepseek-ai/deepseek-harness/discussions/16150)。使用 GitHub 的公开 GraphQL Discussions 连接，按创建时间升序依次读 159 页，每页最多 100 条，按编号去重。读取时各页报告的总数都是 15,870，汇总也得到 15,870 个不同编号。每页以当时的标题和状态为准，期间仍可能编辑或移动。仅重点阅读了相关正文和回复，不发布全量列表或个人信息。标题没命中不能排除已有反馈。零评论、未采纳和未解决是三个不同概念。

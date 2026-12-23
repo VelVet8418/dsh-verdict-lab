@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-22",
+  "platform": "win32 x64",
+  "node": "v24.22.3",
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "npm": "0.3.0-rc.4",
+  "scope": "Windows single-host diagnostics. No model service. Not a score or a general speedup.",
+  "calls": {
+    "entries": 646,
+    "installation": 646,
+    "calls": {
+      "original": 1294,
+      "candidate": 648,
+      "published": 1294
+    }
+  },
+  "standaloneFunction": {
+    "pairs": [
+      {
+        "original": 1559.0888,
+        "candidate": 762.0526
+      },
+      {
+        "original": 1627.5393,
+        "candidate": 866.6502
+      },
+      {
+        "original": 1716.5623,
+        "candidate": 924.9104
+      },
+      {
+        "original": 1596.5842,
+        "candidate": 837.5813
+      },
+      {
+        "original": 1619.7449,
+        "candidate": 818.4904
+      },
+      {
+        "original": 1739.5879,
+        "candidate": 882.7139
+      }
+    ],
+    "unit": "ms",
+    "pairedSavingMs": 794.3440499999999,
+    "pairedSavingPercent": 48.39823483787674,
+    "variantsFaster": 6,
+    "n": 12
+  },
+  "upstreamFocus": {
+    "before": {
+      "passed": 246,
+      "failed": 1,
+      "typecheck": "exit 0"
+    },
+    "after": {
+      "passed": 246,
+      "failed": 1,
+      "typecheck": "exit 0"
+    }
+  },
+  "failingFixture": "Windows EPERM while creating a file symlink in both trees. Test assertion not reached.",
+  "newTest": {
+    "before": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "after": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "newTestColumns": [
+    "installed",
+    "profile"
+  ],
+  "launchDiagnostics": {
+    "first-request": {
+      "statusByVersion": {
+        "original": {
+          "completed": 3,
+          "timeouts": 3,
+          "otherFailures": 0
+        },
+        "candidate": {
+          "completed": 5,
+          "timeouts": 1,
+          "otherFailures": 0
+        }
+      },
+      "completePairs": 3,
+      "fasterStartup": 3,
+      "paired": null
+    },
+    "agent-continuation": {
+      "statusByVersion": {
+        "original": {
+          "completed": 0,
+          "timeouts": 6,
+          "otherFailures": 0
+        },
+        "candidate": {
+          "completed": 4,
+          "timeouts": 2,
+          "otherFailures": 0
+        }
+      },
+      "completePairs": 0,
+      "fasterStartup": 0,
+      "paired": null
+    }
+  },
+  "note": "Fewer than four complete pairs for each profile. No aggregate launch speed estimate."
+}

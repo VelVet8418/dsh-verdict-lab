@@ -1,0 +1,26 @@
+--- a/run-host.mjs
++++ b/run-host.mjs
+@@ -82,13 +82,12 @@
+ }
+ function cleanEnvironment() {
+   const env = {
+-    PATH: [dirname(process.execPath), join(process.env.SystemRoot,'System32'), process.env.SystemRoot].join(';'), npm_config_offline: 'true', DO_NOT_TRACK:'1',
++    PATH: [dirname(process.execPath), '/usr/bin', '/bin'].join(':'), OTEL_SDK_DISABLED: 'true', DSH_TELEMETRY: '0', UV_THREADPOOL_SIZE: '2', npm_config_offline: 'true', DO_NOT_TRACK:'1',
+     HOME: box, USERPROFILE: box, APPDATA: join(box, 'appdata'), LOCALAPPDATA: join(box, 'appdata-local'),
+     TMP: join(box, 'tmp'), TEMP: join(box, 'tmp'), TMPDIR: join(box, 'tmp'), XDG_CACHE_HOME: join(box, 'cache'),
+     DSH_HOME: join(box, 'dsh'), DSH_AGENTS_HOME: join(box, 'agents'), DSH_TELEMETRY_DISABLED: '1',
+     RAYON_NUM_THREADS: '2', NO_COLOR: '1', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: join(box, 'empty-gitconfig'),
+   }
+-  for (const key of ['SystemRoot', 'WINDIR', 'COMSPEC', 'PATHEXT']) if (process.env[key]) env[key] = process.env[key]
+   for (const key of ['TMP', 'APPDATA', 'LOCALAPPDATA', 'DSH_HOME', 'DSH_AGENTS_HOME', 'XDG_CACHE_HOME']) mkdirSync(env[key])
+   process.env = env
+ }
+@@ -108,7 +107,7 @@
+   // The SDK replaces the child environment. Keep all child temporary writes inside its private home.
+   for (const relative of ['first-request/first-request.worker.ts','agent-continuation/profile-continuation.worker.ts']) {
+     const path = join(bench, relative)
+-    if (existsSync(path)) replaceOne(path, 'USERPROFILE: home,', "USERPROFILE: home, TEMP: home, TMP: home, TMPDIR: home, APPDATA: home, LOCALAPPDATA: home, DSH_TELEMETRY_DISABLED: '1', SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR, COMSPEC: process.env.COMSPEC, PATHEXT: process.env.PATHEXT, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.env.GIT_CONFIG_GLOBAL, npm_config_offline: 'true', DO_NOT_TRACK: '1', XDG_CACHE_HOME: home,")
++    if (existsSync(path)) replaceOne(path, 'USERPROFILE: home,', "USERPROFILE: home, TEMP: home, TMP: home, TMPDIR: home, APPDATA: home, LOCALAPPDATA: home, DSH_TELEMETRY_DISABLED: '1', OTEL_SDK_DISABLED: 'true', DSH_TELEMETRY: '0', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.env.GIT_CONFIG_GLOBAL, npm_config_offline: 'true', DO_NOT_TRACK: '1', XDG_CACHE_HOME: home,")
+   }
+   const { build } = await import(pathToFileURL(join(tools, 'tsdown/dist/index.mjs')))
+   const configs = (await import(pathToFileURL(join(bench, 'tsdown.config.ts')))).default

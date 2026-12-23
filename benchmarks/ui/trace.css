@@ -1,0 +1,66 @@
+.trace-wrap {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  --trace-left: 32px;
+}
+.trace-wrap h2 { font-size: clamp(22px,3vw,32px); margin: 0 0 8px }
+.trace-wrap p { line-height: 1.6; color: var(--muted); margin: 8px 0 16px }
+.trace-wrap strong { color: var(--ink) }
+.trace-tools, .trace-legend, .trace-tools label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+}
+.trace-tools label { gap: 6px }
+.trace-wrap :is(button,select) {
+  color: var(--ink); background: white; border: 1px solid var(--muted);
+  border-radius: 3px; min-height: 42px; font: inherit; padding: 6px 10px;
+  cursor: pointer; max-width: 100%;
+}
+.trace-wrap button:disabled { opacity: .5; cursor: default }
+.trace-wrap button:enabled:hover, .trace-wrap .trace-active button { background: var(--teal); color: white }
+.trace-wrap :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px }
+.trace-axis, .trace-row, .trace-legend { font: 12px/1.4 var(--mono,monospace) }
+.trace-axis { display: flex; justify-content: space-between; margin: 18px 0 6px var(--trace-left) }
+.trace-row { display: grid; grid-template-columns: var(--trace-left) repeat(100,minmax(0,1fr)); margin-bottom: 4px }
+.trace-row [role="rowheader"] { align-self: center; font-weight: bold }
+.trace-row [role="gridcell"] { height: 34px; cursor: crosshair; box-shadow: inset -1px 0 #ffffff50 }
+.trace-wrap [data-level="0"] { background: #d9ede7 }
+.trace-wrap [data-level="1"] { background: #97d2c3 }
+.trace-wrap [data-level="2"] { background: #449e90 }
+.trace-wrap [data-level="3"] { background: #075e58 }
+.trace-wrap [data-level="4"] { background: var(--orange) }
+.trace-row [role="gridcell"]:is(:hover,[aria-selected="true"]) {
+  position: relative; outline: 2px solid var(--ink); box-shadow: inset 0 0 0 1px white; z-index: 1;
+}
+.trace-row [role="gridcell"]:focus-visible { outline-width: 3px; outline-offset: 1px; z-index: 2 }
+.trace-legend { margin: 14px 0; color: var(--muted) }
+.trace-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: middle }
+.trace-detail { margin-top: 14px; background: #f1f7f5; padding: clamp(10px,2vw,20px) }
+.trace-detail dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 12px 0 }
+.trace-detail dt { font-size: 14px; color: var(--muted) }
+.trace-detail dd { font-size: clamp(16px,2vw,22px); font-weight: 650; margin: 4px 0 0 }
+.trace-bars { border-top: 1px solid var(--line); padding-top: 8px }
+.trace-bars div { display: grid; grid-template-columns: 9em 1fr 7em; gap: 6px; align-items: center; font-size: 14px; line-height: 1.8 }
+.trace-bars span:last-child { text-align: right }
+.trace-bars meter { width: 100%; min-width: 0; border: 0; background: #d9ede7; height: 10px; appearance: none }
+.trace-bars meter::-webkit-meter-bar { border: 0; background: #d9ede7; border-radius: 0 }
+.trace-bars meter::-webkit-meter-optimum-value { background: var(--teal) }
+.trace-bars meter::-moz-meter-bar { background: var(--teal) }
+.trace-scroll { max-width: 100%; overflow: auto }
+.trace-scroll table { width: 100%; white-space: nowrap; border-collapse: collapse; font-size: 14px }
+.trace-scroll :is(th,td) { padding: 8px; text-align: right; border-bottom: 1px solid var(--line) }
+.trace-scroll :is(th,td):first-child { text-align: left }
+.trace-scroll caption { text-align: left; padding: 10px 0; font-weight: bold; white-space: normal }
+.trace-scroll tfoot { font-weight: bold }
+.trace-scroll .trace-active { background: #e7f5ef }
+.trace-wrap details { border-top: 1px solid var(--line); padding: 12px 0 }
+.trace-wrap summary { line-height: 1.6; cursor: pointer; font-weight: 600 }
+@media (max-width: 760px) {
+  .trace-detail dl { grid-template-columns: repeat(2,1fr) }
+  .trace-bars div { grid-template-columns: minmax(0,7.5em) 1fr 5.7em; font-size: 12px }
+  .trace-row [role="gridcell"] { height: 42px; box-shadow: none }
+  .trace-legend { gap: 6px 10px; font-size: 11px }
+  .trace-tools { font-size: 14px }
+}
+.scroll-hint { display: none }
+@media(max-width: 760px) { .trace-wrap .scroll-hint { display: block; font-size: 13px; color: var(--teal) } }

@@ -1,0 +1,46 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -551,9 +551,8 @@
+ 	dispatches = /* @__PURE__ */ new Map();
+ 	/** Latest scheduled attempt by provider, then policyKey; Map keys compare these JSON values as `===` does. */
+ 	retryChains = /* @__PURE__ */ new Map();
+-	/** Scheduled attempts by `[retryId, retry]`. */
++	/** Dense, one-based retry history per id, including attempts whose starts arrive late. */
+ 	scheduledRetries = /* @__PURE__ */ new Map();
+-	retryIds = /* @__PURE__ */ new Set();
+ 	commands = /* @__PURE__ */ new Set();
+ 	orphanCompactions = /* @__PURE__ */ new Set();
+ 	constructor(artifact, knownEventTypes) {
+@@ -679,9 +678,9 @@
+ 	retry(event, data) {
+ 		const id = text(data["retryId"], "retryId");
+ 		const attempt = sessionFormatCount(data["retry"], "retry");
+-		const key = JSON.stringify([id, attempt]);
++		const history = this.scheduledRetries.get(id);
+ 		if (event.type === "llm/retry-started") {
+-			const scheduled = this.scheduledRetries.get(key);
++			const scheduled = history !== void 0 && attempt > 0 && attempt <= history.length ? history[attempt - 1] : void 0;
+ 			if (scheduled === void 0) throw new SessionFormatError("llm/retry-started pairs no prior scheduled attempt");
+ 			if (scheduled.turn !== data["turn"] || scheduled.step !== data["step"]) throw new SessionFormatError("llm/retry-started changes scheduled coordinates");
+ 			if (scheduled.started) throw new SessionFormatError("llm/retry-started repeats one scheduled attempt");
+@@ -698,7 +697,7 @@
+ 		const latest = chains.get(data["policyKey"]);
+ 		const prior = latest !== void 0 && latest.turn === data["turn"] && latest.step === data["step"] ? latest : void 0;
+ 		if (attempt !== (prior === void 0 ? 1 : prior.retry + 1)) throw new SessionFormatError("llm/retry skips its policy attempt sequence");
+-		if (prior === void 0 ? this.retryIds.has(id) : prior.retryId !== id) throw new SessionFormatError("llm/retry must keep one retryId per policy chain");
++		if (prior === void 0 ? history !== void 0 : prior.retryId !== id) throw new SessionFormatError("llm/retry must keep one retryId per policy chain");
+ 		const scheduled = {
+ 			retryId: id,
+ 			retry: attempt,
+@@ -707,8 +706,8 @@
+ 			started: false
+ 		};
+ 		chains.set(data["policyKey"], scheduled);
+-		this.scheduledRetries.set(key, scheduled);
+-		this.retryIds.add(id);
++		if (history === void 0) this.scheduledRetries.set(id, [scheduled]);
++		else history.push(scheduled);
+ 	}
+ 	compact(event, data) {
+ 		if (event.type === "compaction/prune" || event.type === "compaction/summary") this.span(event, data);

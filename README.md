@@ -1,14 +1,38 @@
 # DSH Verdict Lab
 
-**非官方 DeepSeek Harness 社区项目 · Windows 实测 · AI 辅助开发与复核**
+**非官方 DeepSeek Harness 复现实验 · Windows 与 Linux · AI 辅助开发与复核**
 
-**两个命令都退出 1。你会保留哪一份报告？**
+[下载中英双语基准页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-benchmarks.html) · [下载 270 例互动页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab.html) · [源码与数据 ZIP](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab-v0.2.0.zip) · [SHA-256](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/SHA256SUMS)
 
-[下载离线互动页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab.html) · [下载源码及存档](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab-v0.1.0.zip) · [阅读实测回复](https://github.com/deepseek-ai/deepseek-harness/discussions/16104#discussioncomment-20564401)
+把任一 HTML 保存到本地，双击即可使用。基准页可以逐对比较、查看失败进程、导出内置数据，并在本机打开一份脱敏计时回执。两个页面都能断网使用，无需账号。
 
-[![两张命令回执，两个相同的返回码。先选一张，再揭开报告。](demo/receipts.png)](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.1.0/dsh-verdict-lab.html)
+**A faster replay can still miss its budget.** Explore the [paired runs](benchmarks/retry-admission/), [negative result](benchmarks/retry-pairs/) and [per-worker data](benchmarks/) in the bilingual offline page. This independent lab uses synthetic DSH workloads. Its separate model exercises ran in Pi.
 
-将 HTML 保存后用浏览器打开，无需账号或安装。做完盲测，可以试着删掉一条 final，再把“超支一分钱”换成“重叠一分钟”。[270 份等权输入](demo/README.md)中，只看到命令码，即便事后按组猜最常见的预算与时间判定，最多猜中 117 份。加上各状态数量后最多猜中 250 份。这是固定样本上的信息限制，不能用来推断模型准确率。
+## 9 对更快，为什么还没达标？
+
+重开一份包含 30,123 条事件的合成会话时，首次读取历史的目标为 250 ms。候选仅对两类带数字序号的重试记录跳过不适用的消息检查。原有行格式、重试顺序和恢复检查都保留。
+
+[![10 对 Linux 首读用时。第 9 对候选慢 24.3 ms，100 个正式进程均超出 250 ms。](benchmarks/history.png)](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-benchmarks.html)
+
+在基准页选择 **配对实验 → 重开历史**。每侧用 5 个新进程的中位数计分，原版与候选交替先跑。10 对中 9 对更快，配对节省中位数为 **10.15 ms**，逐对降幅的中位数为 **3.43%**。第 9 对慢了 24.3 ms。原版与候选的 100 个正式样本都超出预算。
+
+[逐对数据与候选补丁](benchmarks/retry-admission/)附 2,377 项差分检查和原测试结果，两个版本各通过 407/407。另一项[仅调整重试索引的实验](benchmarks/retry-pairs/)只有 3/6 对更快。两项独立测量，保留原默认实现。同一台共享主机的结果不足以预测其他负载。
+
+| 还可以查什么 | 结论与证据 |
+| --- | --- |
+| Windows 的 100 轮为什么超出 7 秒？ | [23 份完成记录](benchmarks/data/host.json)仅执行阶段就用去 12.12–21.86 秒。另有 3 次初始化超时、4 个名额未执行。 |
+| 启动与压缩能否一起算？ | [SDK 启动](benchmarks/boot/)与[小帧回放](benchmarks/replay/)使用不同对照。执行时间、存储大小和[回调等待](benchmarks/burst/)需要分开看。 |
+| 进程退出 0 就算通过吗？ | [Linux 宿主](benchmarks/linux/)的 111 个工作进程全都正常退出。两轮会话打开测试均因超出时间预算而失败。 |
+
+**欢迎独立复测。** 按[回执说明](benchmarks/peer/)跑一次原版，先在基准页的“本机对照”查看结果。若愿意分享，请只提供自己检查过的 `peer.json`。首次运行和整轮重试都保留，缺样也有价值。请勿发送工作目录、会话或个人配置。
+
+## 两个命令都退出 1。你会保留哪一份报告？
+
+[打开互动页的说明](demo/) · [阅读实测回复](https://github.com/deepseek-ai/deepseek-harness/discussions/16104#discussioncomment-20564401)
+
+[![两张命令回执，两个相同的返回码。先选一张，再揭开报告。](demo/receipts.png)](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab.html)
+
+做完盲测，可以试着删掉一条 final，再把“超支一分钱”换成“重叠一分钟”。[270 份等权输入](demo/README.md)中，只看到命令码，即便事后按组猜最常见的预算与时间判定，最多猜中 117 份。加上各状态数量后最多猜中 250 份。这是固定样本上的信息限制，不能用来推断模型准确率。
 
 ## 看一眼真实的插件事件
 
@@ -28,16 +52,18 @@
 [把两个命令的结果摆到一起](kit/)。TripVerify 的 B 和台账中的 T1-99 都让 Python 退出 1。B 有可用的违规报告，后者没有这个编号。还有一条长结果在 headless 事件里只留下 8,192 字节，模拟服务收到的结果却是完整的。
 
 - [按题复核](kit/README.md) · 两版真实宿主各有 13 份可判读结果、2 份明确无报告的错误、3 份应当暂缓的边界结果。每版另跑 85 项合成变异。
-- [独立判读](blind/) · GLM-5.3-Flash 在 Pi Coding Agent 中判读 18 条断言，漏掉一条人为删去 final 的样例。另有一次真实的限定工具日志交付。DSH 只接入本地模拟服务。
+- [独立判读](blind/) · GLM-5.3-Flash 在 Pi Coding Agent 中判读 18 条断言，漏掉一条人为删去 final 的样例。[后续两组题](blind/followup/)各 12/12，[四次限定工具交付](blind/tool-bench/)均通过。题目不同，不能据此推断准确率提升。DSH 只接入本地模拟服务。
 - [社区和基准](research/) · 15,870 条公开讨论的标题与元数据。附[49 个进程的时长复核](research/HOST.md)、启动失败记录和验收器放行多余字段的对照。
 
 ## 从一次离线验证开始
 
-下载本仓库，在根目录用 Python 3.12+ 重评公开摘要、复算基准并核对互动页能否逐字节重建。Python 部分只用标准库。已有 Node 时还会执行三个 JS 测试。不会安装依赖、启动模型或访问账户。
+解压 ZIP，在仓库根目录用 Python 3.12+ 和标准库复算存档、核对[各项基准](benchmarks/)及两个页面的逐字节重建结果。无需安装依赖、启动 DSH、访问账户或调用模型。
 
 ```sh
-python -I -B -X utf8 verify.py
+python -I -B -S -X utf8 verify.py --python-only
 ```
+
+已有 Node 24 时将最后一个选项换为 `--require-node24`，可额外运行六项本机测试。离线核验通过只说明记录与规则一致。实际计时能否达标见各实验。
 
 有 TripVerify 0.3.0 的开发者可以再运行 `python -I -B -X utf8 kit/one_change.py`。它只改第二张票的价格。请回传系统、版本和四行前后差异，无须提供工作目录或会话。
 
@@ -62,4 +88,4 @@ node trip-card/test.mjs
 
 ## 许可
 
-本项目新写的程序、说明与合成示例采用 [MIT](LICENSE)。DSH 源码及补丁中的上游内容遵循 [DeepSeek MIT](fixes/LICENSE.upstream)。[上游模拟服务](kit/vendor/LICENSE)和[社区日志题及相关补丁](blind/LICENSE-Bit0620.txt)各自保留原许可声明。TripVerify、cite-or-die、Node、Python 等由用户另行准备。
+本项目新写的程序、说明与合成示例采用 [MIT](LICENSE)。DSH 源码及补丁中的上游内容遵循 [DeepSeek MIT](fixes/LICENSE.upstream)。[上游模拟服务](kit/vendor/LICENSE)和[社区日志题及相关补丁](blind/LICENSE-Bit0620.txt)各自保留原许可声明。基准节选和改动的归属见[解析器](benchmarks/resolver/NOTICE)、[压缩器](benchmarks/frames/NOTICE)和[回放](benchmarks/replay/NOTICE)。TripVerify、cite-or-die、Node、Python 等由用户另行准备。

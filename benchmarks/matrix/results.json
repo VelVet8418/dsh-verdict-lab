@@ -1,0 +1,88 @@
+{
+  "commit": "9e7a0955611d0ce6ad198b8b750cbb90ee1d120b",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "inputSha256": "b461efd3acd35ff7d19e1b488535fbd59f166f5fd4a4f6979c175ccc29c7756a",
+  "patches": {
+    "reuse-real-dir.patch": "3b24cbc85e3947216823abc594a133e46f446d569802916d92c2a6327ecc810e",
+    "compile-resolution-test.patch": "c497c20ffffd5be31d63b8f67d1de416eb11fabdf6923352b4dc25365493063c"
+  },
+  "specs": {
+    "profile-resolution.spec.ts": {
+      "count": 233,
+      "titlesSha256": "f34384c39434e3bbb4989e9b0bbadd5485322a78a9ac45d8ef8b298649d4c786"
+    },
+    "profile-resolution-service.spec.ts": {
+      "count": 12,
+      "titlesSha256": "339220e8f84ac7b3bee40d07e910b6e90d92d38239e145fcaa5582e8323a704b"
+    },
+    "profile-resolution-worker-bootstrap.spec.ts": {
+      "count": 2,
+      "titlesSha256": "753d817e4c48912081bbc797531e20b8a0816a2232fb46f058a7ff983443075f"
+    },
+    "linked-resolution-matrix.spec.ts": {
+      "count": 4800,
+      "titlesSha256": "0e6d66091c930ade37c3fceeddc0ef8fc5ec505feae581d0d8e94258db5fc30d"
+    },
+    "compile-resolution.spec.ts": {
+      "count": 1,
+      "titlesSha256": "1b9b2206a0ee6eebed9a06b2d7c5c77f1877eeb6229f4533089d859b4c99d4a1"
+    }
+  },
+  "families": {
+    "placement": 2016,
+    "root": 768,
+    "workspace-declaration": 768,
+    "node-comparison": 360,
+    "node-legacy": 216,
+    "request-form": 192,
+    "helper-declaration": 192,
+    "malformed-declaration": 144,
+    "node-comparison-files": 128,
+    "node-comparison-explicit": 16
+  },
+  "layouts": {
+    "pnpm-monorepo": 2196,
+    "single-flat": 1428,
+    "single-pnpm": 1176
+  },
+  "runs": {
+    "before": {
+      "resolverSha256": "ccc4090d48c502ad7adaee20e7010d17de46e3c171808ca23b3dfd16fb1519e2",
+      "tscExit": 0,
+      "focusPassed": 247,
+      "fileSymlink": "passed",
+      "regression": "failed",
+      "calls": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "matrixPassed": 4800
+    },
+    "after": {
+      "resolverSha256": "982e73c7ca43c86adf527f3192b50ad255e837c7787ee3b1e3cd18151ee7e1f4",
+      "tscExit": 0,
+      "focusPassed": 247,
+      "fileSymlink": "passed",
+      "regression": "passed",
+      "calls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "matrixPassed": 4800
+    }
+  }
+}
