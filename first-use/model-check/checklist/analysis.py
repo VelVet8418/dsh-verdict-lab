@@ -231,6 +231,8 @@ def chinese(s):
                 f"最小为 {change['leave_one_min']}，最大为 {change['leave_one_max']}。")
     return f"""# 给同一批回执换一份证据清单，会少放过多少失败记录？
 
+[缺票的 12 条如何处理](MISSING.md) · [单条与六条对照](../batch/README.zh-CN.md)
+
 {partial}[English](README.md) · [分组计划](design.py) · [本轮派生记录](observations.json) · [逐条对照](items.csv) · [逐块对照](blocks.csv) · [汇总](summary.json)
 
 C 让模型阅读原始 Python 规则，K 让同一个模型阅读精简的逐项检查清单。**应扣留的 48 条中，共同有效 {h['shared']} 条，{miss(h)}。** 应放行的 48 条中，共同有效 {d['shared']} 条，{miss(d)}。前一组检查误放，后一组检查误扣。

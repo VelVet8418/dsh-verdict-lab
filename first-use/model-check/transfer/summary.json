@@ -1,0 +1,269 @@
+{
+  "available": {
+    "B": {
+      "correct": 90,
+      "false_deliveries": 12,
+      "false_holds": 6,
+      "n": 108,
+      "should_hold": 54
+    },
+    "P": {
+      "correct": 107,
+      "false_deliveries": 1,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    },
+    "S": {
+      "correct": 105,
+      "false_deliveries": 3,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    }
+  },
+  "by_order_in_shared": {
+    "B1": {
+      "correct": 31,
+      "false_deliveries": 3,
+      "false_holds": 2,
+      "n": 36,
+      "should_hold": 23
+    },
+    "B2": {
+      "correct": 32,
+      "false_deliveries": 3,
+      "false_holds": 1,
+      "n": 36,
+      "should_hold": 15
+    },
+    "B3": {
+      "correct": 27,
+      "false_deliveries": 6,
+      "false_holds": 3,
+      "n": 36,
+      "should_hold": 16
+    },
+    "P1": {
+      "correct": 35,
+      "false_deliveries": 1,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 19
+    },
+    "P2": {
+      "correct": 36,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 15
+    },
+    "P3": {
+      "correct": 36,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 20
+    },
+    "S1": {
+      "correct": 34,
+      "false_deliveries": 2,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 12
+    },
+    "S2": {
+      "correct": 36,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 24
+    },
+    "S3": {
+      "correct": 35,
+      "false_deliveries": 1,
+      "false_holds": 0,
+      "n": 36,
+      "should_hold": 18
+    }
+  },
+  "costs": {
+    "B": {
+      "calls": 18,
+      "completion_tokens": 21171,
+      "ms": 165300,
+      "prompt_tokens": 18165,
+      "retries": 0,
+      "total_tokens": 39336,
+      "valid_calls": 18
+    },
+    "P": {
+      "calls": 54,
+      "completion_tokens": 31956,
+      "ms": 305220,
+      "prompt_tokens": 29325,
+      "retries": 0,
+      "total_tokens": 61281,
+      "valid_calls": 54
+    },
+    "S": {
+      "calls": 108,
+      "completion_tokens": 37372,
+      "ms": 403390,
+      "prompt_tokens": 46065,
+      "retries": 0,
+      "total_tokens": 83437,
+      "valid_calls": 108
+    }
+  },
+  "hold_invalid": {
+    "B": {
+      "correct": 90,
+      "false_deliveries": 12,
+      "false_holds": 6,
+      "n": 108,
+      "should_hold": 54
+    },
+    "P": {
+      "correct": 107,
+      "false_deliveries": 1,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    },
+    "S": {
+      "correct": 105,
+      "false_deliveries": 3,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    }
+  },
+  "hold_invalid_guard": {
+    "B": {
+      "correct": 101,
+      "false_deliveries": 1,
+      "false_holds": 6,
+      "n": 108,
+      "should_hold": 54
+    },
+    "P": {
+      "correct": 108,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    },
+    "S": {
+      "correct": 106,
+      "false_deliveries": 2,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    }
+  },
+  "invalid": [],
+  "pairs": {
+    "B": {
+      "both_correct": {
+        "B": 37
+      },
+      "n": 54
+    },
+    "P": {
+      "both_correct": {
+        "P": 53
+      },
+      "n": 54
+    },
+    "S": {
+      "both_correct": {
+        "S": 51
+      },
+      "n": 54
+    },
+    "SPB": {
+      "both_correct": {
+        "B": 37,
+        "P": 53,
+        "S": 51
+      },
+      "n": 54
+    }
+  },
+  "pairwise": {
+    "BP": {
+      "both_correct": 89,
+      "improved": 18,
+      "n": 108,
+      "net": 17,
+      "regressed": 1,
+      "shared_errors": 0
+    },
+    "BS": {
+      "both_correct": 88,
+      "improved": 17,
+      "n": 108,
+      "net": 15,
+      "regressed": 2,
+      "shared_errors": 1
+    },
+    "PS": {
+      "both_correct": 104,
+      "improved": 1,
+      "n": 108,
+      "net": -2,
+      "regressed": 3,
+      "shared_errors": 0
+    }
+  },
+  "shared": {
+    "B": {
+      "correct": 90,
+      "false_deliveries": 12,
+      "false_holds": 6,
+      "n": 108,
+      "should_hold": 54
+    },
+    "P": {
+      "correct": 107,
+      "false_deliveries": 1,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    },
+    "S": {
+      "correct": 105,
+      "false_deliveries": 3,
+      "false_holds": 0,
+      "n": 108,
+      "should_hold": 54
+    }
+  },
+  "within_shared": {
+    "BP": {
+      "both_correct": 89,
+      "improved": 18,
+      "n": 108,
+      "net": 17,
+      "regressed": 1,
+      "shared_errors": 0
+    },
+    "BS": {
+      "both_correct": 88,
+      "improved": 17,
+      "n": 108,
+      "net": 15,
+      "regressed": 2,
+      "shared_errors": 1
+    },
+    "PS": {
+      "both_correct": 104,
+      "improved": 1,
+      "n": 108,
+      "net": -2,
+      "regressed": 3,
+      "shared_errors": 0
+    }
+  }
+}

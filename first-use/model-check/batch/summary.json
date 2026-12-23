@@ -1,0 +1,202 @@
+{
+  "available": {
+    "B": {
+      "correct": 61,
+      "expected_deliveries": 41,
+      "false_deliveries": 11,
+      "false_holds": 6,
+      "n": 78
+    },
+    "S": {
+      "correct": 96,
+      "expected_deliveries": 48,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 96
+    }
+  },
+  "by_first": {
+    "B": {
+      "B": {
+        "correct": 23,
+        "expected_deliveries": 17,
+        "false_deliveries": 4,
+        "false_holds": 3,
+        "n": 30
+      },
+      "S": {
+        "correct": 30,
+        "expected_deliveries": 17,
+        "false_deliveries": 0,
+        "false_holds": 0,
+        "n": 30
+      },
+      "both_correct": 23,
+      "both_wrong": 0,
+      "improved": 7,
+      "n": 30,
+      "net": 7,
+      "regressed": 0
+    },
+    "S": {
+      "B": {
+        "correct": 38,
+        "expected_deliveries": 24,
+        "false_deliveries": 7,
+        "false_holds": 3,
+        "n": 48
+      },
+      "S": {
+        "correct": 48,
+        "expected_deliveries": 24,
+        "false_deliveries": 0,
+        "false_holds": 0,
+        "n": 48
+      },
+      "both_correct": 38,
+      "both_wrong": 0,
+      "improved": 10,
+      "n": 48,
+      "net": 10,
+      "regressed": 0
+    }
+  },
+  "costs": {
+    "B": {
+      "calls": 16,
+      "completion_tokens": 7594,
+      "ms": 73580,
+      "prompt_tokens": 15960,
+      "retries": 0,
+      "total_tokens": 23554,
+      "valid_calls": 13
+    },
+    "S": {
+      "calls": 96,
+      "completion_tokens": 20888,
+      "ms": 253280,
+      "prompt_tokens": 40760,
+      "retries": 0,
+      "total_tokens": 61648,
+      "valid_calls": 96
+    }
+  },
+  "hold_invalid": {
+    "B": {
+      "correct": 72,
+      "expected_deliveries": 48,
+      "false_deliveries": 11,
+      "false_holds": 13,
+      "n": 96
+    },
+    "S": {
+      "correct": 96,
+      "expected_deliveries": 48,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 96
+    }
+  },
+  "hold_invalid_and_guard": {
+    "B": {
+      "correct": 81,
+      "expected_deliveries": 48,
+      "false_deliveries": 2,
+      "false_holds": 13,
+      "n": 96
+    },
+    "S": {
+      "correct": 96,
+      "expected_deliveries": 48,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 96
+    }
+  },
+  "old_K_to_new_B": {
+    "B": {
+      "correct": 61,
+      "expected_deliveries": 41,
+      "false_deliveries": 11,
+      "false_holds": 6,
+      "n": 78
+    },
+    "K": {
+      "correct": 62,
+      "expected_deliveries": 41,
+      "false_deliveries": 10,
+      "false_holds": 6,
+      "n": 78
+    },
+    "both_correct": 50,
+    "both_wrong": 5,
+    "improved": 11,
+    "n": 78,
+    "net": -1,
+    "regressed": 12
+  },
+  "old_K_to_new_S": {
+    "K": {
+      "correct": 76,
+      "expected_deliveries": 48,
+      "false_deliveries": 13,
+      "false_holds": 7,
+      "n": 96
+    },
+    "S": {
+      "correct": 96,
+      "expected_deliveries": 48,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 96
+    },
+    "both_correct": 76,
+    "both_wrong": 0,
+    "improved": 20,
+    "n": 96,
+    "net": 20,
+    "regressed": 0
+  },
+  "pairs": {
+    "B": {
+      "both_right": 19,
+      "complete": 31,
+      "shared": 31,
+      "shared_both_right": 19
+    },
+    "K": {
+      "both_right": 28,
+      "complete": 48,
+      "shared": 31,
+      "shared_both_right": 17
+    },
+    "S": {
+      "both_right": 48,
+      "complete": 48,
+      "shared": 31,
+      "shared_both_right": 31
+    }
+  },
+  "primary_B_to_S": {
+    "B": {
+      "correct": 61,
+      "expected_deliveries": 41,
+      "false_deliveries": 11,
+      "false_holds": 6,
+      "n": 78
+    },
+    "S": {
+      "correct": 78,
+      "expected_deliveries": 41,
+      "false_deliveries": 0,
+      "false_holds": 0,
+      "n": 78
+    },
+    "both_correct": 61,
+    "both_wrong": 0,
+    "improved": 17,
+    "n": 78,
+    "net": 17,
+    "regressed": 0
+  }
+}

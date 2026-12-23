@@ -1,5 +1,7 @@
 # Same receipts, two ways to explain the rule
 
+[The 12 incomplete receipts](MISSING.md) · [One vs six receipts per call](../batch/)
+
 [中文结果与限制](README.zh-CN.md) · [Derived observations](observations.json) · [Item comparison](items.csv) · [Block comparison](blocks.csv) · [Summary](summary.json)
 
 Can a shorter evidence checklist reduce false deliveries without increasing false holds? The [earlier order comparison](../) had one failed tool record that both orders released. Rechecking only that known failure could miss new errors. This follow-up schedules **all 96 original synthetic receipts** under each prompt, including all 65 that both earlier orders got right. There are no new independent tasks.

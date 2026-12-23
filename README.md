@@ -20,6 +20,10 @@
 
 一次工具执行明确失败，智谱 glm-5.3-flash 读到同一份代码和这条输入，两次都建议放行。把 96 条合成输入分成 16 块，块内反序再测。两轮均可判的 90 条中，首轮命中 70 条，反序命中 84 条，分歧 24 条。光查分歧会漏掉那次共同误放。[看逐项结果与分母](first-use/model-check/README.zh-CN.md) · [比较 10 种处置策略](first-use/model-check/POLICY.md#两次判断一致后还要检查什么) · [原代码与清单复测](first-use/model-check/checklist/README.zh-CN.md) · [另看十项开源评测复验](https://github.com/VelVet8418/ai-eval-replays)
 
+**换一批回执复测。** [前一轮](first-use/model-check/batch/README.zh-CN.md)逐条发送答对了 96/96。换成 [108 条新回执](first-use/model-check/transfer/README.zh-CN.md)后，一次发 1、2、6 条分别答对 105、107、90 条。双条与单条只在 4 条上分歧，两者均会漏掉应暂缓的输入。这些都是固定规则下的合成样例。
+
+[On 108 new receipts](first-use/model-check/transfer/) one, two and six per call gave 105, 107 and 90 correct decisions. The one- and two-item runs differed on just four items. Neither reproduced the [earlier single-item result](first-use/model-check/batch/) of 96/96 on a different set.
+
 **Both orders missed one failed tool call.** In a separate [API exercise](first-use/model-check/) the model predicted a supplied function's decisions on 96 synthetic inputs. The two orders disagreed on 24 of 90 jointly valid positions. Compare [ten dispatch policies](first-use/model-check/POLICY.md), read the [checklist comparison](first-use/model-check/checklist/) or explore [ten other evaluation studies](https://github.com/VelVet8418/ai-eval-replays). These results cannot estimate production accuracy.
 
 ## 9 对更快，为什么还没达标？
