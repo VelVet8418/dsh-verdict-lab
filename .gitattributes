@@ -13,3 +13,7 @@ blind/exercise.txt -text
 benchmarks/resolver/README.md -text whitespace=cr-at-eol
 # This diff ends on a blank line of source context.
 benchmarks/frames/small-frame.patch whitespace=-blank-at-eol,-blank-at-eof
+# Preserve the exact bytes of the three archived trial responses.
+first-use/first.json -text whitespace=cr-at-eol
+first-use/log.json -text whitespace=cr-at-eol
+first-use/run.json -text whitespace=cr-at-eol
