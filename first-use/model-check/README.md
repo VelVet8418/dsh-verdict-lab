@@ -1,6 +1,6 @@
 # Reading the dispatch code in six-item batches
 
-[中文](README.zh-CN.md) · [Counts](summary.json) · [By edit](by-edit.csv) · [Derived observations](observations.json)
+[中文](README.zh-CN.md) · [Checklist comparison](checklist/) · [Four votes](checklist/FOUR.md) · [Usage](checklist/USAGE.md) · [Counts](summary.json) · [By edit](by-edit.csv) · [Derived observations](observations.json)
 
 The first pass produced **70 correct decisions in 90 scorable positions** out of 96 planned. Errors clustered sharply. Two valid blocks missed all six decisions, and a third missed five. Those three blocks account for 17 of 20 misses. A missed position alone cannot tell us whether the model misunderstood a rule or lost alignment in a batch.
 

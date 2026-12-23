@@ -46,7 +46,7 @@ L47  KILL      FIX      KILL     HOLD    -
 
 ## 如果直接把规则交给模型
 
-[智谱 API 对照](model-check/README.zh-CN.md)另用 96 条合成回执，每次展示完整规则和六条输入，块内反序再测。两轮都有效的 90 条中有 24 条分歧。有一条明确的工具错误，两轮都建议放行。对比[十种处置策略](model-check/POLICY.md#两次判断一致后还要检查什么)，可以看出只查分歧会漏掉什么。这个实验没有增加首次试用人数。另见[十项开源评测复验](https://github.com/VelVet8418/ai-eval-replays)。
+[智谱 API 对照](model-check/README.zh-CN.md)另用 96 条合成回执，每次展示完整规则和六条输入，块内反序再测。两轮都有效的 90 条中有 24 条分歧。有一条明确的工具错误，两轮都建议放行。对比[十种处置策略](model-check/POLICY.md#两次判断一致后还要检查什么)，可以看出只查分歧会漏掉什么。[清单复测](model-check/checklist/README.zh-CN.md)又在同一条工具失败记录上两次误放。四次判断一致仍会出错。这个实验没有增加首次试用人数。另见[十项开源评测复验](https://github.com/VelVet8418/ai-eval-replays)。
 
 ## English
 
@@ -57,4 +57,4 @@ For L47 the ledger says FIX. With complete evidence, `guard` passes through the 
 Run the commands above from the current repository root with Python 3.12. [The example](dispatch.py) works on compact, decoded exercise rows. [The offline replay](index.html) is in Chinese and includes a downloadable Python example. The archived v0.2.0 release is unchanged.
 
 
-A separate [Zhipu API study](model-check/) asked for binary decisions on 96 synthetic receipts with the code in view. The two orders disagreed on 24 of 90 shared valid items and agreed incorrectly on one failed tool call. See the [post-hoc policy comparison](model-check/POLICY.md) and [other evaluation replays](https://github.com/VelVet8418/ai-eval-replays). This is a code-prediction task with no additional first-time users.
+A separate [Zhipu API study](model-check/) asked for binary decisions on 96 synthetic receipts with the code in view. The two orders disagreed on 24 of 90 shared valid items and agreed incorrectly on one failed tool call. See the [post-hoc policy comparison](model-check/POLICY.md), [checklist comparison](model-check/checklist/) and [other evaluation replays](https://github.com/VelVet8418/ai-eval-replays). This is a code-prediction task with no additional first-time users.

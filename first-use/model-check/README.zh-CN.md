@@ -1,6 +1,6 @@
 # 每次读六条输入，模型能否预测分发代码的结果
 
-[English](README.md) · [汇总](summary.json) · [按改动分类](by-edit.csv) · [派生记录](observations.json)
+[English](README.md) · [原代码和清单复测](checklist/README.zh-CN.md) · [四次判断](checklist/FOUR.md) · [用量](checklist/USAGE.md) · [汇总](summary.json) · [按改动分类](by-edit.csv) · [派生记录](observations.json)
 
 首轮计划 96 条，有效 90 条，**命中 70 条**。错误集中在少数批次。两个有效块各错六条，另一个错五条，合计占 20 次错误中的 17 次。仅凭单个位置出错，无法区分模型误解了规则，还是一批答案的位置发生错位。
 

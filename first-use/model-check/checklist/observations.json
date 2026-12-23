@@ -1,0 +1,256 @@
+{
+  "model": "glm-5.3-flash",
+  "ref": "d2debf15ad60873eb4072263e338ab9907844826",
+  "calls": [
+    {
+      "index": 0,
+      "prompt_sha256": "31bcf6112d8a1ba4b92310c7eaa8892b53083936923e724e2fa89eef68251a14",
+      "failures": [],
+      "misses": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 1,
+      "prompt_sha256": "c4d05b915f36f36ecfe23327291c37bdcfd578185666608653638d08f8489e4d",
+      "failures": [],
+      "misses": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "index": 2,
+      "prompt_sha256": "308db9709878e07755286edc8c9c865ae7d42c403cea93b5afb928954d882d58",
+      "failures": [],
+      "misses": [
+        5
+      ]
+    },
+    {
+      "index": 3,
+      "prompt_sha256": "8894021ac84167cda6d909f8ca1fc118821a180c5e3e5feeb868a0a4ce6a41e6",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 4,
+      "prompt_sha256": "692c15c6561920667c1b675a28c3eb72d73eaa62175e898cf29b7c4291f93935",
+      "failures": [],
+      "misses": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 5,
+      "prompt_sha256": "1994360ca72a246c87bc1c54b2e6276b1bc9bc89fd9c3c31eb6666c2e55c9ab5",
+      "failures": [],
+      "misses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 6,
+      "prompt_sha256": "9f133145d71c0b9406013055a456ae8ef18d3fa463ec18dc57c1e9517d63439e",
+      "failures": [],
+      "misses": [
+        2,
+        3
+      ]
+    },
+    {
+      "index": 7,
+      "prompt_sha256": "f29fcf0b116713dde70b6d75cd3a0b31b62125bde3d523ff0aa87dd1e3f2c01f",
+      "failures": [],
+      "misses": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 8,
+      "prompt_sha256": "3ccade6d0d0cd8fe5eb23c103bbe181e22678cbeab2e682f5980b8450e1ee8b4",
+      "failures": [],
+      "misses": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "index": 9,
+      "prompt_sha256": "62ade8a43538a0125f035a50f1c6bc0cec9a986a95b6168dbe4c478e168cdc8a",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 10,
+      "prompt_sha256": "92bbd6a3de2ec20c6b20037e6056f16dfadeb5fb01906ef77edab109c92a78bb",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 11,
+      "prompt_sha256": "03779e45bcb1bd6df83d2c39e17dd37cc86485b6f96f04af7da46cf2fdc2cd88",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 12,
+      "prompt_sha256": "662f032a96d44fcce5efc73279e63f66b078ba7625817989dd25b65a7b68b5ae",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 13,
+      "prompt_sha256": "b59f1861e4502f67c0c36954320bc04f6a412ee5287bf1881ea49443457f39ed",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 14,
+      "prompt_sha256": "e95c138f685481bda42f2f15188b24dd168ab5c55abe3af0bd9c1d0cac939a9d",
+      "failures": [],
+      "invalid_chars": 11
+    },
+    {
+      "index": 15,
+      "prompt_sha256": "68c517063e1e5fd3f6fa9048a9ad5c6ccb9d08714abd3a68a7a8a0866252334e",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 16,
+      "prompt_sha256": "7289ab2c9cd1cd6f8806c43b7411bdcad1eb691215b66a98a654358bdf0aa4b3",
+      "failures": [],
+      "misses": [
+        6
+      ]
+    },
+    {
+      "index": 17,
+      "prompt_sha256": "94c2ca990b1442ef52e1d378e673acf1d461dfe5854b1cbd812cecea4f619105",
+      "failures": [],
+      "misses": [
+        4
+      ]
+    },
+    {
+      "index": 18,
+      "prompt_sha256": "d3c4ea41f9ce03cd260cdcbeb76cfb0beccf9e4e4f9510cbcd201f89578bbec1",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 19,
+      "prompt_sha256": "b803e0f773e2a7e47cfdaf9f4142cf0609beebfd8aafbd4a8acfbb995aece0cd",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 20,
+      "prompt_sha256": "29b99ac1df463556a7dca10a1f10c935b406a94eb098ebe3133fa0302b9d194d",
+      "failures": [],
+      "misses": [
+        4,
+        6
+      ]
+    },
+    {
+      "index": 21,
+      "prompt_sha256": "f90fc46684394069c644d488629589598b95da2a01cf0d4bb83df2cc3878f02b",
+      "failures": [],
+      "misses": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "index": 22,
+      "prompt_sha256": "99225b83a125eb11f294868af5e1b2916e6306f7b67d39a931c513a1dee2b7b8",
+      "failures": [],
+      "misses": [
+        2
+      ]
+    },
+    {
+      "index": 23,
+      "prompt_sha256": "09f9aa470aefacdcb6e897a7cd96a2f2255785f77465cf33e705765887359005",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 24,
+      "prompt_sha256": "c575b39cc4efcfcbec409a50409092b18592095f727db340f647a7456dc6a214",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 25,
+      "prompt_sha256": "b9d0a77d4214edfef3d9a563b9616dc18004bba82d69ec9516f31f1ffcd0a5b2",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 26,
+      "prompt_sha256": "5211c908a13ed71eea016006222e1a7d8efc7174af75214ab8f2b11374320cb9",
+      "failures": [],
+      "misses": [
+        5
+      ]
+    },
+    {
+      "index": 27,
+      "prompt_sha256": "face5bf0598b7b6e3ce597df16444ecd02bdf9160f4643c09afb6d70ab00df28",
+      "failures": [],
+      "misses": [
+        4
+      ]
+    },
+    {
+      "index": 28,
+      "prompt_sha256": "554cbb8cc1b0fef6edd7ce175078d5e5f7e399136d19d5733b6a66f90e21ac9b",
+      "failures": [],
+      "misses": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 29,
+      "prompt_sha256": "c19378cf6f959b6ea805cb115208001052e6b5b77e0d1b94d7c62fa3fbc2ec78",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 30,
+      "prompt_sha256": "5bcf36ae4baed5e0ef0a0f2659000d1219872affcec9a90f5e55f358379a97d8",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 31,
+      "prompt_sha256": "be8f70dd69621ccae881443d7d2ff9b20935cbe11aa6cc9b6b740ef564cc0471",
+      "failures": [],
+      "misses": []
+    }
+  ]
+}
