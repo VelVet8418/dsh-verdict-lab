@@ -1,0 +1,77 @@
+{
+  "first": {
+    "planned": 96,
+    "valid": 90,
+    "hits": 70,
+    "holds_valid": 45,
+    "false_deliver": 12,
+    "delivers_valid": 45,
+    "false_hold": 8,
+    "pairs": 48,
+    "complete_pairs": 42,
+    "both_correct": 26,
+    "planned_blocks": 16,
+    "valid_blocks": 15,
+    "exact_blocks": 9,
+    "blocks_by_error_count": [
+      9,
+      3,
+      0,
+      0,
+      0,
+      1,
+      2
+    ],
+    "invalid_blocks": 1,
+    "failed_blocks": 0,
+    "unattempted_blocks": 0,
+    "attempts": 16,
+    "retries": 0,
+    "recovered_blocks": 0,
+    "failed_attempts": 0,
+    "status_counts": {}
+  },
+  "reverse": {
+    "planned": 96,
+    "valid": 96,
+    "hits": 90,
+    "holds_valid": 48,
+    "false_deliver": 4,
+    "delivers_valid": 48,
+    "false_hold": 2,
+    "pairs": 48,
+    "complete_pairs": 48,
+    "both_correct": 42,
+    "planned_blocks": 16,
+    "valid_blocks": 16,
+    "exact_blocks": 12,
+    "blocks_by_error_count": [
+      12,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_blocks": 0,
+    "failed_blocks": 0,
+    "unattempted_blocks": 0,
+    "attempts": 28,
+    "retries": 12,
+    "recovered_blocks": 6,
+    "failed_attempts": 12,
+    "status_counts": {
+      "0": 3,
+      "429": 9
+    }
+  },
+  "comparison": {
+    "both_valid": 90,
+    "agree": 66,
+    "both_correct": 65,
+    "both_wrong": 1,
+    "first_only_correct": 5,
+    "reverse_only_correct": 19
+  }
+}

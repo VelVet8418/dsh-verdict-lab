@@ -1,0 +1,252 @@
+{
+  "model": "glm-5.3-flash",
+  "ref": "d2debf15ad60873eb4072263e338ab9907844826",
+  "calls": [
+    {
+      "index": 0,
+      "prompt_sha256": "31bcf6112d8a1ba4b92310c7eaa8892b53083936923e724e2fa89eef68251a14",
+      "failures": [],
+      "misses": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 1,
+      "prompt_sha256": "9783960a2df3c26cd1d27bb8bc76b491de1bf231c27a73cc7b11ae5c9127407a",
+      "failures": [
+        0,
+        429,
+        429,
+        429
+      ],
+      "misses": []
+    },
+    {
+      "index": 2,
+      "prompt_sha256": "8894021ac84167cda6d909f8ca1fc118821a180c5e3e5feeb868a0a4ce6a41e6",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 3,
+      "prompt_sha256": "14e0057310e6fe91daac75cc0df265ff9f965ad47aa96a36c62d408a31c30391",
+      "failures": [
+        0,
+        429
+      ],
+      "misses": []
+    },
+    {
+      "index": 4,
+      "prompt_sha256": "1994360ca72a246c87bc1c54b2e6276b1bc9bc89fd9c3c31eb6666c2e55c9ab5",
+      "failures": [],
+      "misses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 5,
+      "prompt_sha256": "874fa222827368dc6d0fe2cece1a3c271453ed1a811f0b276a206265e4928d70",
+      "failures": [
+        0
+      ],
+      "misses": [
+        3
+      ]
+    },
+    {
+      "index": 6,
+      "prompt_sha256": "9f133145d71c0b9406013055a456ae8ef18d3fa463ec18dc57c1e9517d63439e",
+      "failures": [],
+      "misses": [
+        6
+      ]
+    },
+    {
+      "index": 7,
+      "prompt_sha256": "76702dd23ec69648ab2b21d2222a35dce5492d40959e0686ffa03734c1f5733d",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 8,
+      "prompt_sha256": "3ccade6d0d0cd8fe5eb23c103bbe181e22678cbeab2e682f5980b8450e1ee8b4",
+      "failures": [],
+      "misses": [
+        4
+      ]
+    },
+    {
+      "index": 9,
+      "prompt_sha256": "82f8858a8256ffcba3ed0601a8fede0d80c489782cfb98f3f545a1b18ff651eb",
+      "failures": [
+        429,
+        429,
+        429
+      ],
+      "misses": []
+    },
+    {
+      "index": 10,
+      "prompt_sha256": "03779e45bcb1bd6df83d2c39e17dd37cc86485b6f96f04af7da46cf2fdc2cd88",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 11,
+      "prompt_sha256": "b3b42b3b71aff1dc4a577ac4aabe3bf62581ca9df346470944aa06badf57cd84",
+      "failures": [
+        429
+      ],
+      "misses": []
+    },
+    {
+      "index": 12,
+      "prompt_sha256": "b59f1861e4502f67c0c36954320bc04f6a412ee5287bf1881ea49443457f39ed",
+      "failures": [],
+      "misses": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "index": 13,
+      "prompt_sha256": "f6bd77c72b2d94a7a2c00f2326db694645f47d8c50c55bdfc428c8422492d5e6",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 14,
+      "prompt_sha256": "e95c138f685481bda42f2f15188b24dd168ab5c55abe3af0bd9c1d0cac939a9d",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 15,
+      "prompt_sha256": "b58447bb76a5f38a03298c5d2f931636a7c1c56989ab06f07a6c8c86346ee910",
+      "failures": [],
+      "misses": [
+        4,
+        5
+      ]
+    },
+    {
+      "index": 16,
+      "prompt_sha256": "7289ab2c9cd1cd6f8806c43b7411bdcad1eb691215b66a98a654358bdf0aa4b3",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 17,
+      "prompt_sha256": "34ffd1b0c195e9597df78a95df2d801c95e0b7219fe66d5831407d657702f5ec",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 18,
+      "prompt_sha256": "b803e0f773e2a7e47cfdaf9f4142cf0609beebfd8aafbd4a8acfbb995aece0cd",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 19,
+      "prompt_sha256": "26ea769f6b543709c7804ff333f23a578250f24111af06987f90c36cad36d22c",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 20,
+      "prompt_sha256": "f90fc46684394069c644d488629589598b95da2a01cf0d4bb83df2cc3878f02b",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 21,
+      "prompt_sha256": "2aa661823a77dc0b2f7122320c1c81f3d9dc952f5d8b44e95de8638661a068d7",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 22,
+      "prompt_sha256": "99225b83a125eb11f294868af5e1b2916e6306f7b67d39a931c513a1dee2b7b8",
+      "failures": [],
+      "misses": [
+        2
+      ]
+    },
+    {
+      "index": 23,
+      "prompt_sha256": "dbf41d1e73bad823f747d4d9968f151a0e3e861fd24dcc5bd6fe07a45ce5bb3d",
+      "failures": [
+        429
+      ],
+      "misses": []
+    },
+    {
+      "index": 24,
+      "prompt_sha256": "c575b39cc4efcfcbec409a50409092b18592095f727db340f647a7456dc6a214",
+      "failures": [],
+      "invalid_chars": 5
+    },
+    {
+      "index": 25,
+      "prompt_sha256": "8e1fa5b4a82234a4790536a2667e24d98fb3f5be8836a92b192535e778e46646",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 26,
+      "prompt_sha256": "face5bf0598b7b6e3ce597df16444ecd02bdf9160f4643c09afb6d70ab00df28",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 27,
+      "prompt_sha256": "58259440da0ef3913bd97b9a4a4824b397a8b5fa08af27b71c70b198d0f316e3",
+      "failures": [],
+      "misses": [
+        2
+      ]
+    },
+    {
+      "index": 28,
+      "prompt_sha256": "c19378cf6f959b6ea805cb115208001052e6b5b77e0d1b94d7c62fa3fbc2ec78",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 29,
+      "prompt_sha256": "74b46181b52feabbd8c0d91f67ed71bc54c387139c534cc971b5e9b554d3eeb6",
+      "failures": [],
+      "misses": [
+        2,
+        3
+      ]
+    },
+    {
+      "index": 30,
+      "prompt_sha256": "5bcf36ae4baed5e0ef0a0f2659000d1219872affcec9a90f5e55f358379a97d8",
+      "failures": [],
+      "misses": []
+    },
+    {
+      "index": 31,
+      "prompt_sha256": "58c11fdd033058cfda2bba93e3668d975cfaf9f47a8488b3730e3767fa176f1b",
+      "failures": [],
+      "misses": []
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 把任一 HTML 保存到本地，双击即可使用。基准页可以逐对比较、查看失败进程、导出内置数据，并在本机打开一份脱敏计时回执。各页面都能断网使用，无需账号。试用回放和新版验收题入口在当前主分支，v0.2.0 发布包保留试用时的原貌。
 
-**A faster replay can still miss its budget.** Explore the [paired runs](benchmarks/retry-admission/), [negative result](benchmarks/retry-pairs/) and [per-worker data](benchmarks/) in the bilingual offline page. This independent lab uses synthetic DSH workloads. Its separate model exercises ran in Pi.
+**A faster replay can still miss its budget.** Explore the [paired runs](benchmarks/retry-admission/), [negative result](benchmarks/retry-pairs/) and [per-worker data](benchmarks/) in the bilingual offline page. This independent lab uses synthetic DSH workloads. Earlier model exercises ran in Pi. The dispatch-code comparison below uses the Zhipu API.
 
 ## 台账要求 FIX，为什么验收函数会传回 KILL？
 
@@ -15,6 +15,12 @@
 一名没有继承开发对话的 AI 从公开版 v0.2.0 开始，先做盲测，再编写接入代码。14 份合成回执中，6 份建议原样交付、8 份暂缓。有 3 份证据完整，建议却和报告相反。公开函数检查证据与标签格式，试用者的队列还核对了业务含义。打开回放的“接入示例”，更换 L47 的建议，或保存内含原函数和测试脚本的离线示例包。
 
 **One AI developer trial.** An isolated agent tried the published release and implemented a dispatch rule for 14 synthetic receipts. The [walkthrough and reproducible example](first-use/#english) separate evidence checks from the decision to deliver an unchanged proposal. These deliberately chosen cases do not estimate accuracy.
+
+## 两次都建议放行，还要核对吗？
+
+一次工具执行明确失败，智谱 glm-5.3-flash 读到同一份代码和这条输入，两次都建议放行。把 96 条合成输入分成 16 块，块内反序再测。两轮均可判的 90 条中，首轮命中 70 条，反序命中 84 条，分歧 24 条。光查分歧会漏掉那次共同误放。[看逐项结果与分母](first-use/model-check/README.zh-CN.md) · [比较 10 种处置策略](first-use/model-check/POLICY.md#两次判断一致后还要检查什么) · [另看十项开源评测复验](https://github.com/VelVet8418/ai-eval-replays)
+
+**Both orders missed one failed tool call.** In a separate [API exercise](first-use/model-check/) the model predicted a supplied function's decisions on 96 synthetic inputs. The two orders disagreed on 24 of 90 jointly valid positions. Compare [ten dispatch policies](first-use/model-check/POLICY.md) or explore [ten other evaluation studies](https://github.com/VelVet8418/ai-eval-replays). These results cannot estimate production accuracy.
 
 ## 9 对更快，为什么还没达标？
 

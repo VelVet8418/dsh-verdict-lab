@@ -44,6 +44,10 @@ L47  KILL      FIX      KILL     HOLD    -
 
 手判和队列决定在这组定向样例中分别与答案一致 14/14。公开函数与附加队列约定一致 11/14。两者衡量不同任务，不能推算线上准确率。[检查脚本](check.py)另将每份记录和 32 种合法建议组合，检查 448 种输入。这些是后续回归测试，不计为新的试用记录。
 
+## 如果直接把规则交给模型
+
+[智谱 API 对照](model-check/README.zh-CN.md)另用 96 条合成回执，每次展示完整规则和六条输入，块内反序再测。两轮都有效的 90 条中有 24 条分歧。有一条明确的工具错误，两轮都建议放行。对比[十种处置策略](model-check/POLICY.md#两次判断一致后还要检查什么)，可以看出只查分歧会漏掉什么。这个实验没有增加首次试用人数。另见[十项开源评测复验](https://github.com/VelVet8418/ai-eval-replays)。
+
 ## English
 
 One AI agent started with the published v0.2.0 release in a separate context. It made a choice before revealing the first answer, inspected the archived results, tried a four-line synthetic log and wrote a dispatch check. It could consult the code before judging the 14 transfer cases.
@@ -51,3 +55,6 @@ One AI agent started with the published v0.2.0 release in a separate context. It
 For L47 the ledger says FIX. With complete evidence, `guard` passes through the well-formed proposal KILL. The example queue also requires agreement with the business result. It holds the proposal without changing it to FIX. Six proposals were delivered and eight held. The four incomplete records, three conflicts and one voluntary hold were deliberately selected. Agreement on these cases does not estimate accuracy or characterize a live DSH session.
 
 Run the commands above from the current repository root with Python 3.12. [The example](dispatch.py) works on compact, decoded exercise rows. [The offline replay](index.html) is in Chinese and includes a downloadable Python example. The archived v0.2.0 release is unchanged.
+
+
+A separate [Zhipu API study](model-check/) asked for binary decisions on 96 synthetic receipts with the code in view. The two orders disagreed on 24 of 90 shared valid items and agreed incorrectly on one failed tool call. See the [post-hoc policy comparison](model-check/POLICY.md) and [other evaluation replays](https://github.com/VelVet8418/ai-eval-replays). This is a code-prediction task with no additional first-time users.
