@@ -69,6 +69,7 @@ def main():
     print(*python("blind/offline_checks.py"), sep="\n")
     print(*python("blind/followup/check.py"), sep="\n")
     print(*python("blind/tool-bench/check.py"), sep="\n")
+    print(*python("first-use/check.py"), sep="\n")
     skill = read("skills/results.json")
     require(len(skill["rows"]) == skill["passed"] == skill["total"] == 12 and all(r["ok"] is True for r in skill["rows"]),
             "skill record mismatch")

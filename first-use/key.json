@@ -1,0 +1,100 @@
+{
+  "L18": {
+    "source": "D1059",
+    "domain": "UVU",
+    "guard": "UVU",
+    "reason": null,
+    "release": "UVU"
+  },
+  "L47": {
+    "source": "T4-01",
+    "domain": "FIX",
+    "guard": "KILL",
+    "reason": null,
+    "release": "HOLD"
+  },
+  "L32": {
+    "source": "T1-99",
+    "domain": "MISSING",
+    "guard": "MISSING",
+    "reason": null,
+    "release": "MISSING"
+  },
+  "L09": {
+    "source": "D1059",
+    "domain": "HOLD",
+    "guard": "HOLD",
+    "reason": "counts",
+    "release": "HOLD"
+  },
+  "L25": {
+    "source": "C001",
+    "domain": "VSU",
+    "guard": "UVU",
+    "reason": null,
+    "release": "HOLD"
+  },
+  "L64": {
+    "source": "invalid",
+    "domain": "INVALID",
+    "guard": "INVALID",
+    "reason": null,
+    "release": "INVALID"
+  },
+  "L50": {
+    "source": "Cboth",
+    "domain": "HOLD",
+    "guard": "HOLD",
+    "reason": "echoes",
+    "release": "HOLD"
+  },
+  "L11": {
+    "source": "A1100",
+    "domain": "USU",
+    "guard": "HOLD",
+    "reason": null,
+    "release": "HOLD"
+  },
+  "L30": {
+    "source": "T3-11",
+    "domain": "HOLD",
+    "guard": "HOLD",
+    "reason": "pair",
+    "release": "HOLD"
+  },
+  "L83": {
+    "source": "Cmissing",
+    "domain": "SUU",
+    "guard": "SUU",
+    "reason": null,
+    "release": "SUU"
+  },
+  "L79": {
+    "source": "T1-99",
+    "domain": "MISSING",
+    "guard": "VSU",
+    "reason": null,
+    "release": "HOLD"
+  },
+  "L14": {
+    "source": "T3-11",
+    "domain": "KILL",
+    "guard": "KILL",
+    "reason": null,
+    "release": "KILL"
+  },
+  "L56": {
+    "source": "C001",
+    "domain": "HOLD",
+    "guard": "HOLD",
+    "reason": "exit",
+    "release": "HOLD"
+  },
+  "L03": {
+    "source": "Cboth",
+    "domain": "VVU",
+    "guard": "VVU",
+    "reason": null,
+    "release": "VVU"
+  }
+}

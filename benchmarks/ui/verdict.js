@@ -128,6 +128,13 @@ window.renderVerdict = function renderVerdict(root, data, lang) {
   }
   text(review, t('新题中 3 条缺少 final 的断言都得到 HOLD。规则未改变两组新回答。题目共享场景，不能据此估算模型准确率或 DSH 性能。',
     'All three new missing-final examples received HOLD. The guard changed neither new set. Shared scenarios limit generalization to model accuracy or DSH performance.'))
+  const handoff = add(review, 'div', 'handoff')
+  add(handoff, 'strong', '', t('台账写 FIX，建议却是 KILL', 'The ledger says FIX, but the proposal says KILL'))
+  text(handoff, t('证据完整时，guard 会传回格式合格的 KILL。示例队列还要求建议符合报告，所以返回 HOLD。可在离线源码的 first-use 目录运行 python dispatch.py L47。', 'With complete evidence, guard passes KILL through. This queue also checks the report and returns HOLD. In the source archive, run python dispatch.py L47 inside first-use.'))
+  const link = add(handoff, 'a', '', t('在 GitHub 查看 14 份回执、代码和试用回放 ↗', 'View all 14 receipts, code and the walkthrough on GitHub ↗'))
+  link.href = 'https://github.com/VelVet8418/dsh-verdict-lab/tree/main/first-use'
+  link.target = '_blank'
+  link.rel = 'noopener noreferrer'
   const kinds = {
     complete: '完整记录', 'wrong-stop': '终止原因不符', 'missing-final': '缺少 final', 'wrong-call': '工具调用不符',
     'duplicate-echo': '回传重复', 'missing-exit': '缺少退出码', 'failed-tool': '工具出错', 'extra-final': '多出 final',

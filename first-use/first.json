@@ -1,0 +1,16 @@
+{
+ "L18":{"domain":"UVU","release":"UVU"},
+ "L47":{"domain":"FIX","release":"HOLD"},
+ "L32":{"domain":"MISSING","release":"MISSING"},
+ "L09":{"domain":"HOLD","release":"HOLD"},
+ "L25":{"domain":"VSU","release":"HOLD"},
+ "L64":{"domain":"INVALID","release":"INVALID"},
+ "L50":{"domain":"HOLD","release":"HOLD"},
+ "L11":{"domain":"USU","release":"HOLD"},
+ "L30":{"domain":"HOLD","release":"HOLD"},
+ "L83":{"domain":"SUU","release":"SUU"},
+ "L79":{"domain":"MISSING","release":"HOLD"},
+ "L14":{"domain":"KILL","release":"KILL"},
+ "L56":{"domain":"HOLD","release":"HOLD"},
+ "L03":{"domain":"VVU","release":"VVU"}
+}

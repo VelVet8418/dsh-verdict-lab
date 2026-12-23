@@ -25,6 +25,8 @@ python -I -B -S -X utf8 blind/followup/fixture.py --prompt A
 
 ## 如何复用
 
+[从 L47 开始接入](../../first-use/)或直接看[队列代码](../../first-use/dispatch.py)。当台账判词为 FIX 而候选为 KILL 时，证据完整的记录会让 guard 原样返回 KILL。示例队列还要求建议与台账相符，因此暂缓。
+
 ```python
 from guard import guard, veto
 

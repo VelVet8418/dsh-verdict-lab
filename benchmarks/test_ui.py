@@ -161,6 +161,10 @@ def run(engine, url, options):
                 expand()
                 switch("verdict")
                 check(loc(".verdict-task option").count() == 15, "exercises")
+                handoff = loc(".verdict-handoff")
+                check("dispatch.py L47" in handoff.inner_text() and
+                      handoff.locator("a").get_attribute("href") ==
+                      "https://github.com/VelVet8418/dsh-verdict-lab/tree/main/first-use", "queue example")
                 for unit, cells, score in [("checks", 124, "61/62"), ("tasks", 30, "14/15")]:
                     loc(".verdict-unit[data-unit=" + unit + "]").press("Enter")
                     check(loc(".verdict-slab span").count() == cells and score in loc("main").inner_text(), unit)

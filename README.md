@@ -2,11 +2,19 @@
 
 **非官方 DeepSeek Harness 复现实验 · Windows 与 Linux · AI 辅助开发与复核**
 
-[下载中英双语基准页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-benchmarks.html) · [下载 270 例互动页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab.html) · [源码与数据 ZIP](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab-v0.2.0.zip) · [SHA-256](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/SHA256SUMS)
+[下载当前基准页](https://github.com/VelVet8418/dsh-verdict-lab/raw/refs/heads/main/benchmarks/index.html) · [v0.2.0 中英双语基准页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-benchmarks.html) · [下载 270 例互动页](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab.html) · [v0.2.0 源码与数据 ZIP](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/dsh-verdict-lab-v0.2.0.zip) · [v0.2.0 SHA-256](https://github.com/VelVet8418/dsh-verdict-lab/releases/download/v0.2.0/SHA256SUMS)
 
-把任一 HTML 保存到本地，双击即可使用。基准页可以逐对比较、查看失败进程、导出内置数据，并在本机打开一份脱敏计时回执。两个页面都能断网使用，无需账号。
+把任一 HTML 保存到本地，双击即可使用。基准页可以逐对比较、查看失败进程、导出内置数据，并在本机打开一份脱敏计时回执。各页面都能断网使用，无需账号。试用回放和新版验收题入口在当前主分支，v0.2.0 发布包保留试用时的原貌。
 
 **A faster replay can still miss its budget.** Explore the [paired runs](benchmarks/retry-admission/), [negative result](benchmarks/retry-pairs/) and [per-worker data](benchmarks/) in the bilingual offline page. This independent lab uses synthetic DSH workloads. Its separate model exercises ran in Pi.
+
+## 台账要求 FIX，为什么验收函数会传回 KILL？
+
+[下载独立 AI 试用回放](https://github.com/VelVet8418/dsh-verdict-lab/raw/refs/heads/main/first-use/index.html) · [查看三种输入与运行方法](first-use/) · [打开验收函数](blind/followup/guard.py) · [查看队列示例](first-use/dispatch.py)
+
+一名没有继承开发对话的 AI 从公开版 v0.2.0 开始，先做盲测，再编写接入代码。14 份合成回执中，6 份建议原样交付、8 份暂缓。有 3 份证据完整，建议却和报告相反。公开函数检查证据与标签格式，试用者的队列还核对了业务含义。打开回放的“接入示例”，更换 L47 的建议，或保存内含原函数和测试脚本的离线示例包。
+
+**One AI developer trial.** An isolated agent tried the published release and implemented a dispatch rule for 14 synthetic receipts. The [walkthrough and reproducible example](first-use/#english) separate evidence checks from the decision to deliver an unchanged proposal. These deliberately chosen cases do not estimate accuracy.
 
 ## 9 对更快，为什么还没达标？
 

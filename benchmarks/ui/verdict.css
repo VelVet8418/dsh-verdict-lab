@@ -333,3 +333,15 @@
     flex-basis: 100%;
   }
 }
+
+.verdict-handoff {
+  border-left: 3px solid currentColor;
+  padding: 0.2rem 1rem;
+  margin: 1.25rem 0;
+  overflow-wrap: anywhere;
+}
+.verdict-handoff a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  font-weight: 650;
+}

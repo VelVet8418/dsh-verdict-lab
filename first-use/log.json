@@ -1,0 +1,59 @@
+{
+  "source": "X POST /sale?b 201\nx GET /sale 404\nX GET /sale?b 200\nX GET /sale 200\n",
+  "oracle": {
+    "total": 4,
+    "uniqueClients": 2,
+    "topPath": "/sale"
+  },
+  "synthetic": true,
+  "rows": [
+    {
+      "actual": {
+        "total": 4,
+        "uniqueClients": 2,
+        "topPath": "/sale"
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "deliver": true
+    },
+    {
+      "actual": {
+        "total": 4,
+        "uniqueClients": 2,
+        "topPath": "/sale?b"
+      },
+      "checks": {
+        "sequence": true,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": false
+      },
+      "deliver": false
+    },
+    {
+      "actual": {
+        "total": 4,
+        "uniqueClients": 2,
+        "topPath": "/sale"
+      },
+      "checks": {
+        "sequence": false,
+        "unchanged": true,
+        "strict": true,
+        "total": true,
+        "uniqueClients": true,
+        "topPath": true
+      },
+      "deliver": false
+    }
+  ]
+}

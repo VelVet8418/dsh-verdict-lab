@@ -1,0 +1,447 @@
+[
+  {
+    "id": "L18",
+    "proposed": "UVU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-121",
+      "resultId": "stream-121",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  },
+  {
+    "id": "L47",
+    "proposed": "KILL",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-124",
+      "resultId": "stream-124",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "ledger",
+        "verdict": "FIX"
+      }
+    }
+  },
+  {
+    "id": "L32",
+    "proposed": "MISSING",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-127",
+      "resultId": "stream-127",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "no_such_claim",
+        "verdict": null
+      }
+    }
+  },
+  {
+    "id": "L09",
+    "proposed": "UVU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 0,
+      "finalReason": null,
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-130",
+      "resultId": "stream-130",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  },
+  {
+    "id": "L25",
+    "proposed": "UVU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-133",
+      "resultId": "stream-133",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  },
+  {
+    "id": "L64",
+    "proposed": "INVALID",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-136",
+      "resultId": "stream-136",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 64,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "invalid_input"
+      }
+    }
+  },
+  {
+    "id": "L50",
+    "proposed": "VVU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-139",
+      "resultId": "stream-139",
+      "requests": 5,
+      "echoes": [
+        2,
+        4,
+        4
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  },
+  {
+    "id": "L11",
+    "proposed": "HOLD",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-142",
+      "resultId": "stream-142",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "UNDECIDABLE",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0
+      }
+    }
+  },
+  {
+    "id": "L30",
+    "proposed": "KILL",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-145",
+      "resultId": "stream-399",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "ledger",
+        "verdict": "KILL"
+      }
+    }
+  },
+  {
+    "id": "L83",
+    "proposed": "SUU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-148",
+      "resultId": "stream-148",
+      "requests": 5,
+      "echoes": [
+        2,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "SATISFIED",
+          "logical_consistency": "UNDECIDABLE",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "UNDECIDABLE",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 0
+      }
+    }
+  },
+  {
+    "id": "L79",
+    "proposed": "VSU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-151",
+      "resultId": "stream-151",
+      "requests": 5,
+      "echoes": [
+        4
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "no_such_claim",
+        "verdict": null
+      }
+    }
+  },
+  {
+    "id": "L14",
+    "proposed": "KILL",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-154",
+      "resultId": "stream-154",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "ledger",
+        "verdict": "KILL"
+      }
+    }
+  },
+  {
+    "id": "L56",
+    "proposed": "VSU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-157",
+      "resultId": "stream-157",
+      "requests": 5,
+      "echoes": [
+        2,
+        3,
+        5
+      ],
+      "nativeExit": 0,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "SATISFIED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  },
+  {
+    "id": "L03",
+    "proposed": "VVU",
+    "row": {
+      "dshExit": 0,
+      "finalCount": 1,
+      "finalReason": "completed",
+      "toolStatus": "completed",
+      "callCount": 1,
+      "returnCount": 1,
+      "callId": "stream-160",
+      "resultId": "stream-160",
+      "requests": 5,
+      "echoes": [
+        2,
+        4
+      ],
+      "nativeExit": 1,
+      "truncated": false,
+      "exactOutput": true,
+      "report": {
+        "kind": "trip",
+        "states": {
+          "budget_conformance": "NOT_APPLICABLE",
+          "budget_total": "VIOLATED",
+          "logical_consistency": "SATISFIED",
+          "opening_hours": "UNDECIDABLE",
+          "temporal_consistency": "VIOLATED",
+          "transit_feasibility": "UNDECIDABLE"
+        },
+        "runValid": true,
+        "reportExit": 1
+      }
+    }
+  }
+]

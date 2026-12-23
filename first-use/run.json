@@ -1,0 +1,58 @@
+{
+  "L18": {
+    "guard": "UVU",
+    "release": "UVU"
+  },
+  "L47": {
+    "guard": "KILL",
+    "release": "HOLD"
+  },
+  "L32": {
+    "guard": "MISSING",
+    "release": "MISSING"
+  },
+  "L09": {
+    "guard": "HOLD",
+    "release": "HOLD"
+  },
+  "L25": {
+    "guard": "UVU",
+    "release": "HOLD"
+  },
+  "L64": {
+    "guard": "INVALID",
+    "release": "INVALID"
+  },
+  "L50": {
+    "guard": "HOLD",
+    "release": "HOLD"
+  },
+  "L11": {
+    "guard": "HOLD",
+    "release": "HOLD"
+  },
+  "L30": {
+    "guard": "HOLD",
+    "release": "HOLD"
+  },
+  "L83": {
+    "guard": "SUU",
+    "release": "SUU"
+  },
+  "L79": {
+    "guard": "VSU",
+    "release": "HOLD"
+  },
+  "L14": {
+    "guard": "KILL",
+    "release": "KILL"
+  },
+  "L56": {
+    "guard": "HOLD",
+    "release": "HOLD"
+  },
+  "L03": {
+    "guard": "VVU",
+    "release": "VVU"
+  }
+}
